@@ -1,6 +1,6 @@
 // Search, social and answer-engine metadata: <head> tags, Open Graph / Twitter cards and
 // schema.org JSON-LD. Everything is generated from src/data/site.mjs so it never drifts from the page.
-import { company, services, faq, pricing, products, videos } from '../../src/data/site.mjs';
+import { company, services, faq, pricing, products, videos, locations } from '../../src/data/site.mjs';
 
 const URL = company.url;
 const abs = (p) => (p.startsWith('http') ? p : `${URL}${p}`);
@@ -25,11 +25,11 @@ export const organization = () => ({
   description: 'Snyder Staffing is a staffing agency and technology company. It provides staffing, payroll, background checks, co-recruitment and interview support, and builds AI agents, CRM systems, SaaS platforms, MVPs and websites.',
   email: company.email,
   telephone: company.phoneHref.replace('tel:', ''),
-  areaServed: [{ '@type': 'Country', name: 'United States' }, 'Worldwide'],
+  areaServed: locations.map((l) => ({ '@type': 'Country', name: l.country })),
   knowsAbout: services.map((s) => s.name),
   contactPoint: [{
     '@type': 'ContactPoint', contactType: 'sales', email: company.email, telephone: company.phoneHref.replace('tel:', ''),
-    areaServed: 'US', availableLanguage: ['English'],
+    areaServed: locations.map((l) => l.code.toUpperCase()), availableLanguage: ['English'],
     hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },
   }],
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' }],
@@ -65,7 +65,7 @@ export const offerFor = (p, url) => ({
 
 export const serviceSchema = (s, plan) => ({
   '@type': 'Service', '@id': `${URL}/services/${s.slug}/#service`, name: s.name, serviceType: s.name, description: s.short,
-  url: abs(`/services/${s.slug}/`), provider: { '@id': ORG_ID }, areaServed: [{ '@type': 'Country', name: 'United States' }, 'Worldwide'],
+  url: abs(`/services/${s.slug}/`), provider: { '@id': ORG_ID }, areaServed: locations.map((l) => ({ '@type': 'Country', name: l.country })),
   hasOfferCatalog: { '@type': 'OfferCatalog', name: `${s.name} deliverables`, itemListElement: s.deliverables.map((d) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: d } })) },
   ...(plan ? { offers: offerFor(plan, `/services/${s.slug}/`) } : {}),
 });

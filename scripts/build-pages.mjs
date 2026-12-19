@@ -5,7 +5,7 @@ import {
   company, stats, heroStats, services, partners, products, demos, process as steps, tech, clients,
   testimonials, faq, work, videos, pricing, pricingMailto,
 } from '../src/data/site.mjs';
-import { icon, esc, sectionHead, videoEl, btn, serviceCard, appCta, partnerLogo, ctaBand, pageHero, shell, write } from './pages/lib.mjs';
+import { icon, esc, sectionHead, videoEl, btn, serviceCard, appCta, partnerLogo, ctaBand, pageHero, shell, write, locationsBlock, jobsStrip } from './pages/lib.mjs';
 import { faqPage, serviceSchema, pricingSchema, productSchemas, videoSchemas, ogSlug, BUILD_DATE } from './pages/seo.mjs';
 import { writeSeoFiles } from './pages/seo-files.mjs';
 
@@ -24,7 +24,7 @@ const page = (opts) => {
   written.push(write(opts.route, shell(opts)));
   pagesMeta.push({ route: opts.route, title: opts.ogHeading || opts.title, kicker: opts.ogKicker || opts.crumbs?.[0]?.[0] || 'Snyder Staffing', description: summary, priority: opts.priority, noindex: opts.noindex });
 };
-const faqSection = (items, title = 'Questions, answered.') => `<section class="section faq-sec" data-morph="wave" data-morph-side="left"><div class="wrap faq-wrap">
+const faqSection = (items, title = 'Questions, answered.') => `<section class="section faq-sec" data-morph="search" data-morph-side="left"><div class="wrap faq-wrap">
   ${sectionHead({ kicker: 'FAQ', title })}
   <div class="faq-list">${items.map((f, i) => `<details class="faq-item" data-reveal ${i === 0 ? 'open' : ''}><summary><h3 class="faq-q">${f.q}</h3><span class="faq-ico">${icon('plus')}</span></summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')}</div>
 </div></section>`;
@@ -47,11 +47,11 @@ const marqueeClients = `<section class="logos-band" aria-label="Trusted by" data
   <div class="marquee"><div class="marquee-track">${[...clients, ...clients].map((c) => `<span class="logo-word">${c}</span>`).join('')}</div></div>
 </section>`;
 
-const statsBlock = `<section class="section stats-sec" data-morph="globe" data-morph-side="center"><div class="wrap"><div class="stats-grid">
+const statsBlock = `<section class="section stats-sec" data-morph="team" data-morph-side="center"><div class="wrap"><div class="stats-grid">
   ${stats.map((s, i) => `<div class="stat" data-reveal style="--d:${i * 0.08}s">${counter(s)}<span class="lbl">${s.label}</span></div>`).join('')}
 </div></div></section>`;
 
-const processBlock = (full = false) => `<section class="section process-sec" id="process" data-morph="helix">
+const processBlock = (full = false) => `<section class="section process-sec" id="process" data-morph="network">
   <div class="wrap">
     ${sectionHead({ kicker: 'Process', title: 'One flow. Seven checkpoints. <em>Zero handoff friction.</em>' })}
     <ol class="process-track${full ? ' full' : ''}" data-process>
@@ -63,24 +63,24 @@ const processBlock = (full = false) => `<section class="section process-sec" id=
   </div>
 </section>`;
 
-const techBlock = `<section class="section tech-sec" data-morph="modules" data-morph-side="center"><div class="wrap">
+const techBlock = `<section class="section tech-sec" data-morph="chip" data-morph-side="center"><div class="wrap">
   ${sectionHead({ kicker: 'Technology', title: 'The stack we build on.', center: true })}
   <div class="tech-cloud">${tech.map((t, i) => `<span class="tech-chip" data-reveal style="--d:${(i % 8) * 0.04}s">${t}</span>`).join('')}</div>
 </div></section>`;
 
-const testimonialsBlock = `<section class="section voices-sec" data-morph="orbit">
+const testimonialsBlock = `<section class="section voices-sec" data-morph="team">
   <div class="wrap">${sectionHead({ kicker: 'Voices', title: 'The teams we’ve built for say it best.', center: true })}</div>
   ${[0, 1].map((row) => `<div class="marquee voices ${row ? 'reverse' : ''}"><div class="marquee-track">
     ${[...testimonials, ...testimonials].slice(row * 3, row * 3 + 12).concat([...testimonials, ...testimonials].slice(0, row * 3)).map((t) => `<figure class="quote-card"><span class="q-mark">“</span><blockquote>${t.quote}</blockquote><figcaption><span class="avatar">${t.who.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span><span><b>${t.who}</b><small>${t.org}</small></span></figcaption></figure>`).join('')}
   </div></div>`).join('')}
 </section>`;
 
-const faqBlock = `<section class="section faq-sec" data-morph="wave" data-morph-side="left"><div class="wrap faq-wrap">
+const faqBlock = `<section class="section faq-sec" data-morph="search" data-morph-side="left"><div class="wrap faq-wrap">
   ${sectionHead({ kicker: 'FAQ', title: 'Answers, before you ask.' })}
   <div class="faq-list">${faq.map((f, i) => `<details class="faq-item" data-reveal ${i === 0 ? 'open' : ''}><summary><h3 class="faq-q">${f.q}</h3><span class="faq-ico">${icon('plus')}</span></summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')}</div>
 </div></section>`;
 
-const partnersBlock = `<section class="section partners-sec" id="partners" data-morph="rings" data-morph-side="center">
+const partnersBlock = `<section class="section partners-sec" id="partners" data-morph="handshake" data-morph-side="center">
   <div class="wrap">
     ${sectionHead({ kicker: 'Strategic partnerships', title: 'Staffing × <em>the platforms changing hiring.</em>', lead: 'We collaborate with micro1, Reflik and HireArc so every client gets AI speed, deeper signal and a bigger bench — with Snyder recruiters guiding every step.' })}
     <div class="partner-grid">
@@ -92,10 +92,11 @@ const partnersBlock = `<section class="section partners-sec" id="partners" data-
         <span class="link-arrow">Explore the collaboration ${icon('arrow-right')}</span>
       </a>`).join('')}
     </div>
+    ${jobsStrip()}
   </div>
 </section>`;
 
-const productsBlock = `<section class="section products-sec" id="products" data-morph="gear">
+const productsBlock = `<section class="section products-sec" id="products" data-morph="bot">
   <div class="wrap">
     ${sectionHead({ kicker: 'Our products', title: 'Tools built by Snyder.', lead: 'The software our own recruiters run on — now available to your team.' })}
     <div class="product-grid">
@@ -129,7 +130,7 @@ const priceCard = (p, i = 0) => `<article class="price-card${p.featured ? ' feat
   <a class="link-arrow price-more" href="/services/${p.service}/">What’s included ${icon('arrow-right')}</a>
 </article>`;
 
-const pricingBlock = (head = true) => `<section class="section pricing-sec" id="pricing" data-morph="bars" data-morph-side="center"><div class="wrap">
+const pricingBlock = (head = true) => `<section class="section pricing-sec" id="pricing" data-morph="chart" data-morph-side="center"><div class="wrap">
   ${head ? sectionHead({ kicker: 'Pricing', title: 'Simple pricing. <em>Serious systems.</em>', lead: 'Transparent starting prices for our most-requested builds. Every engagement starts with a quick email — tell us what you need and we’ll reply within one business day.', center: true }) : ''}
   <div class="price-grid">${pricing.map(priceCard).join('')}</div>
   <p class="price-note">${icon('mail')} All plans are arranged by email: <a href="mailto:${company.email}">${company.email}</a>. Need staffing, payroll or something custom? <a href="/contact/">Ask for a quote</a>.</p>
@@ -215,7 +216,7 @@ ${marqueeClients}
   </div>
 </section>
 
-<section class="section launcher-sec" id="services" data-morph="modules">
+<section class="section launcher-sec" id="services" data-morph="briefcase">
   <div class="wrap">
     ${sectionHead({ kicker: 'The launcher', title: 'Every service, <em>one operating system.</em>', lead: 'Click any app. Each one is a real, modular capability inside Snyder Staffing — assembled like software, delivered as an outcome.' })}
     <div class="app-grid">${services.map(serviceCard).join('')}${appCta()}</div>
@@ -259,7 +260,7 @@ ${pricingBlock()}
 
 ${productsBlock}
 
-<section class="section demo-sec" id="demos" data-morph="wave">
+<section class="section demo-sec" id="demos" data-morph="headset">
   <div class="wrap">
     ${sectionHead({ kicker: 'Live demos', title: 'Don’t take our word for it. <em>Press play.</em>', lead: 'Hear the voice agent book an interview, schedule a meeting, run a pipeline and power-dial a call list — right in your browser.' })}
     <div class="voice-teaser" data-reveal>
@@ -275,7 +276,7 @@ ${productsBlock}
   </div>
 </section>
 
-<section class="section terminal-sec" data-morph="helix" data-morph-side="left">
+<section class="section terminal-sec" data-morph="code" data-morph-side="left">
   <div class="wrap term-wrap">
     <div>${sectionHead({ kicker: 'One command away', title: 'Tell us what you need. <em>We ship the system.</em>', lead: 'Type it. We compile it — into hires, dashboards, agents, or products. Every prompt in the terminal is the kind of request Snyder Staffing delivers.' })}
       <div class="btn-row" data-reveal>${btn('Type your project', '/contact/')}${btn('See launches', '/work/', 'ghost')}</div></div>
@@ -303,6 +304,7 @@ ${productsBlock}
 </section>
 
 ${statsBlock}
+${locationsBlock()}
 ${processBlock()}
 ${techBlock}
 ${testimonialsBlock}
@@ -495,7 +497,7 @@ partners.forEach((p) => {
     graph: [{ '@type': 'Organization', name: p.name, ...(p.url ? { url: p.url } : {}), description: p.kicker }],
     body: `${pageHero({ kicker: `Strategic partnership · ${p.kicker}`, title: p.headline, lead: p.summary, video: p.slug === 'micro1' ? 'talent-network' : p.slug === 'reflik' ? 'global-globe' : 'hero-reel',
       extra: `<div class="duo-logos" data-reveal><span class="duo"><img src="/brand/snyder-logo.svg" alt="Snyder Staffing" width="190" height="50"></span><span class="x">×</span><span class="duo">${partnerLogo(p)}</span></div>`,
-      actions: btn('Hire through the partnership', '/contact/') + (p.url ? `<a class="btn btn-ghost" href="${p.url}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${icon('arrow-up-right')}</a>` : '') })}
+      actions: btn('Hire through the partnership', '/contact/') + (p.jobsUrl ? `<a class="btn btn-ghost" href="${p.jobsUrl}" target="_blank" rel="noopener"><span>View open jobs</span>${icon('arrow-up-right')}</a>` : '') + (p.url ? `<a class="btn btn-ghost" href="${p.url}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${icon('arrow-up-right')}</a>` : '') })}
     <section class="section"><div class="wrap">
       ${sectionHead({ kicker: `${p.name} × Snyder`, title: 'What the collaboration <em>gives you.</em>' })}
       <div class="feature-grid">${p.points.map((pt, i) => `<div class="feature" data-tilt data-reveal style="--d:${i * 0.08}s"><span class="app-icon">${icon(pt.icon)}</span><h3>${pt.title}</h3><p>${pt.text}</p></div>`).join('')}</div>
@@ -592,6 +594,7 @@ page({
       <p>Our own recruiters run on the products we build: Snyder Auto Appointment, Snyder Dialer and SnyderCRM. If it works on our desks, it ships to yours.</p></div></div>
     <figure class="logo-showcase" data-reveal data-tilt><img src="/brand/snyder-logo-1080p.png" alt="Snyder Staffing logo" width="1920" height="1080" loading="lazy"></figure>
   </div></section>
+  ${locationsBlock()}
   <section class="section"><div class="wrap">${sectionHead({ kicker: 'What we believe', title: 'Principles we <em>build on.</em>', center: true })}
     <div class="feature-grid">${[['users-round', 'People first', 'Technology should make great people greater — never replace the human judgment that makes a hire work.'], ['blocks', 'Modular by default', 'Every service plugs into every other. Start with one; add the rest when you’re ready.'], ['zap', 'Speed with care', 'Days, not weeks — without cutting corners on verification, compliance or code quality.'], ['shield-check', 'Compliance-first', 'Background checks, payroll and data handling built to hold up to audits.'], ['eye', 'Radical transparency', 'Live dashboards and weekly reporting. You always know where things stand.'], ['infinity', 'Partners for the long run', 'After-job support, training and technology upgrades long after go-live.']].map(([ic, t, d], i) => `<div class="feature" data-reveal data-tilt style="--d:${(i % 3) * 0.08}s"><span class="app-icon">${icon(ic)}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
   </div></section>
@@ -606,9 +609,10 @@ page({
   description: 'Tell us what you need — a team, a product, a system. We respond within one business day.',
   body: `${pageHero({ kicker: 'Contact', title: 'Let’s build <em>something remarkable.</em>', lead: 'Tell us what you need — a team, a product, a system. We respond within one business day.', video: 'global-globe' })}
   <section class="section"><div class="wrap contact-wrap">
-    <div>${contactInfo}<div class="contact-map" data-reveal><img src="/images/globe-still.jpg" alt="" loading="lazy" width="1280" height="720"><span class="pin">${icon('map-pin')} Serving teams across the US &amp; worldwide</span></div></div>
+    <div>${contactInfo}<div class="contact-map" data-reveal><img src="/images/globe-still.jpg" alt="" loading="lazy" width="1280" height="720"><span class="pin">${icon('map-pin')} Serving teams in 7 countries</span></div></div>
     <div class="form-card" data-reveal>${contactForm()}</div>
   </div></section>
+  ${locationsBlock({ head: true })}
   ${faqBlock}`,
 });
 

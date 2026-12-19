@@ -15,6 +15,17 @@ export const company = {
   url: 'https://snyderstaffing.com',
 };
 
+// Where Snyder works. Flags are served from /flags (flag-icons, MIT); tz drives the live local clock.
+export const locations = [
+  { code: 'us', country: 'United States', region: 'North America', tz: 'America/New_York' },
+  { code: 'gb', country: 'United Kingdom', region: 'Europe', tz: 'Europe/London' },
+  { code: 'in', country: 'India', region: 'South Asia', tz: 'Asia/Kolkata' },
+  { code: 'ae', country: 'United Arab Emirates', region: 'Middle East', tz: 'Asia/Dubai' },
+  { code: 'ca', country: 'Canada', region: 'North America', tz: 'America/Toronto' },
+  { code: 'au', country: 'Australia', region: 'Asia Pacific', tz: 'Australia/Sydney' },
+  { code: 'nz', country: 'New Zealand', region: 'Asia Pacific', tz: 'Pacific/Auckland' },
+];
+
 export const stats = [
   { value: 35000, suffix: '+', label: 'Placements served' },
   { value: 250, suffix: '+', label: 'Projects shipped' },
@@ -150,7 +161,7 @@ export const services = [
 
 export const partners = [
   {
-    slug: 'micro1', name: 'micro1', url: 'https://micro1.ai/', logo: '/partners/micro1.svg',
+    slug: 'micro1', name: 'micro1', url: 'https://micro1.ai/', jobsUrl: 'https://refer.micro1.ai/opportunities', logo: '/partners/micro1.svg',
     kicker: 'AI-powered recruiting',
     headline: 'AI-vetted global talent, matched by Snyder recruiters.',
     summary: "We've partnered with micro1.ai, the AI-powered recruiting platform, to pair AI-vetted global talent with Snyder's hands-on staffing expertise. You get the speed of AI screening and the care of a dedicated recruiting team.",

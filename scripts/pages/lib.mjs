@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { company, nav, services, partners, demos, videos } from '../../src/data/site.mjs';
+import { company, nav, services, partners, demos, videos, locations } from '../../src/data/site.mjs';
 import { seoHead, webPage, breadcrumbs } from './seo.mjs';
 
 const require = createRequire(import.meta.url);
@@ -142,8 +142,24 @@ export function header(active) {
 </header>`;
 }
 
+export const flag = (l, cls = 'flag') => `<img class="${cls}" src="/flags/${l.code}.svg" alt="${l.country} flag" width="40" height="30" loading="lazy">`;
+
+// "Where we work": one card per country with its flag and a live local clock (filled in by main.js).
+export function locationsBlock({ head = true } = {}) {
+  return `<section class="section loc-sec" id="locations" data-morph="globe" data-morph-side="center"><div class="wrap">
+    ${head ? sectionHead({ kicker: 'Global presence', title: 'Seven countries. <em>One team, around the clock.</em>', lead: 'Snyder recruiters, engineers and account teams work across North America, Europe, the Middle East, South Asia and Asia Pacific, so your roles and releases keep moving while you sleep.', center: true }) : ''}
+    <ul class="loc-grid" role="list">${locations.map((l, i) => `<li class="loc-card" data-reveal style="--d:${i * 0.05}s">
+      ${flag(l)}<div><b>${l.country}</b><small>${l.region}</small></div><time class="loc-time" data-tz="${l.tz}" aria-label="Local time in ${l.country}"></time></li>`).join('')}</ul>
+  </div></section>`;
+}
+
+export function jobsStrip() {
+  const m = partners.find((p) => p.jobsUrl);
+  return m ? `<div class="jobs-strip" data-reveal><span class="js-ic">${icon('briefcase-business')}</span><div><b>Looking for your next role?</b><small>Browse open opportunities through our ${m.name} partnership.</small></div><a class="btn btn-primary" href="${m.jobsUrl}" target="_blank" rel="noopener"><span>View open jobs</span>${icon('arrow-up-right')}</a></div>` : '';
+}
+
 export function footer() {
-  const col = (title, links) => `<div class="f-col"><h4>${title}</h4><ul>${links.map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></div>`;
+  const col = (title, links) => `<div class="f-col"><h4>${title}</h4><ul>${links.map(([l, h]) => `<li><a href="${h}"${h.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${l}</a></li>`).join('')}</ul></div>`;
   return `<footer class="site-footer">
   <div class="footer-glow" aria-hidden="true"></div>
   <div class="wrap">
@@ -156,10 +172,11 @@ export function footer() {
           <a href="${company.phoneHref}">${icon('phone')}${company.phone}</a>
           <span>${icon('clock')}${company.hours}</span>
         </div>
+        <ul class="f-flags" role="list" aria-label="Countries we work in">${locations.map((l) => `<li title="${l.country}">${flag(l, 'flag-sm')}</li>`).join('')}</ul>
       </div>
       ${col('Services', [['Staffing', '/services/staffing/'], ['AI Development', '/services/ai-development/'], ['AI Agents', '/services/ai-agents/'], ['MVP & SaaS', '/services/mvp-development/'], ['CRM & Websites', '/services/websites-crm/'], ['Payroll', '/services/payroll/'], ['Background Checks', '/services/background-checks/']])}
       ${col('Demos & Products', [['Voice Agent Demo', '/demos/voice/'], ['Scheduling Demo', '/demos/scheduling/'], ['CRM Demo', '/demos/crm/'], ['Dialer Demo', '/demos/dialer/'], ['Products', '/products/']])}
-      ${col('Company', [['Pricing', '/pricing/'], ['About', '/about/'], ['Partners', '/partners/'], ['Process', '/process/'], ['Ecosystem', '/ecosystem/'], ['Work', '/work/'], ['Contact', '/contact/']])}
+      ${col('Company', [['Pricing', '/pricing/'], ['About', '/about/'], ['Partners', '/partners/'], ['Process', '/process/'], ['Ecosystem', '/ecosystem/'], ['Work', '/work/'], ['Open jobs ↗', partners.find((p) => p.jobsUrl)?.jobsUrl], ['Contact', '/contact/']])}
       ${col('Legal', [['Privacy', '/privacy/'], ['Terms', '/terms/'], ['Security', '/security/'], ['DPA', '/dpa/']])}
     </div>
     <div class="footer-word" aria-hidden="true">SNYDER</div>

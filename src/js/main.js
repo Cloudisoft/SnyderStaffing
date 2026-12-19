@@ -7,6 +7,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initBackgroundField } from './fx/field.js';
 
 gsap.registerPlugin(ScrollTrigger);
+// Phones: the address bar showing/hiding resizes the viewport on every flick; without this every
+// ScrollTrigger re-measures mid-scroll and the page stutters.
+ScrollTrigger.config({ ignoreMobileResize: true });
 document.documentElement.classList.add('js');
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,7 +20,9 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 /* ---------------- smooth scroll ---------------- */
 let lenis = null;
 if (!reduced) {
-  lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+  // Wheel and trackpad get eased scrolling; touch keeps the device's own momentum scrolling, which is
+  // already smooth and feels wrong when re-eased. Anchor jumps glide on every device via scrollTo.
+  lenis = new Lenis({ lerp: 0.1, smoothWheel: true, syncTouch: false, touchMultiplier: 1.2 });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -212,13 +217,23 @@ $$('[data-theme-toggle]').forEach((btn) => btn.addEventListener('click', () => {
   }
 }));
 
+/* live local time on the "Global presence" cards */
+{
+  const clocks = $$('[data-tz]');
+  if (clocks.length) {
+    const fmt = new Map(clocks.map((el) => [el.dataset.tz, new Intl.DateTimeFormat('en-US', { timeZone: el.dataset.tz, hour: 'numeric', minute: '2-digit', weekday: 'short' })]));
+    const tick = () => clocks.forEach((el) => { try { el.textContent = fmt.get(el.dataset.tz).format(new Date()); } catch (e) { /* unknown zone */ } });
+    tick(); setInterval(tick, 30000);
+  }
+}
+
 /* ---------------- ambient background + per-page modules ---------------- */
 initBackgroundField($('[data-bg-field]'), { reduced });
 
 // Particle sculpture behind the content: every section of the page gets a shape. Sections that set
 // data-morph keep theirs; the rest take the next one from a rotating set.
 {
-  const cycle = ['orbit', 'globe', 'helix', 'modules', 'bars', 'wave', 'rings'];
+  const cycle = ['team', 'chip', 'resume', 'code', 'briefcase', 'bot', 'handshake', 'network', 'calendar', 'chart'];
   $$('main > section:not([data-morph])').forEach((sec, i) => { sec.dataset.morph = cycle[i % cycle.length]; sec.dataset.morphSide = i % 2 ? 'left' : 'right'; });
   const mc = document.createElement('canvas'); mc.className = 'morph-field'; mc.setAttribute('aria-hidden', 'true');
   document.body.prepend(mc);

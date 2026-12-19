@@ -1,12 +1,13 @@
 # Snyder Staffing
 
-> Snyder Staffing is a US staffing agency and technology company. It provides staffing, payroll, background checks, co-recruitment, resume and interview support, and builds AI agents, CRM systems, SaaS platforms, MVPs and websites — as one connected service. Tagline: "From Talent to Technology."
+> Snyder Staffing is a staffing agency and technology company operating in the United States, United Kingdom, India, the UAE, Canada, Australia and New Zealand. It provides staffing, payroll, background checks, co-recruitment, resume and interview support, and builds AI agents, CRM systems, SaaS platforms, MVPs and websites — as one connected service. Tagline: "From Talent to Technology."
 
 - Website: https://snyderstaffing.com
 - Email: info@snyderstaffing.com (all enquiries and pricing; replies within one business day)
 - Phone: +1 (941) 940-9896
 - Hours: Monday–Friday, 9:00 AM – 6:00 PM Eastern
-- Serves: teams across the United States and worldwide
+- Locations: United States, United Kingdom, India, United Arab Emirates, Canada, Australia, New Zealand
+- Job seekers: open roles via the micro1 partnership at https://refer.micro1.ai/opportunities
 
 ## Services
 

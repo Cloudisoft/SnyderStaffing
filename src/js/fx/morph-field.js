@@ -1,8 +1,26 @@
 // Scroll-driven particle sculpture: one fixed cloud of points that re-forms into a new shape for
-// each section (gear, globe, orbit, helix, bars, modules…). Sections opt in with data-morph="shape"
+// each section (the Snyder gear, a globe, and staffing/tech pictograms such as a team, a résumé,
+// a handshake, a chip or code brackets). Sections opt in with data-morph="shape"
 // and can pin the shape with data-morph-side="left|right|center"; "off" fades the cloud away so it
 // never competes with sections that carry their own 3D or video.
 import * as THREE from 'three';
+import iUsers from 'lucide-static/icons/users.svg?raw';
+import iBriefcase from 'lucide-static/icons/briefcase-business.svg?raw';
+import iResume from 'lucide-static/icons/file-user.svg?raw';
+import iHandshake from 'lucide-static/icons/handshake.svg?raw';
+import iChip from 'lucide-static/icons/cpu.svg?raw';
+import iCode from 'lucide-static/icons/code-xml.svg?raw';
+import iBot from 'lucide-static/icons/bot.svg?raw';
+import iHeadset from 'lucide-static/icons/headset.svg?raw';
+import iChart from 'lucide-static/icons/chart-column-increasing.svg?raw';
+import iNetwork from 'lucide-static/icons/network.svg?raw';
+import iSearch from 'lucide-static/icons/user-search.svg?raw';
+import iCalendar from 'lucide-static/icons/calendar-check.svg?raw';
+
+// Staffing and technology pictograms the cloud can become. Each is rasterised once and its strokes
+// sampled into points, so the particles draw a recognisable icon rather than an abstract figure.
+const ICONS = { team: iUsers, briefcase: iBriefcase, resume: iResume, handshake: iHandshake, chip: iChip, code: iCode, bot: iBot, headset: iHeadset, chart: iChart, network: iNetwork, search: iSearch, calendar: iCalendar };
+export const FLAT = new Set(['gear', ...Object.keys(ICONS)]);
 
 const TAU = Math.PI * 2;
 const rand = (() => { let s = 1337; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); })();
@@ -36,38 +54,35 @@ const SHAPES = {
     if (i < n * 0.78) { const y = 1 - (i / (n * 0.78)) * 2; const r = Math.sqrt(1 - y * y); const t = i * 2.39996; v.set(Math.cos(t) * r, y, Math.sin(t) * r).multiplyScalar(1.85); }
     else { const a = rand() * TAU; const r = 2.5 + gauss() * 0.04; v.set(Math.cos(a) * r, gauss() * 0.03, Math.sin(a) * r).applyAxisAngle(new THREE.Vector3(1, 0, 0.3).normalize(), 0.45); }
   }),
-  orbit: (n) => fill(n, (i, v) => {
-    if (i < n * 0.25) { const a = rand() * TAU, p = Math.acos(2 * rand() - 1), r = 0.55 * Math.pow(rand(), 0.6); v.set(Math.sin(p) * Math.cos(a) * r, Math.cos(p) * r, Math.sin(p) * Math.sin(a) * r); }
-    else { const ring = i % 3; const a = rand() * TAU; const R = [1.4, 2.0, 2.6][ring]; const r = R + gauss() * 0.06; v.set(Math.cos(a) * r, gauss() * 0.05, Math.sin(a) * r); v.applyAxisAngle(new THREE.Vector3(1, 0, 0), 1.1 + ring * 0.25); v.applyAxisAngle(new THREE.Vector3(0, 0, 1), ring * 0.5 - 0.4); }
-  }),
-  helix: (n) => fill(n, (i, v) => {
-    const t = rand(); const y = (t - 0.5) * 4.6; const a = t * TAU * 2.4;
-    if (i % 5 === 0) { const s = rand() * 2 - 1; v.set(Math.cos(a) * 0.9 * s, y, Math.sin(a) * 0.9 * s); }
-    else { const side = i % 2 ? 0 : Math.PI; v.set(Math.cos(a + side) * 0.9 + gauss() * 0.04, y, Math.sin(a + side) * 0.9 + gauss() * 0.04); }
-  }),
-  bars: (n) => fill(n, (i, v) => {
-    const cols = 6, rows = 4; const c = i % (cols * rows); const cx = c % cols, cz = Math.floor(c / cols);
-    const h = 0.5 + Math.abs(Math.sin(cx * 1.7 + cz * 0.9)) * 2.4 + (cx / cols) * 1.2;
-    const face = rand(); let x = (rand() - 0.5) * 0.42, z = (rand() - 0.5) * 0.42; if (face < 0.5) x = Math.sign(x || 1) * 0.21; else z = Math.sign(z || 1) * 0.21;
-    v.set((cx - (cols - 1) / 2) * 0.62 + x, rand() * h - 1.6, (cz - (rows - 1) / 2) * 0.62 + z);
-  }),
-  modules: (n) => fill(n, (i, v) => {
-    const c = i % 27; const gx = (c % 3) - 1, gy = (Math.floor(c / 3) % 3) - 1, gz = Math.floor(c / 9) - 1;
-    const s = 0.5; const p = [rand() - 0.5, rand() - 0.5, rand() - 0.5]; const ax = Math.floor(rand() * 3); p[ax] = Math.sign(p[ax] || 1) * 0.5;
-    v.set(gx * 1.15 + p[0] * s * 2, gy * 1.15 + p[1] * s * 2, gz * 1.15 + p[2] * s * 2).multiplyScalar(0.85);
-  }),
-  rings: (n) => fill(n, (i, v) => {
-    const k = i % 3; const a = rand() * TAU; const r = 1.05 + gauss() * 0.05;
-    v.set(Math.cos(a) * r, Math.sin(a) * r, gauss() * 0.05);
-    if (k === 1) v.applyAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 2);
-    v.x += (k - 1) * 1.15; v.y += k === 1 ? 0.15 : 0;
-  }),
-  wave: (n) => fill(n, (i, v) => {
-    const x = (rand() - 0.5) * 5.6, z = (rand() - 0.5) * 3.2;
-    v.set(x, Math.sin(x * 1.6) * Math.cos(z * 1.2) * 0.55 + Math.sin(x * 4) * 0.12, z);
-  }),
   scatter: (n) => fill(n, (i, v) => { v.set(gauss() * 4, gauss() * 2.6, gauss() * 2.5); }),
 };
+
+const ICON_PIX = 256;
+function iconMask(svg) {
+  const src = svg.replace(/stroke-width="[^"]*"/, 'stroke-width="1.6"').replace(/width="24"/, `width="${ICON_PIX}"`).replace(/height="24"/, `height="${ICON_PIX}"`).replace(/currentColor/g, '#fff');
+  return new Promise((res) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas'); c.width = c.height = ICON_PIX;
+      const g = c.getContext('2d'); g.drawImage(img, 0, 0, ICON_PIX, ICON_PIX);
+      const d = g.getImageData(0, 0, ICON_PIX, ICON_PIX).data; const pts = [];
+      for (let y = 0; y < ICON_PIX; y++) for (let x = 0; x < ICON_PIX; x++) if (d[(y * ICON_PIX + x) * 4 + 3] > 120) pts.push(x, y);
+      res(pts);
+    };
+    img.onerror = () => res(null);
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(src);
+  });
+}
+function iconShape(pix, n) {
+  const count = pix.length / 2; const s = 4.6 / ICON_PIX;
+  return fill(n, (i, v) => {
+    const j = Math.floor(rand() * count) * 2;
+    v.set((pix[j] + rand() - ICON_PIX / 2) * s, (ICON_PIX / 2 - pix[j + 1] - rand()) * s, gauss() * 0.14 + (i % 2 ? 0.08 : -0.08));
+  });
+}
+export async function loadIconShapes() {
+  await Promise.all(Object.entries(ICONS).map(async ([k, svg]) => { const pix = await iconMask(svg); if (pix?.length) SHAPES[k] = (n) => iconShape(pix, n); }));
+}
 
 const VERT = /* glsl */ `
   attribute vec3 posB; attribute float aRand;
@@ -99,13 +114,14 @@ const FRAG = /* glsl */ `
     gl_FragColor = vec4(col, a * uOpacity * (1.0 - vDepth * 0.65));
   }`;
 
-export function initMorphField(canvas, { gsap, ScrollTrigger, reduced = false } = {}) {
+export async function initMorphField(canvas, { gsap, ScrollTrigger, reduced = false } = {}) {
   if (!canvas) return null;
+  await loadIconShapes();
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'low-power' }); } catch (e) { return null; }
   const small = innerWidth < 760;
-  const N = small ? 4500 : 9000;
-  const dpr = Math.min(devicePixelRatio || 1, 1.5);
+  const N = small ? 3600 : 9000;
+  const dpr = Math.min(devicePixelRatio || 1, small ? 1.25 : 1.5);
   renderer.setPixelRatio(dpr);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 60); camera.position.z = 9;
@@ -119,7 +135,7 @@ export function initMorphField(canvas, { gsap, ScrollTrigger, reduced = false } 
   geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 20);
 
   const uniforms = {
-    uMix: { value: 1 }, uTime: { value: 0 }, uSize: { value: small ? 3 : 3.8 }, uPixel: { value: dpr },
+    uMix: { value: 1 }, uTime: { value: 0 }, uSize: { value: small ? 3.4 : 3.8 }, uPixel: { value: dpr },
     uColorA: { value: new THREE.Color() }, uColorB: { value: new THREE.Color() }, uOpacity: { value: 0 },
   };
   const mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms, transparent: true, depthWrite: false });
@@ -134,8 +150,22 @@ export function initMorphField(canvas, { gsap, ScrollTrigger, reduced = false } 
   };
   setTheme(); addEventListener('themechange', setTheme);
 
-  const resize = () => { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
-  resize(); addEventListener('resize', resize);
+  // On narrow screens shrink the sculpture to fit the width and keep it quieter behind the copy.
+  let fit = 1, peak = 1;
+  const resize = () => {
+    const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    const visW = Math.tan(THREE.MathUtils.degToRad(20)) * 9 * camera.aspect * 2;
+    fit = Math.min(1, (visW * 0.82) / 5); peak = w < 760 ? 0.5 : 1;
+    holder.scale.setScalar(fit);
+  };
+  resize();
+  // Ignore the address bar sliding in and out on phones (height-only changes): re-allocating the
+  // canvas mid-scroll is what makes mobile scrolling hitch.
+  let lastW = innerWidth, lastH = innerHeight;
+  addEventListener('resize', () => {
+    if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 160) return;
+    lastW = innerWidth; lastH = innerHeight; resize();
+  });
 
   /* morph controller */
   const state = { current: 'scatter', side: 'right', x: 0, xTarget: 0, opacity: 0 };
@@ -154,7 +184,7 @@ export function initMorphField(canvas, { gsap, ScrollTrigger, reduced = false } 
     const halfW = Math.tan(THREE.MathUtils.degToRad(20)) * 9 * camera.aspect;
     state.xTarget = !wide || side === 'center' ? 0 : (side === 'left' ? -1 : 1) * halfW * 0.5;
     const off = name === 'off';
-    gsap.to(state, { opacity: off ? 0 : 1, duration: off ? 0.6 : 1.2, ease: 'power2.out' });
+    gsap.to(state, { opacity: off ? 0 : peak, duration: off ? 0.6 : 1.2, ease: 'power2.out' });
     if (off || name === state.current) return;
     state.current = name;
     freeze(); posB.set(shape(name));
@@ -187,9 +217,9 @@ export function initMorphField(canvas, { gsap, ScrollTrigger, reduced = false } 
     canvas.style.visibility = state.opacity < 0.01 ? 'hidden' : 'visible';
     if (state.opacity < 0.01) return;
     holder.position.x = state.x;
-    // flat shapes (the mark, rings, wave) sway so they stay readable; volumes turn freely
-    const flat = state.current === 'gear' || state.current === 'rings' || state.current === 'wave';
-    points.rotation.y = (flat ? Math.sin(t * 0.3) * 0.55 : t * 0.12 + scrollY * 0.0004) + pointer.sx * 0.6;
+    // flat shapes (the mark and the pictograms) sway so they stay readable; volumes turn freely
+    const flat = FLAT.has(state.current);
+    points.rotation.y = (flat ? Math.sin(t * 0.3) * (state.current === 'gear' ? 0.55 : 0.28) : t * 0.12 + scrollY * 0.0004) + pointer.sx * 0.5;
     points.rotation.x = (flat ? 0.05 : 0.25) + pointer.sy * 0.3;
     renderer.render(scene, camera);
   };

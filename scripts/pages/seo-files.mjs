@@ -5,7 +5,7 @@
 //   llms-full.txt— the same, with every service, price and FAQ answer spelled out
 //   .og.json     — the list of share cards scripts/render-og.mjs draws
 import fs from 'node:fs';
-import { company, services, pricing, products, demos, partners, faq, videos, process as steps } from '../../src/data/site.mjs';
+import { company, services, pricing, products, demos, partners, faq, videos, locations, process as steps } from '../../src/data/site.mjs';
 import { BUILD_DATE, ogImage, ogSlug } from './seo.mjs';
 
 const URL = company.url;
@@ -58,13 +58,14 @@ Sitemap: ${URL}/sitemap.xml
   const priceLine = (p) => `- ${p.name}: ${p.prefix ? `${p.prefix.toLowerCase()} ` : ''}${p.price} ${p.period} — ${p.blurb}`;
   const head = `# ${company.name}
 
-> ${company.name} is a US staffing agency and technology company. It provides staffing, payroll, background checks, co-recruitment, resume and interview support, and builds AI agents, CRM systems, SaaS platforms, MVPs and websites — as one connected service. Tagline: "From Talent to Technology."
+> ${company.name} is a staffing agency and technology company operating in the United States, United Kingdom, India, the UAE, Canada, Australia and New Zealand. It provides staffing, payroll, background checks, co-recruitment, resume and interview support, and builds AI agents, CRM systems, SaaS platforms, MVPs and websites — as one connected service. Tagline: "From Talent to Technology."
 
 - Website: ${URL}
 - Email: ${company.email} (all enquiries and pricing; replies within one business day)
 - Phone: ${company.phone}
 - Hours: Monday–Friday, 9:00 AM – 6:00 PM Eastern
-- Serves: teams across the United States and worldwide
+- Locations: ${locations.map((l) => l.country).join(', ')}
+- Job seekers: open roles via the micro1 partnership at ${partners.find((p) => p.jobsUrl).jobsUrl}
 `;
   const pricingBlock = `## Pricing
 
