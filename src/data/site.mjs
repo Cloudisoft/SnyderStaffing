@@ -10,20 +10,35 @@ export const company = {
   formEndpoint: 'https://formsubmit.co/ajax/info@snyderstaffing.com',
   phone: '+1 (941) 940-9896',
   phoneHref: 'tel:+19419409896',
+  // Both numbers take calls and WhatsApp messages.
+  phones: [
+    { region: 'USA', code: 'us', display: '+1 (941) 940-9896', tel: '+19419409896', wa: '19419409896' },
+    { region: 'India', code: 'in', display: '+91 96607 36553', tel: '+919660736553', wa: '919660736553' },
+  ],
+  address: { street: '30 N Gould St', city: 'Sheridan', region: 'WY', postal: '82801', country: 'US' },
   hours: 'Mon–Fri · 9:00 AM – 6:00 PM EST',
-  linkedin: 'https://linkedin.com/',
+  linkedin: 'https://www.linkedin.com/company/snyder-staffing/',
   url: 'https://snyderstaffing.com',
 };
 
 // Where Snyder works. Flags are served from /flags (flag-icons, MIT); tz drives the live local clock.
 export const locations = [
-  { code: 'us', country: 'United States', region: 'North America', tz: 'America/New_York' },
-  { code: 'gb', country: 'United Kingdom', region: 'Europe', tz: 'Europe/London' },
-  { code: 'in', country: 'India', region: 'South Asia', tz: 'Asia/Kolkata' },
-  { code: 'ae', country: 'United Arab Emirates', region: 'Middle East', tz: 'Asia/Dubai' },
-  { code: 'ca', country: 'Canada', region: 'North America', tz: 'America/Toronto' },
-  { code: 'au', country: 'Australia', region: 'Asia Pacific', tz: 'Australia/Sydney' },
-  { code: 'nz', country: 'New Zealand', region: 'Asia Pacific', tz: 'Pacific/Auckland' },
+  { code: 'us', country: 'United States', region: 'North America', tz: 'America/New_York', lat: 44.8, lng: -106.96, office: '30 N Gould St, Sheridan, WY 82801', phone: 0 },
+  { code: 'gb', country: 'United Kingdom', region: 'Europe', tz: 'Europe/London', lat: 51.5, lng: -0.12 },
+  { code: 'in', country: 'India', region: 'South Asia', tz: 'Asia/Kolkata', lat: 23.0, lng: 77.5, phone: 1 },
+  { code: 'ae', country: 'United Arab Emirates', region: 'Middle East', tz: 'Asia/Dubai', lat: 25.2, lng: 55.3 },
+  { code: 'ca', country: 'Canada', region: 'North America', tz: 'America/Toronto', lat: 49.5, lng: -84.0 },
+  { code: 'au', country: 'Australia', region: 'Asia Pacific', tz: 'Australia/Sydney', lat: -30.5, lng: 145.0 },
+  { code: 'nz', country: 'New Zealand', region: 'Asia Pacific', tz: 'Pacific/Auckland', lat: -40.5, lng: 175.0 },
+];
+
+// Job categories on the careers board (the domains micro1 files its open roles under).
+export const jobDomains = [
+  ['software-engineering', 'Software Engineering'], ['ai-machine-learning', 'AI & Machine Learning'], ['data-analysis', 'Data Analysis'],
+  ['cybersecurity', 'Cybersecurity'], ['applied-engineering', 'Applied Engineering'], ['robotics', 'Robotics'], ['medicine', 'Medicine'],
+  ['finance', 'Finance'], ['law', 'Law'], ['business-operations', 'Business Operations'], ['sales-marketing', 'Sales & Marketing'],
+  ['education', 'Education'], ['sciences-research', 'Sciences & Research'], ['language-audio', 'Language & Audio'], ['arts-design', 'Arts & Design'],
+  ['humanities', 'Humanities'], ['retail-hospitality', 'Retail & Hospitality'], ['skilled-trades-construction', 'Skilled Trades & Construction'], ['generalist', 'Generalist'],
 ];
 
 export const stats = [
@@ -305,7 +320,7 @@ export const nav = [
   { label: 'Pricing', href: '/pricing/' },
   { label: 'Products', href: '/products/' },
   { label: 'Ecosystem', href: '/ecosystem/' },
-  { label: 'Process', href: '/process/' },
+  { label: 'Careers', href: '/careers/' },
   { label: 'Work', href: '/work/' },
   { label: 'About', href: '/about/' },
 ];

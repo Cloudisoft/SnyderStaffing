@@ -1,7 +1,7 @@
 {
   "name": "snyder-staffing-site",
   "version": "1.0.0",
-  "description": "Snyder Staffing \u2014 3D motion website",
+  "description": "Snyder Staffing — 3D motion website",
   "scripts": {
     "pages": "node scripts/build-pages.mjs",
     "predev": "npm run pages",
@@ -25,6 +25,7 @@
   },
   "homepage": "https://github.com/Cloudisoft/SnyderStaffing#readme",
   "devDependencies": {
+    "dotted-map": "^3.1.0",
     "lucide-static": "^1.94.0",
     "opentype.js": "^2.0.2",
     "topojson-client": "^3.1.0",

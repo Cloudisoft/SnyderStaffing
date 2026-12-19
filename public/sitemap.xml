@@ -251,6 +251,13 @@
     <image:image><image:loc>https://snyderstaffing.com/og/about.jpg</image:loc><image:title>About</image:title></image:image>
   </url>
   <url>
+    <loc>https://snyderstaffing.com/careers/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/careers.jpg</image:loc><image:title>Open roles, updated live</image:title></image:image>
+  </url>
+  <url>
     <loc>https://snyderstaffing.com/contact/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>

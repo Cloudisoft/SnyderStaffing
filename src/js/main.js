@@ -260,6 +260,7 @@ const loaders = {
   home: () => import('./pages/home.js'),
   ecosystem: () => import('./pages/ecosystem.js'),
   process: () => import('./pages/process.js'),
+  careers: () => import('./pages/careers.js'),
   services: () => import('./pages/process.js'),
   'demo-voice': () => import('./demos/voice.js'),
   'demo-scheduling': () => import('./demos/scheduling.js'),

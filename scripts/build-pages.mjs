@@ -2,10 +2,10 @@
 // Run: node scripts/build-pages.mjs  (also runs automatically before `npm run dev` / `npm run build`).
 import fs from 'node:fs';
 import {
-  company, stats, heroStats, services, partners, products, demos, process as steps, tech, clients,
+  company, jobDomains, stats, heroStats, services, partners, products, demos, process as steps, tech, clients,
   testimonials, faq, work, videos, pricing, pricingMailto,
 } from '../src/data/site.mjs';
-import { icon, esc, sectionHead, videoEl, btn, serviceCard, appCta, partnerLogo, ctaBand, pageHero, shell, write, locationsBlock, jobsStrip } from './pages/lib.mjs';
+import { icon, esc, sectionHead, videoEl, btn, serviceCard, appCta, partnerLogo, ctaBand, pageHero, shell, write, locationsBlock, jobsStrip, waLink, addressLine } from './pages/lib.mjs';
 import { faqPage, serviceSchema, pricingSchema, productSchemas, videoSchemas, ogSlug, BUILD_DATE } from './pages/seo.mjs';
 import { writeSeoFiles } from './pages/seo-files.mjs';
 
@@ -36,7 +36,7 @@ const serviceFaq = (s, plan) => [
   { q: `What does Snyder Staffing’s ${s.name} service include?`, a: `${s.short} It covers ${listJoin(s.deliverables)}.` },
   { q: `What results can I expect from ${s.name}?`, a: `${s.outcomes.join('. ')}.` },
   { q: `How much does ${s.name} cost?`, a: plan ? `${s.name} is ${planPrice(plan)}. Email ${company.email} with what you need and we confirm scope and price within one business day.` : `${s.name} is priced per engagement after a short consultation. Email ${company.email} and we reply with a scoped quote within one business day.` },
-  { q: `How do I get started with ${s.name}?`, a: `Email ${company.email}, call ${company.phone} or use the contact form at snyderstaffing.com/contact. We respond within one business day and can combine ${s.name} with any other Snyder service.` },
+  { q: `How do I get started with ${s.name}?`, a: `Email ${company.email}, call or WhatsApp ${company.phones.map((p) => `${p.display} (${p.region})`).join(' or ')}, or use the contact form at snyderstaffing.com/contact. We respond within one business day and can combine ${s.name} with any other Snyder service.` },
 ];
 const svc = Object.fromEntries(services.map((s) => [s.slug, s]));
 const counter = (s) => `<span class="num" data-count="${s.value}" data-suffix="${s.suffix}">0${s.suffix}</span>`;
@@ -153,7 +153,8 @@ const contactForm = (compact = false) => `<form class="contact-form${compact ? '
 
 const contactInfo = `<div class="contact-info">
   <a class="ci" href="mailto:${company.email}">${icon('mail')}<span><small>Email</small>${company.email}</span></a>
-  <a class="ci" href="${company.phoneHref}">${icon('phone')}<span><small>Phone</small>${company.phone}</span></a>
+  ${company.phones.map((p) => `<div class="ci ci-phone">${icon('phone')}<span><small>${p.region} · call or WhatsApp</small><a href="tel:${p.tel}">${p.display}</a></span><a class="wa-btn" href="${waLink(p)}" target="_blank" rel="noopener" aria-label="WhatsApp ${p.region} ${p.display}">${icon('whatsapp')}<span>WhatsApp</span></a></div>`).join('')}
+  <div class="ci">${icon('map-pin')}<span><small>US office</small>${addressLine()}</span></div>
   <div class="ci">${icon('clock')}<span><small>Hours</small>${company.hours}</span></div>
   <a class="ci" href="${company.linkedin}" target="_blank" rel="noopener">${icon('linkedin')}<span><small>LinkedIn</small>Snyder Staffing</span></a>
 </div>`;
@@ -602,6 +603,43 @@ page({
   ${partnersBlock}
   ${ctaBand()}`,
 });
+
+/* ------------------------------------------------------------------ CAREERS */
+{
+  const jobsFaq = [
+    { q: 'Where do the open roles on this page come from?', a: 'The board lists live remote opportunities from our partner micro1, refreshed every few minutes. Each listing opens the official application, and Snyder recruiters support candidates through the process.' },
+    { q: 'Are these jobs remote?', a: 'Most roles on the board are remote, contract or freelance expert engagements paid hourly. Each listing shows its pay range and the skills it asks for.' },
+    { q: 'Can I send my résumé to Snyder directly?', a: `Yes. Email your résumé to ${company.email} with the role or field you want, or message us on WhatsApp at ${company.phones.map((p) => `${p.display} (${p.region})`).join(' or ')}. We match candidates to client roles as they open.` },
+    { q: 'Which countries do you hire in?', a: 'We work with clients and candidates in the United States, United Kingdom, India, the United Arab Emirates, Canada, Australia and New Zealand, and many remote roles are open worldwide.' },
+  ];
+  const resumeMail = `mailto:${company.email}?subject=${encodeURIComponent('Résumé — open to opportunities')}`;
+  page({
+    route: '/careers/', page: 'careers', active: '/careers/', title: 'Careers', priority: '0.8',
+    seoTitle: 'Careers & Open Remote Jobs | Snyder Staffing', crumbs: [['Careers', '/careers/']], pageType: 'CollectionPage',
+    ogHeading: 'Open roles, updated live', ogKicker: 'Careers',
+    graph: [faqPage(jobsFaq)],
+    description: 'Browse live remote jobs in software, AI, data, medicine, finance, law and more — through Snyder Staffing and our micro1 partnership.',
+    body: `${pageHero({ kicker: 'Careers', title: 'Find your next role. <em>Work from anywhere.</em>', lead: 'Live remote opportunities across engineering, AI, data, medicine, finance, law and more — sourced through our micro1 partnership and backed by Snyder recruiters.', video: 'talent-network',
+      actions: btn('Browse open roles', '#jobs', 'primary', 'arrow-down') + `<a class="btn btn-ghost" href="${resumeMail}"><span>Send your résumé</span>${icon('mail')}</a>` })}
+  <section class="section jobs-sec" id="jobs" data-morph="off"><div class="wrap">
+    ${sectionHead({ kicker: 'Open roles', title: 'Live jobs, <em>updated every few minutes.</em>', lead: 'Search by title or skill, filter by field, and apply in a couple of clicks.' })}
+    <form class="jobs-tools" data-jobs-form role="search" onsubmit="return false">
+      <label class="jobs-search">${icon('search')}<input type="search" name="q" placeholder="Search roles or skills, e.g. React, nurse, finance" aria-label="Search jobs" autocomplete="off"></label>
+      <label class="jobs-select">${icon('layers')}<select name="domain" aria-label="Filter by field"><option value="">All fields</option>${jobDomains.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>
+    </form>
+    <p class="jobs-status" data-jobs-status role="status" aria-live="polite">Loading open roles…</p>
+    <div class="jobs-grid" data-jobs-grid aria-busy="true">${Array.from({ length: 6 }, () => '<div class="job-card job-skel" aria-hidden="true"><i></i><i></i><i></i></div>').join('')}</div>
+    <div class="jobs-more"><button type="button" class="btn btn-ghost" data-jobs-more hidden><span>Load more roles</span>${icon('plus')}</button></div>
+    <noscript><p class="jobs-status">Turn on JavaScript to load the live board, or <a href="${partners[0].jobsUrl}">browse open roles on micro1</a>.</p></noscript>
+    ${jobsStrip()}
+  </div></section>
+  <section class="section" data-morph="team"><div class="wrap">${sectionHead({ kicker: 'Why Snyder', title: 'A recruiter in your corner, <em>not just a job board.</em>', center: true })}
+    <div class="feature-grid">${[['globe', 'Remote-first roles', 'Work with teams in seven countries without relocating. Most roles are fully remote.'], ['bot', 'AI-fast screening', 'micro1’s AI interview gets your skills in front of hiring teams in days, not weeks.'], ['user-check', 'Human matching', 'Snyder recruiters review profiles and put you forward for the roles that fit.'], ['wallet', 'Onboarding & payroll handled', 'Contracts, background checks and payroll run through one team once you’re placed.']].map(([ic, t, d], i) => `<div class="feature" data-reveal style="--d:${i * 0.07}s"><span class="app-icon">${icon(ic)}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+  </div></section>
+  ${faqSection(jobsFaq, 'Careers, <em>answered.</em>')}
+  ${ctaBand({ title: 'Not seeing your role?', text: `Send your résumé to ${company.email} or WhatsApp us — we match candidates to new client roles every week.` })}`,
+  });
+}
 
 /* ------------------------------------------------------------------ CONTACT */
 page({

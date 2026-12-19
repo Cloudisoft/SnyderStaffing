@@ -62,7 +62,10 @@ Sitemap: ${URL}/sitemap.xml
 
 - Website: ${URL}
 - Email: ${company.email} (all enquiries and pricing; replies within one business day)
-- Phone: ${company.phone}
+- Phone and WhatsApp: ${company.phones.map((p) => `${p.display} (${p.region})`).join(', ')}
+- Address: ${company.address.street}, ${company.address.city}, ${company.address.region} ${company.address.postal}, USA
+- LinkedIn: ${company.linkedin}
+- Careers and open jobs: ${URL}/careers/
 - Hours: Monday–Friday, 9:00 AM – 6:00 PM Eastern
 - Locations: ${locations.map((l) => l.country).join(', ')}
 - Job seekers: open roles via the micro1 partnership at ${partners.find((p) => p.jobsUrl).jobsUrl}

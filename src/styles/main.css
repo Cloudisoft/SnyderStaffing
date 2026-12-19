@@ -91,7 +91,7 @@ em { font-style: normal; background: var(--grad); -webkit-background-clip: text;
 .sec-head.center { text-align: center; margin-inline: auto; }
 .sec-head.center .lead { margin-inline: auto; }
 [data-split] .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-[data-split] .w > span { display: inline-block; will-change: transform; }
+[data-split] .w > span { display: inline-block; }
 [data-split] em { background: none; color: inherit; }
 [data-split] em .w > span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .04em; }
 
@@ -734,9 +734,9 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 .scroll-rail i.now { width: 24px; background: var(--o-2); box-shadow: 0 0 10px rgb(255 122 26 / .6); }
 @media (max-width: 900px) { .scroll-rail { display: none; } }
 /* reveals come into focus as they rise */
-.js [data-reveal] { filter: blur(6px); transition: opacity 1s var(--ease) var(--d, 0s), transform 1s var(--ease) var(--d, 0s), filter 1s var(--ease) var(--d, 0s); }
-.js [data-reveal].in { filter: none; }
-@media (prefers-reduced-motion: reduce) { .js [data-reveal] { filter: none; } .morph-field { display: none; } }
+/* reveals animate only opacity and transform (compositor-only); an animated blur repaints every frame */
+.js [data-reveal] { transition: opacity 1s var(--ease) var(--d, 0s), transform 1s var(--ease) var(--d, 0s); }
+@media (prefers-reduced-motion: reduce) { .js [data-reveal] { transform: none; } .morph-field { display: none; } }
 
 /* ---------- global presence ---------- */
 .loc-grid { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
@@ -764,8 +764,80 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
   .loc-card .flag { width: 38px; height: 28.5px; }
 }
 
-/* ---------- phones: keep scrolling at 60fps ---------- */
-@media (max-width: 760px) {
-  /* stacked blurs are the most expensive thing a phone composites while scrolling; the header keeps its own */
-  main *, .site-footer * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+/* ---------- smooth scrolling ----------
+   The particle layers behind the page redraw every frame, so any element with backdrop-filter has to
+   re-blur its backdrop every frame too — dozens of them made scrolling stutter. Content surfaces use
+   solid tints instead; only the header and menus keep a real blur. */
+main *, .site-footer * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.float-card { background: linear-gradient(160deg, rgba(30, 33, 42, .94), rgba(14, 16, 22, .9)); }
+[data-theme="light"] .float-card { background: linear-gradient(160deg, rgba(255, 255, 255, .96), rgba(246, 242, 236, .92)); }
+.hero-orbit-labels span, .eco-labels span, .braid li, .duo, .pin { background: rgb(var(--shade) / .88); }
+
+
+/* ---------- countries we serve: dotted world map ---------- */
+.wm-wrap { margin: 48px auto 0; max-width: 1100px; }
+.world-map { width: 100%; height: auto; display: block; overflow: visible; }
+.wm-dots circle { fill: rgb(var(--tint) / .2); }
+[data-theme="light"] .wm-dots circle { fill: rgb(var(--tint) / .28); }
+.wm-arc { fill: none; stroke: #ff7a1a; stroke-width: .22; stroke-linecap: round; stroke-dasharray: 1.4 1; opacity: .75; animation: wm-flow 2.4s linear infinite; animation-delay: calc(var(--i) * -.3s); }
+.wm-dot { fill: #ff6a1a; stroke: rgb(var(--shade)); stroke-width: .25; }
+.wm-pulse { fill: #ff6a1a; opacity: .35; transform-box: fill-box; transform-origin: center; animation: wm-pulse 2.6s ease-out infinite; animation-delay: calc(var(--i) * .35s); }
+.wm-pin image { filter: drop-shadow(0 .2px .5px rgb(0 0 0 / .5)); }
+@keyframes wm-flow { to { stroke-dashoffset: -4.8; } }
+@keyframes wm-pulse { 0% { transform: scale(.6); opacity: .55; } 100% { transform: scale(3.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .wm-arc, .wm-pulse { animation: none; } }
+.loc-extra { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 8px; font-size: .82rem; color: var(--text-2); }
+.loc-extra .ico { width: 14px; height: 14px; color: var(--accent-text); flex: none; }
+.loc-extra a { display: inline-flex; align-items: center; gap: 6px; }
+.loc-extra a:hover { color: var(--accent-text); }
+.loc-extra .loc-wa .ico, .f-wa .ico, .wa-btn .ico { color: #25d366; }
+
+/* ---------- phone + WhatsApp ---------- */
+.ci-phone { align-items: center; }
+.ci-phone > span { flex: 1; }
+.wa-btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px; border: 1px solid rgb(37 211 102 / .45); background: rgb(37 211 102 / .1); font-size: .82rem; font-weight: 600; white-space: nowrap; transition: background .3s; }
+.wa-btn:hover { background: rgb(37 211 102 / .2); }
+.wa-btn .ico { width: 16px; height: 16px; }
+.f-phone { display: flex; align-items: center; gap: 10px; }
+.f-phone > a:first-child { display: inline-flex; align-items: center; gap: 10px; }
+.f-wa { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgb(37 211 102 / .4); }
+.f-wa .ico { width: 15px; height: 15px; }
+.js-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- careers job board ---------- */
+.jobs-tools { display: grid; grid-template-columns: 1fr 280px; gap: 12px; margin-top: 40px; }
+.jobs-search, .jobs-select { display: flex; align-items: center; gap: 10px; padding: 0 16px; height: 54px; border: 1px solid var(--line-2); border-radius: 14px; background: rgb(var(--tint) / .04); transition: border-color .3s; }
+.jobs-search:focus-within, .jobs-select:focus-within { border-color: rgb(255 106 26 / .6); }
+.jobs-search .ico, .jobs-select .ico { width: 18px; height: 18px; color: var(--muted); flex: none; }
+.jobs-search input, .jobs-select select { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; }
+.jobs-select select { appearance: none; cursor: pointer; }
+.jobs-select select option { color: #111; }
+.jobs-status { margin: 18px 0 0; color: var(--muted); font-size: .92rem; }
+.jobs-status a { color: var(--accent-text); text-decoration: underline; }
+.jobs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+.job-card { display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid var(--line-2); border-radius: var(--radius-sm); background: linear-gradient(170deg, rgb(var(--tint) / .05), rgb(var(--tint) / .015)); transition: border-color .3s, transform .3s; }
+.job-card:hover { border-color: rgb(255 106 26 / .55); transform: translateY(-3px); }
+.job-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.job-field { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-text); }
+.job-pay { font-size: .82rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgb(43 213 118 / .12); color: var(--ok-text, #2bd576); white-space: nowrap; }
+.job-card h3 { margin: 0; font-size: 1.08rem; line-height: 1.3; }
+.job-meta { display: flex; align-items: center; gap: 6px; margin: 0; font-size: .82rem; color: var(--muted); }
+.job-meta .ico { width: 14px; height: 14px; }
+.job-skills { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; padding: 0; }
+.job-skills li { font-size: .72rem; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--text-2); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.job-apply { margin-top: auto; padding-top: 8px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: .9rem; color: var(--accent-text); }
+.job-apply .ico { width: 16px; height: 16px; }
+.job-skel { min-height: 190px; }
+.job-skel i { display: block; height: 14px; border-radius: 6px; background: rgb(var(--tint) / .08); animation: skel 1.4s ease-in-out infinite; }
+.job-skel i:nth-child(1) { width: 40%; } .job-skel i:nth-child(2) { width: 85%; height: 20px; } .job-skel i:nth-child(3) { width: 60%; }
+@keyframes skel { 50% { opacity: .45; } }
+.jobs-more { display: flex; justify-content: center; margin-top: 26px; }
+@media (max-width: 1000px) { .jobs-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+  .jobs-tools { grid-template-columns: 1fr; }
+  .jobs-grid { grid-template-columns: 1fr; }
+  .ci-phone { flex-wrap: wrap; }
+  .wm-wrap { margin-top: 28px; }
 }
+/* text-dense surfaces sit on a solid base so the particle layer never runs through their copy */
+.form-card, .job-card, .loc-card, .contact-info .ci, .faq-item, .price-card { background-color: rgb(var(--shade) / .9); }

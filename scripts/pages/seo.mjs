@@ -27,11 +27,13 @@ export const organization = () => ({
   telephone: company.phoneHref.replace('tel:', ''),
   areaServed: locations.map((l) => ({ '@type': 'Country', name: l.country })),
   knowsAbout: services.map((s) => s.name),
-  contactPoint: [{
-    '@type': 'ContactPoint', contactType: 'sales', email: company.email, telephone: company.phoneHref.replace('tel:', ''),
-    areaServed: locations.map((l) => l.code.toUpperCase()), availableLanguage: ['English'],
+  address: { '@type': 'PostalAddress', streetAddress: company.address.street, addressLocality: company.address.city, addressRegion: company.address.region, postalCode: company.address.postal, addressCountry: company.address.country },
+  contactPoint: company.phones.map((p, i) => ({
+    '@type': 'ContactPoint', contactType: i === 0 ? 'sales' : 'customer support', email: company.email, telephone: p.tel,
+    areaServed: i === 0 ? locations.filter((l) => l.code !== 'in').map((l) => l.code.toUpperCase()) : ['IN'], availableLanguage: ['English'],
+    contactOption: [], description: `Calls and WhatsApp (${p.region})`,
     hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },
-  }],
+  })).map(({ contactOption, ...c }) => c),
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' }],
   priceRange: '$69 – $1,999+',
   hasOfferCatalog: {

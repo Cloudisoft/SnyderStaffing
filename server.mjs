@@ -89,9 +89,53 @@ function notFound(req, res) {
   res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('Not found');
 }
 
+/* Live jobs for /careers/: proxies micro1's public job portal (the same feed as micro1.ai/experts/opportunities),
+   trims it to what the board shows, tags apply links with our source, and caches each query for 10 minutes. */
+const JOBS_API = 'https://prod-api.micro1.ai/api/v1/job/portal';
+const JOBS_TTL = 10 * 60 * 1000;
+const jobsCache = new Map();
+const tagApply = (u) => { try { const x = new URL(u); x.searchParams.set('utm_source', 'snyderstaffing'); x.searchParams.set('utm_medium', 'careers'); return x.href; } catch { return null; } };
+const trimJob = (j) => ({
+  id: j.job_id, title: j.job_name, company: j.company_name, domain: j.domain_slug, posted: j.date_posted,
+  hourly: j.ideal_hourly_rate || null, yearly: j.ideal_yearly_compensation || null,
+  monthly: j.ideal_monthly_salary_min || j.ideal_monthly_salary_max ? { min: j.ideal_monthly_salary_min, max: j.ideal_monthly_salary_max } : null,
+  skills: Array.isArray(j.skills) ? j.skills.slice(0, 5) : [], location: j.location_type || 'remote', apply: tagApply(j.apply_url),
+});
+async function jobs(req, res, url) {
+  const page = Math.min(50, Math.max(1, parseInt(url.searchParams.get('page'), 10) || 1));
+  const q = (url.searchParams.get('q') || '').slice(0, 80).trim();
+  const domain = (url.searchParams.get('domain') || '').replace(/[^a-z-]/g, '').slice(0, 40);
+  const key = `${page}|${q.toLowerCase()}|${domain}`;
+  const hit = jobsCache.get(key);
+  const reply = (status, body) => {
+    res.writeHead(status, { ...SECURITY, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': status === 200 ? 'public, max-age=300' : 'no-store' });
+    res.end(req.method === 'HEAD' ? undefined : body);
+  };
+  if (hit && Date.now() - hit.at < JOBS_TTL) return reply(200, hit.body);
+  try {
+    const qs = new URLSearchParams({ page, limit: 18, keyword: q });
+    const r = await fetch(`${JOBS_API}?${qs}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ action: 'get_all_jobs', filters: { type: ['EXPERT'], ...(domain ? { domain } : {}) } }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!r.ok) throw new Error(`upstream ${r.status}`);
+    const d = await r.json();
+    if (!Array.isArray(d.data)) throw new Error('bad payload');
+    const body = JSON.stringify({ total: Number(d.total) || 0, page, limit: 18, jobs: d.data.map(trimJob).filter((j) => j.apply) });
+    if (jobsCache.size > 300) jobsCache.delete(jobsCache.keys().next().value);
+    jobsCache.set(key, { at: Date.now(), body });
+    reply(200, body);
+  } catch (e) {
+    if (hit) return reply(200, hit.body); // serve stale rather than nothing
+    reply(502, JSON.stringify({ error: 'Jobs are temporarily unavailable.' }));
+  }
+}
+
 const server = http.createServer((req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, { Allow: 'GET, HEAD' }); return res.end(); }
   const url = new URL(req.url, 'http://x');
+  if (url.pathname === '/api/jobs') return jobs(req, res, url);
   if (url.pathname === '/healthz') { res.writeHead(200, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' }); return res.end('ok'); }
 
   // One canonical host (keeps search engines from indexing duplicates)
