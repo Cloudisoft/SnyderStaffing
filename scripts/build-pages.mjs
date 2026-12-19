@@ -6,9 +6,38 @@ import {
   testimonials, faq, work, videos, pricing, pricingMailto,
 } from '../src/data/site.mjs';
 import { icon, esc, sectionHead, videoEl, btn, serviceCard, appCta, partnerLogo, ctaBand, pageHero, shell, write } from './pages/lib.mjs';
+import { faqPage, serviceSchema, pricingSchema, productSchemas, videoSchemas, ogSlug, BUILD_DATE } from './pages/seo.mjs';
+import { writeSeoFiles } from './pages/seo-files.mjs';
 
 const written = [];
-const page = (opts) => written.push(write(opts.route, shell(opts)));
+const pagesMeta = [];
+/** Meta descriptions: keep within ~160 characters, adding a call to action when there is room. */
+const metaDesc = (text, cta = ' Email info@snyderstaffing.com — we reply within one business day.') => {
+  let d = text.trim();
+  if (d.length < 120) { if ((d + cta).length <= 160) d += cta; else if ((d + ' Email info@snyderstaffing.com.').length <= 160) d += ' Email info@snyderstaffing.com.'; }
+  if (d.length > 160) { d = d.slice(0, 157); d = d.slice(0, d.lastIndexOf(' ')).replace(/[,;:—–-]$/, '') + '…'; }
+  return d;
+};
+const page = (opts) => {
+  const summary = opts.description;
+  opts.description = metaDesc(opts.description);
+  written.push(write(opts.route, shell(opts)));
+  pagesMeta.push({ route: opts.route, title: opts.ogHeading || opts.title, kicker: opts.ogKicker || opts.crumbs?.[0]?.[0] || 'Snyder Staffing', description: summary, priority: opts.priority, noindex: opts.noindex });
+};
+const faqSection = (items, title = 'Questions, answered.') => `<section class="section faq-sec" data-morph="wave" data-morph-side="left"><div class="wrap faq-wrap">
+  ${sectionHead({ kicker: 'FAQ', title })}
+  <div class="faq-list">${items.map((f, i) => `<details class="faq-item" data-reveal ${i === 0 ? 'open' : ''}><summary><h3 class="faq-q">${f.q}</h3><span class="faq-ico">${icon('plus')}</span></summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')}</div>
+</div></section>`;
+const softLower = (t) => t.split(' ').map((w) => (/^[A-Z][a-z]/.test(w) ? w[0].toLowerCase() + w.slice(1) : w)).join(' ');
+const listJoin = (a) => (a.length > 1 ? `${a.slice(0, -1).map(softLower).join(', ')} and ${softLower(a[a.length - 1])}` : softLower(a[0]));
+const planPrice = (p) => (p.prefix === 'From' ? `from ${p.price}` : `${p.price} ${p.period}`);
+/** Answer-first FAQs for each service page (visible on the page and marked up as FAQPage). */
+const serviceFaq = (s, plan) => [
+  { q: `What does Snyder Staffing’s ${s.name} service include?`, a: `${s.short} It covers ${listJoin(s.deliverables)}.` },
+  { q: `What results can I expect from ${s.name}?`, a: `${s.outcomes.join('. ')}.` },
+  { q: `How much does ${s.name} cost?`, a: plan ? `${s.name} is ${planPrice(plan)}. Email ${company.email} with what you need and we confirm scope and price within one business day.` : `${s.name} is priced per engagement after a short consultation. Email ${company.email} and we reply with a scoped quote within one business day.` },
+  { q: `How do I get started with ${s.name}?`, a: `Email ${company.email}, call ${company.phone} or use the contact form at snyderstaffing.com/contact. We respond within one business day and can combine ${s.name} with any other Snyder service.` },
+];
 const svc = Object.fromEntries(services.map((s) => [s.slug, s]));
 const counter = (s) => `<span class="num" data-count="${s.value}" data-suffix="${s.suffix}">0${s.suffix}</span>`;
 
@@ -48,7 +77,7 @@ const testimonialsBlock = `<section class="section voices-sec" data-morph="orbit
 
 const faqBlock = `<section class="section faq-sec" data-morph="wave" data-morph-side="left"><div class="wrap faq-wrap">
   ${sectionHead({ kicker: 'FAQ', title: 'Answers, before you ask.' })}
-  <div class="faq-list">${faq.map((f, i) => `<details class="faq-item" data-reveal ${i === 0 ? 'open' : ''}><summary><span>${f.q}</span><span class="faq-ico">${icon('plus')}</span></summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')}</div>
+  <div class="faq-list">${faq.map((f, i) => `<details class="faq-item" data-reveal ${i === 0 ? 'open' : ''}><summary><h3 class="faq-q">${f.q}</h3><span class="faq-ico">${icon('plus')}</span></summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')}</div>
 </div></section>`;
 
 const partnersBlock = `<section class="section partners-sec" id="partners" data-morph="rings" data-morph-side="center">
@@ -138,9 +167,10 @@ const terminalLines = [
 ];
 
 page({
-  route: '/', page: 'home', active: '/',
-  title: 'Home',
-  description: 'Snyder Staffing — elite talent, AI agents, SaaS platforms, MVPs, CRM systems and enterprise automation, engineered together under one roof.',
+  route: '/', page: 'home', active: '/', priority: '1.0',
+  title: 'Home', ogHeading: 'From Talent to Technology', ogKicker: 'Staffing · AI · CRM · Websites',
+  description: 'Snyder Staffing pairs elite talent with technology: staffing, payroll and background checks plus AI agents, CRM, SaaS, MVPs and websites from $69.',
+  graph: [faqPage(faq), ...videoSchemas()],
   body: `
 <section class="hero" id="top" data-morph="off">
   <canvas class="hero-3d" data-hero-gear aria-hidden="true"></canvas>
@@ -293,8 +323,10 @@ const groups = [
   ['Operations', ['payroll', 'crm']],
 ];
 page({
-  route: '/services/', page: 'services', active: '/services/', title: 'Services',
-  description: '13 modular services — staffing, AI development, AI agents, payroll, CRM, background checks, MVPs, SaaS and more — engineered together.',
+  route: '/services/', page: 'services', active: '/services/', title: 'Services', priority: '0.9',
+  seoTitle: 'Staffing & Technology Services | Snyder Staffing', crumbs: [['Services', '/services/']], pageType: 'CollectionPage',
+  graph: [{ '@type': 'ItemList', name: 'Snyder Staffing services', itemListElement: services.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: `${company.url}/services/${x.slug}/` })) }],
+  description: '13 modular services — staffing, payroll, background checks, AI development, AI agents, CRM, MVPs, SaaS and websites — delivered by one team.',
   body: `${pageHero({ kicker: 'Services', title: 'Thirteen services. <em>One operating system.</em>', lead: 'Talent and technology, assembled like software and delivered as outcomes. Pick one, or plug several together.', video: 'hero-reel', actions: btn('Start a project', '/contact/') + btn('See live demos', '/demos/', 'ghost', 'play') })}
   <section class="section"><div class="wrap">
     <div class="filter-bar" data-filter role="tablist" aria-label="Filter services">
@@ -311,7 +343,9 @@ services.forEach((s) => {
   const demo = s.demo ? demos.find((d) => d.slug === s.demo) : null;
   const plan = pricing.find((p) => p.service === s.slug);
   page({
-    route: `/services/${s.slug}/`, page: 'service', active: '/services/', title: s.name, description: s.short,
+    route: `/services/${s.slug}/`, page: 'service', active: '/services/', title: s.name, description: s.short, priority: '0.8',
+    seoTitle: `${s.slug === 'ai-agents' ? 'AI Agent' : s.name}${/Platforms|Modules|Checks/.test(s.name) ? '' : ' Services'} | Snyder Staffing`,
+    crumbs: [['Services', '/services/'], [s.name, `/services/${s.slug}/`]], graph: [serviceSchema(s, plan), faqPage(serviceFaq(s, plan))],
     body: `${pageHero({ kicker: `${s.verb} · ${s.name}`, title: s.headline, lead: s.short, video: s.video,
       actions: btn(`Talk to us about ${s.name}`, '/contact/') + (demo ? btn(`Try the ${demo.name}`, `/demos/${demo.slug}/`, 'ghost', 'play') : btn('All services', '/services/', 'ghost', 'grid-2x2')),
       extra: `<div class="tags hero-tags" data-reveal>${s.tags.map((t) => `<span>${t}</span>`).join('')}</div>${plan ? `<a class="price-badge" href="${pricingMailto(plan)}" data-reveal>${plan.prefix ? `${plan.prefix} ` : ''}<b>${plan.price}</b> ${plan.period}<span>Email us ${icon('arrow-right')}</span></a>` : ''}` })}
@@ -330,13 +364,14 @@ services.forEach((s) => {
       ${sectionHead({ kicker: 'Pairs well with', title: 'Plug it into the <em>rest of the system.</em>' })}
       <div class="app-grid three">${s.pairs.map((p, i) => serviceCard(svc[p], i)).join('')}</div>
     </div></section>
+    ${faqSection(serviceFaq(s, plan), `${s.name}, <em>answered.</em>`)}
     ${ctaBand({ title: `Ready to start with ${s.name}?` })}`,
   });
 });
 
 /* ------------------------------------------------------------------ DEMOS */
 page({
-  route: '/demos/', page: 'demos', active: '/demos/', title: 'Live Demos',
+  route: '/demos/', page: 'demos', active: '/demos/', title: 'Live Demos', seoTitle: 'Live Product Demos: AI Voice Agent, CRM & Dialer | Snyder', crumbs: [['Demos', '/demos/']], pageType: 'CollectionPage',
   description: 'Try Snyder’s products live: the AI voice agent, scheduling, SnyderCRM and the Snyder Dialer — right in your browser.',
   body: `${pageHero({ kicker: 'Live demos', title: 'See it work. <em>Right now.</em>', lead: 'Four interactive demos of the tools our recruiters and clients run on every day. No sign-up, nothing to install.', video: 'ai-voice' })}
   <section class="section"><div class="wrap">${demosGrid}</div></section>
@@ -356,7 +391,7 @@ const demoShell = (d, inner, about) => `${pageHero({ kicker: `Live demo · ${d.p
 const D = Object.fromEntries(demos.map((d) => [d.slug, d]));
 
 page({
-  route: '/demos/voice/', page: 'demo-voice', active: '/demos/', title: 'Voice Agent Demo', description: D.voice.text,
+  route: '/demos/voice/', page: 'demo-voice', active: '/demos/', title: 'Voice Agent Demo', crumbs: [['Demos', '/demos/'], ['Voice Agent Demo', '/demos/voice/']], description: D.voice.text,
   body: demoShell(D.voice, `<div class="voice-demo" data-voice-demo data-audio="/audio/snyder-interview-call.mp3">
     <div class="vd-left">
       <div class="vd-callcard">
@@ -381,7 +416,7 @@ page({
 });
 
 page({
-  route: '/demos/scheduling/', page: 'demo-scheduling', active: '/demos/', title: 'Scheduling Demo', description: D.scheduling.text,
+  route: '/demos/scheduling/', page: 'demo-scheduling', active: '/demos/', title: 'Scheduling Demo', crumbs: [['Demos', '/demos/'], ['Scheduling Demo', '/demos/scheduling/']], description: D.scheduling.text,
   body: demoShell(D.scheduling, `<div class="sched-demo" data-sched-demo>
     <div class="sd-side">
       <div class="sd-host"><img src="/brand/snyder-mark.svg" alt="" width="48" height="48"><span><small>Snyder Staffing</small><b>Intro call with a Snyder recruiter</b></span></div>
@@ -406,7 +441,7 @@ page({
 });
 
 page({
-  route: '/demos/crm/', page: 'demo-crm', active: '/demos/', title: 'CRM Demo', description: D.crm.text,
+  route: '/demos/crm/', page: 'demo-crm', active: '/demos/', title: 'CRM Demo', crumbs: [['Demos', '/demos/'], ['CRM Demo', '/demos/crm/']], description: D.crm.text,
   body: demoShell(D.crm, `<div class="crm-demo" data-crm-demo>
     <aside class="crm-nav"><div class="crm-brand"><img src="/brand/snyder-mark.svg" alt="" width="28" height="28"><b>SnyderCRM</b></div>
       ${[['layout-dashboard', 'Pipeline', 'pipeline'], ['users', 'Contacts', 'contacts'], ['chart-column', 'Reports', 'reports']].map(([i, l, v], n) => `<button type="button" class="crm-tab${n === 0 ? ' active' : ''}" data-crm-view="${v}">${icon(i)}<span>${l}</span></button>`).join('')}
@@ -422,7 +457,7 @@ page({
 });
 
 page({
-  route: '/demos/dialer/', page: 'demo-dialer', active: '/demos/', title: 'Dialer Demo', description: D.dialer.text,
+  route: '/demos/dialer/', page: 'demo-dialer', active: '/demos/', title: 'Dialer Demo', crumbs: [['Demos', '/demos/'], ['Dialer Demo', '/demos/dialer/']], description: D.dialer.text,
   body: demoShell(D.dialer, `<div class="dialer-demo" data-dialer-demo>
     <div class="dl-list"><div class="dl-head"><b>${icon('list')} Call list · Warehouse Leads</b><span class="muted small" data-dl-progress></span></div><ul data-dl-list></ul></div>
     <div class="dl-phone">
@@ -443,7 +478,7 @@ page({
 
 /* ------------------------------------------------------------------ PARTNERS */
 page({
-  route: '/partners/', page: 'partners', active: '/partners/', title: 'Partnerships',
+  route: '/partners/', page: 'partners', active: '/partners/', title: 'Partnerships', seoTitle: 'Partnerships: micro1, Reflik & HireArc | Snyder Staffing', crumbs: [['Partners', '/partners/']],
   description: 'Snyder Staffing collaborates with micro1, Reflik and HireArc to bring AI speed, deeper signal and a bigger bench to every hire.',
   body: `${pageHero({ kicker: 'Partnerships', title: 'Better together. <em>By design.</em>', lead: 'micro1, Reflik and HireArc plug into the Snyder ecosystem so every client gets AI speed, deeper signal and a bigger bench — with Snyder recruiters guiding every step.', video: 'global-globe' })}
   ${partnersBlock}
@@ -456,6 +491,8 @@ page({
 partners.forEach((p) => {
   page({
     route: `/partners/${p.slug}/`, page: 'partner', active: '/partners/', title: `${p.name} × Snyder Staffing`, description: p.summary,
+    seoTitle: `${p.name} Partnership | Snyder Staffing`, crumbs: [['Partners', '/partners/'], [p.name, `/partners/${p.slug}/`]],
+    graph: [{ '@type': 'Organization', name: p.name, ...(p.url ? { url: p.url } : {}), description: p.kicker }],
     body: `${pageHero({ kicker: `Strategic partnership · ${p.kicker}`, title: p.headline, lead: p.summary, video: p.slug === 'micro1' ? 'talent-network' : p.slug === 'reflik' ? 'global-globe' : 'hero-reel',
       extra: `<div class="duo-logos" data-reveal><span class="duo"><img src="/brand/snyder-logo.svg" alt="Snyder Staffing" width="190" height="50"></span><span class="x">×</span><span class="duo">${partnerLogo(p)}</span></div>`,
       actions: btn('Hire through the partnership', '/contact/') + (p.url ? `<a class="btn btn-ghost" href="${p.url}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${icon('arrow-up-right')}</a>` : '') })}
@@ -477,7 +514,8 @@ partners.forEach((p) => {
 
 /* ------------------------------------------------------------------ PRICING */
 page({
-  route: '/pricing/', page: 'pricing', active: '/pricing/', title: 'Pricing',
+  route: '/pricing/', page: 'pricing', active: '/pricing/', title: 'Pricing', priority: '0.9', ogHeading: 'Websites $69 · CRM $999/yr · AI Agents $1,999',
+  seoTitle: 'Pricing: Websites $69, CRM $999/yr, AI Agents $1,999 | Snyder', crumbs: [['Pricing', '/pricing/']], graph: pricingSchema(),
   description: 'Websites from $69, SnyderCRM for $999 per year and custom AI agents for $1,999 one-time. Email info@snyderstaffing.com to get started.',
   body: `${pageHero({ kicker: 'Pricing', title: 'Simple pricing. <em>Serious systems.</em>', lead: 'Websites from $69. CRM for $999 a year. AI agents for $1,999 one-time. Every plan starts with an email — we reply within one business day.', video: 'data-city', actions: btn('Email us', `mailto:${company.email}`, 'primary', 'mail') + btn('See live demos', '/demos/', 'ghost', 'play') })}
   ${pricingBlock(false)}
@@ -490,7 +528,7 @@ page({
 
 /* ------------------------------------------------------------------ PRODUCTS */
 page({
-  route: '/products/', page: 'products', active: '/products/', title: 'Products',
+  route: '/products/', page: 'products', active: '/products/', title: 'Products', seoTitle: 'Products: SnyderCRM, Snyder Dialer & Auto Appointment', crumbs: [['Products', '/products/']], graph: productSchemas(),
   description: 'Snyder Auto Appointment, Snyder Dialer and SnyderCRM — the software our own recruiters run on, now available to your team.',
   body: `${pageHero({ kicker: 'Products', title: 'Software our recruiters <em>run on.</em>', lead: 'AI calling that books appointments, a high-volume dialer and an all-in-one CRM — battle-tested on our own desks, now available to yours.', video: 'data-city' })}
   <section class="section"><div class="wrap product-rows">
@@ -506,7 +544,7 @@ page({
 
 /* ------------------------------------------------------------------ ECOSYSTEM */
 page({
-  route: '/ecosystem/', page: 'ecosystem', active: '/ecosystem/', title: 'Ecosystem',
+  route: '/ecosystem/', page: 'ecosystem', active: '/ecosystem/', title: 'Ecosystem', seoTitle: 'The Snyder Ecosystem: Talent, CRM, Payroll & AI', crumbs: [['Ecosystem', '/ecosystem/']],
   description: 'Talent feeds the CRM, the CRM feeds payroll, AI agents watch it all and dashboards report the truth in real time.',
   body: `${pageHero({ kicker: 'The ecosystem', title: 'Everything works together. <em>Nothing is siloed.</em>', lead: 'Every capability at Snyder plugs into the same live circuit. Drag the model to explore it.', video: 'data-city' })}
   <section class="section"><div class="wrap"><div class="eco-stage eco-full"><canvas class="eco-3d" data-eco3d aria-label="Interactive 3D diagram of the Snyder ecosystem"></canvas><div class="eco-labels" data-eco-labels></div><p class="eco-hint">${icon('move-3d')} Drag to rotate</p></div></div></section>
@@ -519,7 +557,7 @@ page({
 
 /* ------------------------------------------------------------------ PROCESS */
 page({
-  route: '/process/', page: 'process', active: '/process/', title: 'Process',
+  route: '/process/', page: 'process', active: '/process/', title: 'Process', seoTitle: 'Our Process: From Consultation to Growth | Snyder Staffing', crumbs: [['Process', '/process/']],
   description: 'One flow, seven checkpoints, zero handoff friction — from consultation to growth.',
   body: `${pageHero({ kicker: 'Process', title: 'One flow. Seven checkpoints. <em>Zero friction.</em>', lead: 'Human and technical work run in parallel from day one, so people and systems arrive aligned.', video: 'talent-network' })}
   <section class="section"><div class="wrap"><div class="timeline" data-timeline><span class="tl-line" aria-hidden="true"><i data-tl-fill></i></span>
@@ -531,7 +569,7 @@ page({
 
 /* ------------------------------------------------------------------ WORK */
 page({
-  route: '/work/', page: 'work', active: '/work/', title: 'Work',
+  route: '/work/', page: 'work', active: '/work/', title: 'Work', seoTitle: 'Our Work: Hires, Launches & Systems | Snyder Staffing', crumbs: [['Work', '/work/']], pageType: 'CollectionPage',
   description: 'Launches, placements and systems Snyder Staffing has delivered across fintech, insurance, SaaS, logistics, retail and media.',
   body: `${pageHero({ kicker: 'Work', title: 'Launches, hires <em>and systems that ship.</em>', lead: 'A selection of outcomes delivered for teams across fintech, insurance, SaaS, logistics, retail and media.', video: 'hero-reel' })}
   <section class="section"><div class="wrap"><div class="work-grid">
@@ -544,7 +582,7 @@ page({
 
 /* ------------------------------------------------------------------ ABOUT */
 page({
-  route: '/about/', page: 'about', active: '/about/', title: 'About',
+  route: '/about/', page: 'about', active: '/about/', title: 'About', seoTitle: 'About Snyder Staffing: Staffing Agency & Tech Company', crumbs: [['About', '/about/']], pageType: 'AboutPage',
   description: 'Snyder Staffing is a staffing agency and a technology company, engineered as one.',
   body: `${pageHero({ kicker: 'About Snyder', title: 'A staffing agency <em>and</em> a technology company. <em>Engineered as one.</em>', lead: 'We deliver elite talent and ship AI, SaaS, CRM, MVPs and automation under the same roof — so people and systems arrive aligned.', video: 'talent-network' })}
   <section class="section"><div class="wrap split">
@@ -564,7 +602,7 @@ page({
 
 /* ------------------------------------------------------------------ CONTACT */
 page({
-  route: '/contact/', page: 'contact', active: '/contact/', title: 'Contact',
+  route: '/contact/', page: 'contact', active: '/contact/', title: 'Contact', priority: '0.8', seoTitle: 'Contact Snyder Staffing | info@snyderstaffing.com', crumbs: [['Contact', '/contact/']], pageType: 'ContactPage',
   description: 'Tell us what you need — a team, a product, a system. We respond within one business day.',
   body: `${pageHero({ kicker: 'Contact', title: 'Let’s build <em>something remarkable.</em>', lead: 'Tell us what you need — a team, a product, a system. We respond within one business day.', video: 'global-globe' })}
   <section class="section"><div class="wrap contact-wrap">
@@ -602,7 +640,7 @@ const legal = {
 };
 Object.entries(legal).forEach(([slug, [title, lead, sections]]) => {
   page({
-    route: `/${slug}/`, page: 'legal', title, description: lead,
+    route: `/${slug}/`, page: 'legal', title, description: lead, priority: '0.3', crumbs: [[title, `/${slug}/`]],
     body: `${pageHero({ kicker: 'Legal', title, lead })}
     <section class="section"><div class="wrap narrow prose">${sections.map(([h, t]) => `<h2>${h}</h2><p>${t}</p>`).join('')}<p class="muted small">For the full legal text applicable to your engagement, contact <a href="mailto:${company.email}">${company.email}</a>.</p></div></section>`,
   });
@@ -610,10 +648,11 @@ Object.entries(legal).forEach(([slug, [title, lead, sections]]) => {
 
 /* ------------------------------------------------------------------ 404 */
 fs.writeFileSync('404.html', shell({
-  route: '/404', page: 'notfound', title: 'Page not found', description: 'This page could not be found.',
+  route: '/404', page: 'notfound', title: 'Page not found', description: 'This page could not be found.', noindex: true, image: '/og/home.jpg',
   body: `${pageHero({ kicker: '404', title: 'This page took <em>a different arc.</em>', lead: 'The page you’re looking for doesn’t exist — but everything else does.', actions: btn('Back home', '/', 'primary', 'house') + btn('Explore services', '/services/', 'ghost') })}`,
 }));
 written.push('404.html');
 
 fs.writeFileSync('.pages.json', JSON.stringify(written, null, 2));
+writeSeoFiles(pagesMeta);
 console.log(`Generated ${written.length} pages`);

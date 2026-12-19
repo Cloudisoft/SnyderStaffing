@@ -1,7 +1,7 @@
 {
   "name": "snyder-staffing-site",
   "version": "1.0.0",
-  "description": "Snyder Staffing — 3D motion website",
+  "description": "Snyder Staffing \u2014 3D motion website",
   "scripts": {
     "pages": "node scripts/build-pages.mjs",
     "predev": "npm run pages",
@@ -11,7 +11,9 @@
     "preview": "vite preview",
     "logo": "node scripts/build-logo.mjs scripts/fonts/RussoOne.ttf public/brand && node scripts/render-logo.mjs",
     "videos": "node scripts/render-videos.mjs",
-    "shots": "node scripts/render-shots.mjs"
+    "shots": "node scripts/render-shots.mjs",
+    "start": "node server.mjs",
+    "og": "node scripts/build-pages.mjs && node scripts/render-og.mjs"
   },
   "repository": {
     "type": "git",
@@ -37,5 +39,8 @@
     "three": "^0.187.0"
   },
   "private": true,
-  "type": "module"
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
 }

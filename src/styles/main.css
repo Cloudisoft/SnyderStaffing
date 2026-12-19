@@ -454,6 +454,7 @@ em { font-style: normal; background: var(--grad); -webkit-background-clip: text;
 .faq-item { border-radius: 18px; border: 1px solid var(--line); background: var(--surface); transition: border-color .3s; }
 .faq-item[open] { border-color: rgba(255, 122, 26, .35); }
 .faq-item summary { display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 22px 24px; cursor: pointer; list-style: none; font-weight: 600; font-size: 1.05rem; }
+.faq-q { margin: 0; font: inherit; letter-spacing: inherit; }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-ico { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-2); transition: transform .4s var(--ease), background .3s; }
 .faq-item[open] .faq-ico { transform: rotate(45deg); background: var(--grad); color: #160a02; border-color: transparent; }

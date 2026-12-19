@@ -3,25 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Voice Agent Demo · Snyder Staffing</title>
-<meta name="description" content="Hear an AI agent call a new applicant, confirm interest and book the interview — with every calendar action shown live.">
 <meta name="theme-color" content="#07080b" data-theme-color>
 <meta name="color-scheme" content="dark light">
 <script>
   // Set the theme before first paint: saved choice, otherwise the visitor's system setting.
   (function () { try { var t = localStorage.getItem('snyder-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); document.documentElement.dataset.theme = t; if (t === 'light') document.querySelector('[data-theme-color]').content = '#f6f3ee'; } catch (e) { document.documentElement.dataset.theme = 'dark'; } })();
 </script>
-<link rel="canonical" href="https://snyderstaffing.com/demos/voice/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/brand/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/brand/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
+<title>Voice Agent Demo | Snyder Staffing</title>
+<meta name="description" content="Hear an AI agent call a new applicant, confirm interest and book the interview — with every calendar action shown live. Email info@snyderstaffing.com.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://snyderstaffing.com/demos/voice/">
+<meta name="author" content="Snyder Staffing">
+<meta name="application-name" content="Snyder Staffing">
+<meta property="og:site_name" content="Snyder Staffing">
+<meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Voice Agent Demo · Snyder Staffing">
-<meta property="og:description" content="Hear an AI agent call a new applicant, confirm interest and book the interview — with every calendar action shown live.">
-<meta property="og:image" content="https://snyderstaffing.com/brand/snyder-logo-1080p.png">
+<meta property="og:title" content="Voice Agent Demo | Snyder Staffing">
+<meta property="og:description" content="Hear an AI agent call a new applicant, confirm interest and book the interview — with every calendar action shown live. Email info@snyderstaffing.com.">
 <meta property="og:url" content="https://snyderstaffing.com/demos/voice/">
+<meta property="og:image" content="https://snyderstaffing.com/og/demos-voice.jpg">
+<meta property="og:image:secure_url" content="https://snyderstaffing.com/og/demos-voice.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Voice Agent Demo | Snyder Staffing">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Voice Agent Demo | Snyder Staffing">
+<meta name="twitter:description" content="Hear an AI agent call a new applicant, confirm interest and book the interview — with every calendar action shown live. Email info@snyderstaffing.com.">
+<meta name="twitter:image" content="https://snyderstaffing.com/og/demos-voice.jpg">
+<meta name="twitter:image:alt" content="Voice Agent Demo | Snyder Staffing">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","EmploymentAgency"],"@id":"https://snyderstaffing.com/#organization","name":"Snyder Staffing","url":"https://snyderstaffing.com/","logo":{"@type":"ImageObject","url":"https://snyderstaffing.com/brand/icon-512.png","width":512,"height":512},"image":"https://snyderstaffing.com/brand/snyder-logo-1080p.png","slogan":"From Talent to Technology","description":"Snyder Staffing is a staffing agency and technology company. It provides staffing, payroll, background checks, co-recruitment and interview support, and builds AI agents, CRM systems, SaaS platforms, MVPs and websites.","email":"info@snyderstaffing.com","telephone":"+19419409896","areaServed":[{"@type":"Country","name":"United States"},"Worldwide"],"knowsAbout":["AI Development","Staffing","Payroll","CRM","AI Agents","Background Checks","Resume Building","Interview Support","MVP Development","SaaS Platforms","Plug-and-Play Modules","Websites + CRM","Co-Recruitment"],"contactPoint":[{"@type":"ContactPoint","contactType":"sales","email":"info@snyderstaffing.com","telephone":"+19419409896","areaServed":"US","availableLanguage":["English"],"hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"}}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"}],"priceRange":"$69 – $1,999+","hasOfferCatalog":{"@type":"OfferCatalog","name":"Snyder Staffing services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI Development","url":"https://snyderstaffing.com/services/ai-development/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Staffing","url":"https://snyderstaffing.com/services/staffing/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Payroll","url":"https://snyderstaffing.com/services/payroll/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"CRM","url":"https://snyderstaffing.com/services/crm/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI Agents","url":"https://snyderstaffing.com/services/ai-agents/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Background Checks","url":"https://snyderstaffing.com/services/background-checks/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Resume Building","url":"https://snyderstaffing.com/services/resume-building/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Interview Support","url":"https://snyderstaffing.com/services/interview-support/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"MVP Development","url":"https://snyderstaffing.com/services/mvp-development/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"SaaS Platforms","url":"https://snyderstaffing.com/services/saas-platforms/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Plug-and-Play Modules","url":"https://snyderstaffing.com/services/plug-and-play-modules/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Websites + CRM","url":"https://snyderstaffing.com/services/websites-crm/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Co-Recruitment","url":"https://snyderstaffing.com/services/co-recruitment/"}}]}},{"@type":"WebSite","@id":"https://snyderstaffing.com/#website","url":"https://snyderstaffing.com/","name":"Snyder Staffing","inLanguage":"en-US","publisher":{"@id":"https://snyderstaffing.com/#organization"},"description":"Staffing, payroll and background checks alongside AI agents, CRM, SaaS, MVPs and websites — from one team."},{"@type":"WebPage","@id":"https://snyderstaffing.com/demos/voice/#webpage","url":"https://snyderstaffing.com/demos/voice/","name":"Voice Agent Demo | Snyder Staffing","description":"Hear an AI agent call a new applicant, confirm interest and book the interview — with every calendar action shown live. Email info@snyderstaffing.com.","isPartOf":{"@id":"https://snyderstaffing.com/#website"},"about":{"@id":"https://snyderstaffing.com/#organization"},"inLanguage":"en-US","primaryImageOfPage":{"@type":"ImageObject","url":"https://snyderstaffing.com/og/demos-voice.jpg","width":1200,"height":630},"dateModified":"2026-12-19"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://snyderstaffing.com/"},{"@type":"ListItem","position":2,"name":"Demos","item":"https://snyderstaffing.com/demos/"},{"@type":"ListItem","position":3,"name":"Voice Agent Demo","item":"https://snyderstaffing.com/demos/voice/"}]}]}</script>
 <script type="module" src="/src/js/main.js"></script>
 </head>
 <body data-page="demo-voice">

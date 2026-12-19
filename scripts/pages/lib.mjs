@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { company, nav, services, partners, demos, videos } from '../../src/data/site.mjs';
+import { seoHead, webPage, breadcrumbs } from './seo.mjs';
 
 const require = createRequire(import.meta.url);
 const ICON_DIR = path.join(path.dirname(require.resolve('lucide-static/package.json')), 'icons');
@@ -171,32 +172,31 @@ export function footer() {
 </footer>`;
 }
 
-export function shell({ route, title, description, page, body, active, image = '/brand/snyder-logo-1080p.png' }) {
-  const fullTitle = route === '/' ? `${company.name} — From Talent to Technology` : `${title} · ${company.name}`;
+/**
+ * The full HTML document for one page.
+ * SEO inputs: seoTitle (the <title>, defaults to "Title | Snyder Staffing"), description (aim for 120–160
+ * characters), crumbs ([[name, path], …] for BreadcrumbList), graph (extra JSON-LD nodes), pageType
+ * (schema.org WebPage subtype) and noindex.
+ */
+export function shell({ route, title, description, page, body, active, seoTitle, crumbs, graph = [], pageType, noindex = false, image, imageAlt }) {
+  const fullTitle = seoTitle || (route === '/' ? `${company.name} | Staffing, AI Agents, CRM & Websites` : `${title} | ${company.name}`);
+  const nodes = noindex ? [] : [webPage({ route, title: fullTitle, description, type: pageType }), ...(crumbs ? [breadcrumbs([['Home', '/'], ...crumbs])] : []), ...graph];
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(fullTitle)}</title>
-<meta name="description" content="${esc(description)}">
 <meta name="theme-color" content="#07080b" data-theme-color>
 <meta name="color-scheme" content="dark light">
 <script>
   // Set the theme before first paint: saved choice, otherwise the visitor's system setting.
   (function () { try { var t = localStorage.getItem('snyder-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); document.documentElement.dataset.theme = t; if (t === 'light') document.querySelector('[data-theme-color]').content = '#f6f3ee'; } catch (e) { document.documentElement.dataset.theme = 'dark'; } })();
 </script>
-<link rel="canonical" href="${company.url}${route}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/brand/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/brand/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta property="og:type" content="website">
-<meta property="og:title" content="${esc(fullTitle)}">
-<meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${company.url}${image}">
-<meta property="og:url" content="${company.url}${route}">
-<meta name="twitter:card" content="summary_large_image">
+${seoHead({ route, fullTitle, description, image, imageAlt, noindex, graph: nodes })}
 <script type="module" src="/src/js/main.js"></script>
 </head>
 <body data-page="${page}">

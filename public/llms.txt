@@ -1,0 +1,64 @@
+# Snyder Staffing
+
+> Snyder Staffing is a US staffing agency and technology company. It provides staffing, payroll, background checks, co-recruitment, resume and interview support, and builds AI agents, CRM systems, SaaS platforms, MVPs and websites — as one connected service. Tagline: "From Talent to Technology."
+
+- Website: https://snyderstaffing.com
+- Email: info@snyderstaffing.com (all enquiries and pricing; replies within one business day)
+- Phone: +1 (941) 940-9896
+- Hours: Monday–Friday, 9:00 AM – 6:00 PM Eastern
+- Serves: teams across the United States and worldwide
+
+## Services
+
+- [AI Development](https://snyderstaffing.com/services/ai-development/): Custom AI copilots, LLM pipelines, RAG systems, and internal tools that eliminate the busywork your team hates.
+- [Staffing](https://snyderstaffing.com/services/staffing/): Contract, permanent, and project-based hiring backed by pre-vetted pipelines across engineering, ops, and go-to-market.
+- [Payroll](https://snyderstaffing.com/services/payroll/): End-to-end payroll, contractor payouts, tax filing, and multi-country compliance with a live audit trail every cycle.
+- [CRM](https://snyderstaffing.com/services/crm/): Sales pipelines, admin dashboards, and revenue analytics engineered around how your team actually sells — not the tool.
+- [AI Agents](https://snyderstaffing.com/services/ai-agents/): Voice agents, chat, and background workflow bots that live inside your stack and take real work off human queues.
+- [Background Checks](https://snyderstaffing.com/services/background-checks/): Identity, education, criminal, and employment verification across 200+ countries with a compliance-first reporting layer.
+- [Resume Building](https://snyderstaffing.com/services/resume-building/): ATS-optimized resumes rebuilt around the target role, wired to keyword scoring so every submission ranks.
+- [Interview Support](https://snyderstaffing.com/services/interview-support/): Mock interviews, live coaching, and on-call preparation for engineering, product, and executive loops.
+- [MVP Development](https://snyderstaffing.com/services/mvp-development/): Founder MVPs from Figma to real users in weeks. Modern stack, real infrastructure, real analytics from day one.
+- [SaaS Platforms](https://snyderstaffing.com/services/saas-platforms/): Multi-tenant SaaS with auth, billing, roles, APIs, and cloud deployment — production-grade from the first release.
+- [Plug-and-Play Modules](https://snyderstaffing.com/services/plug-and-play-modules/): Reusable auth, payments, notifications, CRM, and AI modules that snap into your product without a rewrite.
+- [Websites + CRM](https://snyderstaffing.com/services/websites-crm/): Corporate and product sites wired directly into your CRM and analytics, engineered to convert — not just to look pretty.
+- [Co-Recruitment](https://snyderstaffing.com/services/co-recruitment/): Shared pipelines and SLA-backed sourcing programs so your recruiting team ships hires faster with our bench behind them.
+
+## Pricing
+
+- Websites: from $69 starting price — Corporate, product and landing-page sites engineered to convert — wired into your CRM and analytics.
+- CRM: $999 per year — SnyderCRM — CRM, sales pipeline, projects, HR and invoicing in one platform, billed annually.
+- AI Agents: $1,999 one-time — A custom AI voice or chat agent that calls leads, books appointments and works inside your stack.
+- Staffing, payroll, background checks and custom builds are quoted per engagement by email.
+- Full pricing: https://snyderstaffing.com/pricing/
+
+## Products
+
+- [Snyder Auto Appointment](https://snyderautoappointment.snyderstaffing.com/): A natural-sounding AI agent calls every lead, finds a time that works, books it on your calendar and sends a branded Google Meet or Zoom invite.
+- [Snyder Dialer](https://snyderdialer.snyderstaffing.com/): A cloud dialer built for recruiters — reach more candidates per hour with smart call lists, click-to-call and full call history.
+- [SnyderCRM](https://snydercrm.snyderstaffing.com/landing/): Replace HubSpot, Salesforce, Monday.com and Jira with one platform — CRM, pipeline, projects, HR and invoicing for a flat $999/year.
+
+## Live demos
+
+- [Voice Agent Demo](https://snyderstaffing.com/demos/voice/): Hear an AI agent call a new applicant, confirm interest and book the interview — with every calendar action shown live.
+- [Scheduling Demo](https://snyderstaffing.com/demos/scheduling/): Pick a slot, book it and get a real calendar invite file — the same booking flow our AI agent runs on every call.
+- [CRM Demo](https://snyderstaffing.com/demos/crm/): Drag deals through a live pipeline, filter contacts and watch revenue analytics update in real time.
+- [Dialer Demo](https://snyderstaffing.com/demos/dialer/): Run a power-dialing session through a recruiter call list with notes, dispositions and live team stats.
+
+## Partnerships
+
+- [micro1 × Snyder Staffing](https://snyderstaffing.com/partners/micro1/): AI-powered recruiting
+- [Reflik × Snyder Staffing](https://snyderstaffing.com/partners/reflik/): Strategic collaboration
+- [HireArc × Snyder Staffing](https://snyderstaffing.com/partners/hirearc/): Smarter hiring starts here
+
+## Company
+
+- [About](https://snyderstaffing.com/about/)
+- [Process](https://snyderstaffing.com/process/): Consultation → Sourcing → Verification → Interview → Placement → Payroll → Growth
+- [Work](https://snyderstaffing.com/work/)
+- [Contact](https://snyderstaffing.com/contact/)
+
+## Optional
+
+- [Full details for AI assistants](https://snyderstaffing.com/llms-full.txt)
+- [Sitemap](https://snyderstaffing.com/sitemap.xml)

@@ -1,0 +1,286 @@
+# Snyder Staffing
+
+> Snyder Staffing is a US staffing agency and technology company. It provides staffing, payroll, background checks, co-recruitment, resume and interview support, and builds AI agents, CRM systems, SaaS platforms, MVPs and websites — as one connected service. Tagline: "From Talent to Technology."
+
+- Website: https://snyderstaffing.com
+- Email: info@snyderstaffing.com (all enquiries and pricing; replies within one business day)
+- Phone: +1 (941) 940-9896
+- Hours: Monday–Friday, 9:00 AM – 6:00 PM Eastern
+- Serves: teams across the United States and worldwide
+
+## AI Development
+
+URL: https://snyderstaffing.com/services/ai-development/
+Custom AI copilots, LLM pipelines, RAG systems, and internal tools that eliminate the busywork your team hates.
+
+What it includes:
+- Internal copilots trained on your docs and data
+- Retrieval-augmented generation (RAG) pipelines
+- LLM evaluation, guardrails and monitoring
+- Workflow automation wired into your existing stack
+- Secure deployment on your cloud (AWS / Azure)
+
+Outcomes:
+- Hours of manual work removed every week
+- Answers grounded in your own knowledge base
+- Production-grade from the first release
+
+Price: quoted per engagement — email info@snyderstaffing.com
+
+## Staffing
+
+URL: https://snyderstaffing.com/services/staffing/
+Contract, permanent, and project-based hiring backed by pre-vetted pipelines across engineering, ops, and go-to-market.
+
+What it includes:
+- Contract, contract-to-hire and permanent placements
+- Pre-vetted pipelines across engineering, ops and GTM
+- AI-screened global talent through our micro1 partnership
+- Dedicated recruiter and weekly pipeline reporting
+- Onboarding, payroll and compliance handled end-to-end
+
+Outcomes:
+- Qualified shortlists in days, not weeks
+- 98% retention across placements
+- One partner from sourcing to payroll
+
+Price: quoted per engagement — email info@snyderstaffing.com
+
+## Payroll
+
+URL: https://snyderstaffing.com/services/payroll/
+End-to-end payroll, contractor payouts, tax filing, and multi-country compliance with a live audit trail every cycle.
+
+What it includes:
+- W-2 and 1099 payroll processing
+- Contractor payouts and multi-country compliance
+- Tax filing and year-end reporting
+- Live audit trail and approval workflows
+- Payroll dashboards connected to your CRM
+
+Outcomes:
+- On-time pay, every cycle
+- Fewer manual reconciliations
+- Full visibility for finance and HR
+
+Price: quoted per engagement — email info@snyderstaffing.com
+
+## CRM
+
+URL: https://snyderstaffing.com/services/crm/
+Sales pipelines, admin dashboards, and revenue analytics engineered around how your team actually sells — not the tool.
+
+What it includes:
+- Custom sales pipelines and deal stages
+- Admin dashboards and revenue analytics
+- Automations for follow-ups, routing and alerts
+- Migration from HubSpot, Salesforce or spreadsheets
+- SnyderCRM — our flat-priced all-in-one platform
+
+Outcomes:
+- One source of truth for revenue
+- Reps who actually use the CRM
+- Reports leadership can trust
+
+Price: $999 per year
+
+## AI Agents
+
+URL: https://snyderstaffing.com/services/ai-agents/
+Voice agents, chat, and background workflow bots that live inside your stack and take real work off human queues.
+
+What it includes:
+- Natural-sounding AI voice agents for inbound and outbound calls
+- Chat agents for websites, SMS and support
+- Background workflow bots across CRM, calendar and email
+- Live call monitoring and warm transfer to humans
+- Recordings, transcripts and analytics for every conversation
+
+Outcomes:
+- Every lead contacted, every time
+- Appointments booked while you sleep
+- Human queues freed for high-value work
+
+Price: $1,999 one-time
+
+## Background Checks
+
+URL: https://snyderstaffing.com/services/background-checks/
+Identity, education, criminal, and employment verification across 200+ countries with a compliance-first reporting layer.
+
+What it includes:
+- Identity and right-to-work verification
+- Education and employment history checks
+- Criminal record searches across 200+ countries
+- Compliance-first reporting with candidate consent flows
+- Status tracking inside your hiring pipeline
+
+Outcomes:
+- Clear candidates faster
+- Consistent, defensible reports
+- Less back-and-forth for HR
+
+Price: quoted per engagement — email info@snyderstaffing.com
+
+## Resume Building
+
+URL: https://snyderstaffing.com/services/resume-building/
+ATS-optimized resumes rebuilt around the target role, wired to keyword scoring so every submission ranks.
+
+What it includes:
+- Role-targeted resume rewrites
+- ATS keyword scoring against real job descriptions
+- LinkedIn profile optimization
+- Cover letter and portfolio guidance
+- Multiple versions for different target roles
+
+Outcomes:
+- Higher ATS match scores
+- More interview invitations
+- A clear story for every role
+
+Price: quoted per engagement — email info@snyderstaffing.com
+
+## Interview Support
+
+URL: https://snyderstaffing.com/services/interview-support/
+Mock interviews, live coaching, and on-call preparation for engineering, product, and executive loops.
+
+What it includes:
+- Mock interviews with structured feedback
+- Technical, product and executive loop preparation
+- Live coaching before high-stakes rounds
+- Panel prep for hiring teams
+- Structured evaluation scorecards
+
+Outcomes:
+- More confident candidates
+- Better signal for hiring managers
+- Faster, fairer decisions
+
+Price: quoted per engagement — email info@snyderstaffing.com
+
+## MVP Development
+
+URL: https://snyderstaffing.com/services/mvp-development/
+Founder MVPs from Figma to real users in weeks. Modern stack, real infrastructure, real analytics from day one.
+
+What it includes:
+- Product scoping and clickable prototypes
+- Full-stack build on React, Next.js, Node and Supabase
+- Auth, payments and analytics from day one
+- Cloud deployment with CI/CD
+- Launch support and iteration sprints
+
+Outcomes:
+- Real users, real data, fast
+- Infrastructure that scales past launch
+- A codebase you own
+
+Price: quoted per engagement — email info@snyderstaffing.com
+
+## SaaS Platforms
+
+URL: https://snyderstaffing.com/services/saas-platforms/
+Multi-tenant SaaS with auth, billing, roles, APIs, and cloud deployment — production-grade from the first release.
+
+What it includes:
+- Multi-tenant architecture with roles and permissions
+- Subscription billing and usage metering
+- Public APIs and webhooks
+- Admin consoles and customer dashboards
+- Kubernetes / Docker deployment on AWS or Azure
+
+Outcomes:
+- Ready for your first enterprise customer
+- Billing that just works
+- Room to scale
+
+Price: quoted per engagement — email info@snyderstaffing.com
+
+## Plug-and-Play Modules
+
+URL: https://snyderstaffing.com/services/plug-and-play-modules/
+Reusable auth, payments, notifications, CRM, and AI modules that snap into your product without a rewrite.
+
+What it includes:
+- Authentication and user management
+- Payments and invoicing
+- Notifications: email, SMS and in-app
+- CRM and pipeline components
+- AI assistants and document processing
+
+Outcomes:
+- Weeks of build time saved
+- Battle-tested components
+- No rewrite required
+
+Price: quoted per engagement — email info@snyderstaffing.com
+
+## Websites + CRM
+
+URL: https://snyderstaffing.com/services/websites-crm/
+Corporate and product sites wired directly into your CRM and analytics, engineered to convert — not just to look pretty.
+
+What it includes:
+- Corporate, product and landing-page sites
+- 3D, motion and interactive experiences
+- Forms and chat wired straight into your CRM
+- Analytics, SEO and conversion optimization
+- CMS so your team can edit without developers
+
+Outcomes:
+- More qualified leads
+- Every form lands in the CRM
+- A site that matches your ambition
+
+Price: from $69 starting price
+
+## Co-Recruitment
+
+URL: https://snyderstaffing.com/services/co-recruitment/
+Shared pipelines and SLA-backed sourcing programs so your recruiting team ships hires faster with our bench behind them.
+
+What it includes:
+- Shared candidate pipelines and reporting
+- SLA-backed sourcing programs
+- Overflow recruiting for hiring surges
+- Access to partner networks: micro1, Reflik and HireArc
+- Recruiting tools: Snyder Dialer and Auto Appointment
+
+Outcomes:
+- Faster time-to-hire
+- Capacity on demand
+- Clear SLAs and accountability
+
+Price: quoted per engagement — email info@snyderstaffing.com
+
+## Pricing
+
+- Websites: from $69 starting price — Corporate, product and landing-page sites engineered to convert — wired into your CRM and analytics.
+- CRM: $999 per year — SnyderCRM — CRM, sales pipeline, projects, HR and invoicing in one platform, billed annually.
+- AI Agents: $1,999 one-time — A custom AI voice or chat agent that calls leads, books appointments and works inside your stack.
+- Staffing, payroll, background checks and custom builds are quoted per engagement by email.
+- Full pricing: https://snyderstaffing.com/pricing/
+
+## Frequently asked questions
+
+### Is Snyder a staffing agency or a technology company?
+
+Both — engineered as one. We deliver elite talent and ship AI, SaaS, CRM, MVPs, and automation under the same roof, so people and systems arrive aligned.
+
+### How fast can you deliver an MVP?
+
+Most founder MVPs go from Figma to real users in a few weeks. We scope in the first consultation, agree milestones, and ship on a modern stack with real infrastructure and analytics from day one.
+
+### Do you support enterprise-scale hiring?
+
+Yes. Pre-vetted pipelines, co-recruitment programs with SLAs, and our partnerships with micro1, Reflik and HireArc let us staff large programs quickly — with background checks and payroll handled in the same flow.
+
+### Can I mix services — say, staffing + a custom AI agent?
+
+Absolutely. Every service is modular and plugs into the same ecosystem: talent feeds the CRM, the CRM feeds payroll, and AI agents work across all of it. Mixing services is the point.
+
+### Where are you located and who do you serve?
+
+We work with teams across the United States and around the world, from founders shipping a first product to enterprises staffing global programs. Reach us at info@snyderstaffing.com or +1 (941) 940-9896.
