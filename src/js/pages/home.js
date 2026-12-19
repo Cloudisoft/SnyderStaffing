@@ -70,7 +70,52 @@ export default function home({ gsap, ScrollTrigger, reduced }) {
   const term = $('[data-terminal]');
   if (term) runTerminal(term, reduced);
 
+  const mon = $('[data-monitor]');
+  if (mon) runMonitor(mon, reduced);
+
   initProcessLine({ ScrollTrigger });
+}
+
+// "Type the URL. Watch the site load." — keystrokes type the address, then the homepage capture scrolls end to end.
+function runMonitor(mon, reduced) {
+  const URL_TEXT = 'snyderstaffing.com';
+  const urlEl = $('[data-mon-url]', mon), img = $('[data-mon-img]', mon), view = $('.mon-view', mon), load = $('[data-mon-load]', mon);
+  let typed = 0, inView = false, phase = 'idle', autoT = 0, scrollAnim = null;
+  const show = () => { urlEl.textContent = `https://${URL_TEXT.slice(0, typed)}`; };
+  const ensureImg = () => { if (!img.src) img.src = img.dataset.src; };
+  const finish = () => {
+    phase = 'loading'; ensureImg(); mon.classList.add('playing');
+    load.style.width = '35%';
+    const go = () => {
+      load.style.width = '100%'; setTimeout(() => { load.style.opacity = 0; }, 400);
+      mon.classList.add('loaded'); phase = 'playing';
+      const dist = () => Math.max(0, img.offsetHeight - view.offsetHeight);
+      scrollAnim = img.animate([{ transform: 'translateY(0)' }, { transform: `translateY(-${dist()}px)` }], { duration: reduced ? 1 : Math.max(9000, dist() * 4), delay: 600, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' });
+      scrollAnim.onfinish = () => { phase = 'done'; };
+    };
+    img.complete && img.naturalHeight ? setTimeout(go, 500) : img.addEventListener('load', () => setTimeout(go, 300), { once: true });
+  };
+  const step = () => {
+    if (phase !== 'idle') return;
+    typed = Math.min(URL_TEXT.length, typed + 1 + (Math.random() < 0.3 ? 1 : 0)); show();
+    if (typed === URL_TEXT.length) finish();
+  };
+  const autoType = () => { clearInterval(autoT); autoT = setInterval(() => { if (!inView) return; step(); if (phase !== 'idle') clearInterval(autoT); }, 140); };
+  const reset = () => {
+    scrollAnim?.cancel(); clearInterval(autoT); typed = 0; phase = 'idle'; show();
+    mon.classList.remove('loaded', 'playing'); load.style.opacity = 1; load.style.width = '0';
+    setTimeout(() => { if (phase === 'idle' && typed === 0) autoType(); }, 4000);
+  };
+  new IntersectionObserver(([e]) => {
+    inView = e.isIntersecting;
+    if (inView) { ensureImg(); if (phase === 'idle' && !autoT) setTimeout(() => { if (phase === 'idle' && typed === 0) autoType(); }, 4000); }
+  }, { threshold: 0.35 }).observe(mon);
+  addEventListener('keydown', (e) => {
+    if (!inView || e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
+    clearInterval(autoT); step();
+  });
+  view.addEventListener('click', () => { clearInterval(autoT); if (phase === 'idle') autoType(); });
+  $('[data-mon-replay]')?.addEventListener('click', reset);
 }
 
 function runTerminal(term, reduced) {

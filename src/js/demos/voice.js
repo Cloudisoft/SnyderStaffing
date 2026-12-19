@@ -1,21 +1,22 @@
 import '../../styles/demos.css';
 import { drawVoiceOrb } from '../fx/voice-orb.js';
 
-// Fictional sample call: Ava (AI agent) books an interview with an applicant.
+// Sample call (synthesized voices, fictional people): Ava books an interview with an applicant.
+// Line timings match /audio/snyder-interview-call.mp3.
 const SCRIPT = [
-  { who: 'ava', text: 'Hi, is this Jordan? This is Ava, an AI assistant calling from Snyder Staffing about your application for the Warehouse Lead role.' },
-  { who: 'jordan', text: 'Oh, hi! Yes, this is Jordan.' },
-  { who: 'ava', text: 'Great! Thanks for applying. Are you still interested in the position?' },
-  { who: 'jordan', text: 'Yes, definitely.', events: [['users', 'CRM', 'Applicant status → Interested']] },
-  { who: 'ava', text: 'Wonderful. Maya, the recruiter, would love to do a quick video interview. Would Thursday or Friday work better for you?', events: [['calendar-search', 'Calendar', 'Checking Maya Chen’s availability… 4 open slots Thu–Fri']] },
-  { who: 'jordan', text: 'Thursday afternoon would be best.' },
-  { who: 'ava', text: 'I have Thursday at 2 PM, or 3:30 PM. Which do you prefer?', events: [['calendar-check', 'Calendar', 'Thu 2:00 PM free · Thu 3:30 PM free']] },
-  { who: 'jordan', text: "Let's do three thirty." },
-  { who: 'ava', text: "Perfect. You're booked for Thursday at 3:30 PM with Maya. I'm sending a Google Meet invite to your email, and a text reminder, right now.", events: [['calendar-plus', 'Booking', 'Interview created — Thu 3:30 PM · 30 min'], ['video', 'Invite', 'Google Meet link sent to jordan.r@example.com'], ['message-square', 'SMS', 'Reminder scheduled 1 hour before']] },
-  { who: 'jordan', text: 'Awesome, thank you!' },
-  { who: 'ava', text: "You're welcome, Jordan. Good luck, and have a great day!", events: [['file-audio', 'CRM', 'Recording, transcript & summary attached to candidate']] },
+  { who: 'ava', at: [0.4, 5.84], text: 'Hi, is this Jordan? This is Ava calling from Snyder Staffing about the warehouse supervisor role you applied for.', events: [['users', 'Call connected', 'Outbound · campaign “October applicants”']] },
+  { who: 'jordan', at: [6.39, 10.31], text: 'Oh hi, yes, this is Jordan. Thanks for calling back so quickly.' },
+  { who: 'ava', at: [10.86, 17.1], text: 'Of course! The hiring manager would love a quick twenty-minute video interview. Do mornings or afternoons work better for you this week?' },
+  { who: 'jordan', at: [17.65, 20.53], text: 'Mornings are best. Maybe Tuesday?' },
+  { who: 'ava', at: [21.08, 26.52], text: 'Tuesday works. I have 9:30 or 10:30 in the morning, Eastern time. Which do you prefer?', events: [['calendar-search', 'Checked availability', 'Recruiter calendar · 2 open slots on Tue']] },
+  { who: 'jordan', at: [27.07, 28.75], text: 'Let’s do 10:30.' },
+  { who: 'ava', at: [29.3, 36.18], text: 'Perfect. I’ve booked Tuesday at 10:30 AM Eastern with Maria Lopez. Should I send the invite to jordan.b@example.com?', events: [['calendar-plus', 'Appointment booked', 'Tue 10:30 AM ET · 20 min · Maria Lopez']] },
+  { who: 'jordan', at: [36.73, 38.33], text: 'Yes, that’s the one.' },
+  { who: 'ava', at: [38.88, 44.48], text: 'Done. You’ll get an email with a Google Meet link now, and a reminder text the morning of. Anything else I can help with?', events: [['video', 'Invite emailed', 'Branded email + Google Meet link'], ['message-square', 'SMS scheduled', 'Reminder text the morning of']] },
+  { who: 'jordan', at: [45.03, 47.35], text: 'No, that’s great. Thank you!' },
+  { who: 'ava', at: [47.9, 50.46], text: 'You’re welcome, Jordan. Good luck on Tuesday. Goodbye!', events: [['file-audio', 'Call ended automatically', 'Recording, transcript & summary saved to the candidate']] },
 ];
-const OUTCOME = '<b>Outcome:</b> Interview booked · Thu 3:30 PM with Maya Chen (Google Meet) · invite + SMS reminder sent.';
+const OUTCOME = '<b>Outcome:</b> Interview booked · Tue 10:30 AM ET with Maria Lopez · Google Meet invite + SMS reminder sent.';
 const NAMES = { ava: 'Ava · AI agent', jordan: 'Jordan · applicant' };
 const ICONS = {
   users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
@@ -27,95 +28,75 @@ const ICONS = {
   'file-audio': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M10 17v-4M14 18v-6M18 16v-2M6 16v-1"/>',
 };
 const svg = (k) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
-const words = (s) => s.split(/\s+/).length;
-const durOf = (line) => 0.6 + words(line.text) / 2.6; // seconds, for silent playback & progress
-const TOTAL = SCRIPT.reduce((a, l) => a + durOf(l), 0);
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 export default function voiceDemo({ reduced }) {
   const root = document.querySelector('[data-voice-demo]');
   if (!root) return;
   const q = (s) => root.querySelector(s);
-  const playBtn = q('[data-vd-play]'), timeEl = q('[data-vd-time]'), prog = q('[data-vd-progress]');
-  const tx = q('[data-vd-transcript]'), evs = q('[data-vd-events]'), outcome = q('[data-vd-outcome]'), speakBox = q('[data-vd-voice]');
-  const synth = window.speechSynthesis;
-  if (!synth) { speakBox.checked = false; speakBox.disabled = true; speakBox.parentElement.title = 'Speech is not supported in this browser'; }
-  timeEl.textContent = `0:00 / ${fmt(TOTAL)}`;
+  const playBtn = q('[data-vd-play]'), timeEl = q('[data-vd-time]'), prog = q('[data-vd-progress]'), bar = q('.vd-progress');
+  const tx = q('[data-vd-transcript]'), evs = q('[data-vd-events]'), outcome = q('[data-vd-outcome]');
+  const audio = new Audio(root.dataset.audio); audio.preload = 'metadata';
+  let total = 51, analyser = null, data = null, shown = 0, level = 0.08, raf = 0;
+  audio.addEventListener('loadedmetadata', () => { total = audio.duration || total; paintTime(); });
 
-  let level = 0.1, speaking = null, running = false, runId = 0, elapsed = 0, clockStart = 0;
+  // Orb follows the real audio signal when Web Audio is available, otherwise the line timings.
+  const speaker = (t) => SCRIPT.find((l) => t >= l.at[0] && t <= l.at[1])?.who;
   drawVoiceOrb(q('[data-voice-orb]'), { level: () => level, reduced });
-  setInterval(() => {
-    const target = speaking === 'ava' ? 0.55 + Math.random() * 0.45 : speaking === 'jordan' ? 0.2 + Math.random() * 0.2 : 0.08;
-    level += (target - level) * 0.5;
-  }, 90);
-
-  const pickVoices = () => {
-    const vs = (synth?.getVoices() || []).filter((v) => /^en(-|_|$)/i.test(v.lang));
-    const find = (re) => vs.find((v) => re.test(v.name));
-    const ava = find(/Samantha|Aria|Jenny|Google US English|Zira|Female|Ava/i) || vs[0];
-    const jordan = find(/Daniel|Guy|Google UK English Male|David|Alex|Male|Fred/i) || vs.find((v) => v !== ava) || vs[0];
-    return { ava, jordan };
+  const ensureAnalyser = () => {
+    if (analyser) return;
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const src = ctx.createMediaElementSource(audio); analyser = ctx.createAnalyser(); analyser.fftSize = 512;
+      src.connect(analyser); analyser.connect(ctx.destination); data = new Uint8Array(analyser.frequencyBinCount);
+      if (ctx.state === 'suspended') ctx.resume();
+    } catch { analyser = null; }
   };
-  synth?.getVoices();
 
-  const sayLine = (line, id) => new Promise((resolve) => {
-    if (!speakBox.checked || !synth) { setTimeout(resolve, durOf(line) * 1000); return; }
-    const u = new SpeechSynthesisUtterance(line.text);
-    const v = pickVoices()[line.who];
-    if (v) u.voice = v;
-    u.rate = line.who === 'ava' ? 1.04 : 1; u.pitch = line.who === 'ava' ? 1.08 : 0.82;
-    let done = false; const finish = () => { if (!done) { done = true; resolve(); } };
-    u.onend = finish; u.onerror = finish;
-    setTimeout(finish, durOf(line) * 1000 + 6000); // safety net if the engine never fires onend
-    synth.speak(u);
-    if (id !== runId) finish();
-  });
-
-  const addEvent = ([ic, tag, text]) => {
+  function paintTime() {
+    const t = audio.currentTime;
+    timeEl.textContent = `${fmt(t)} / ${fmt(total)}`; prog.style.width = `${(t / total) * 100}%`;
+  }
+  function addEvent([ic, tag, text], at) {
     const li = document.createElement('li');
-    li.innerHTML = `<span class="ev-ico">${svg(ic)}</span><span><b>${tag}</b> ${text}</span><time>${fmt(elapsed)}</time>`;
+    li.innerHTML = `<span class="ev-ico">${svg(ic)}</span><span><b>${tag}</b> ${text}</span><time>${fmt(at)}</time>`;
     evs.append(li); requestAnimationFrame(() => li.classList.add('in'));
-  };
-
-  const tick = () => {
-    if (!running) return;
-    const t = Math.min(TOTAL, elapsed + (performance.now() - clockStart) / 1000);
-    timeEl.textContent = `${fmt(t)} / ${fmt(TOTAL)}`; prog.style.width = `${(t / TOTAL) * 100}%`;
-    requestAnimationFrame(tick);
-  };
-
-  const stop = (finished = false) => {
-    running = false; runId++; speaking = null; synth?.cancel();
-    root.classList.remove('live');
-    playBtn.querySelector('span').textContent = finished ? 'Replay call' : 'Play call';
-    if (finished) { timeEl.textContent = `${fmt(TOTAL)} / ${fmt(TOTAL)}`; prog.style.width = '100%'; }
-  };
-
-  const play = async () => {
-    const id = ++runId; running = true; elapsed = 0;
-    root.classList.add('live');
-    tx.innerHTML = ''; evs.innerHTML = ''; outcome.innerHTML = '<b>Outcome:</b> Call in progress…'; outcome.classList.remove('done');
-    playBtn.querySelector('span').textContent = 'Stop call';
-    addEvent(['users', 'Dialer', 'Calling Jordan Rivera (new applicant, 4 min ago)']);
-    for (const line of SCRIPT) {
-      if (id !== runId) return;
-      clockStart = performance.now(); requestAnimationFrame(tick);
+  }
+  function reset() {
+    tx.innerHTML = ''; evs.innerHTML = ''; shown = 0;
+    outcome.innerHTML = '<b>Outcome:</b> Call in progress…'; outcome.classList.remove('done');
+  }
+  // Rebuild the transcript up to time t (handles seeking backwards).
+  function sync(t) {
+    const due = SCRIPT.filter((l) => l.at[0] <= t).length;
+    if (due < shown) reset();
+    while (shown < due) {
+      const line = SCRIPT[shown++];
       const p = document.createElement('p'); p.className = `line ${line.who}`;
       p.innerHTML = `<span class="who">${NAMES[line.who]}</span><span class="txt">${line.text}</span>`;
       tx.append(p); tx.scrollTo({ top: tx.scrollHeight, behavior: 'smooth' });
-      speaking = line.who;
-      await sayLine(line, id);
-      if (id !== runId) return;
-      elapsed += durOf(line);
-      speaking = null;
-      (line.events || []).forEach((e, i) => setTimeout(() => id === runId && addEvent(e), i * 450));
-      await new Promise((r) => setTimeout(r, 250));
+      (line.events || []).forEach((e, i) => setTimeout(() => addEvent(e, line.at[0]), 300 + i * 450));
     }
-    if (id !== runId) return;
-    outcome.innerHTML = OUTCOME; outcome.classList.add('done');
-    stop(true);
-  };
+    tx.querySelectorAll('.line').forEach((el, i) => el.classList.toggle('speaking', SCRIPT[i].at[0] <= t && t <= SCRIPT[i].at[1]));
+  }
+  function loop() {
+    const t = audio.currentTime;
+    paintTime(); sync(t);
+    if (analyser) { analyser.getByteTimeDomainData(data); let sum = 0; for (const v of data) sum += ((v - 128) / 128) ** 2; level = Math.min(1, Math.sqrt(sum / data.length) * 5); }
+    else { const w = speaker(t); level = w === 'ava' ? 0.55 + Math.random() * 0.4 : w ? 0.3 : 0.08; }
+    if (!audio.paused) raf = requestAnimationFrame(loop);
+  }
 
-  playBtn.addEventListener('click', () => (running ? stop() : play()));
-  addEventListener('pagehide', () => synth?.cancel());
+  playBtn.addEventListener('click', () => {
+    if (audio.paused) {
+      ensureAnalyser();
+      if (audio.ended || audio.currentTime >= total - 0.05) { audio.currentTime = 0; reset(); }
+      if (!shown) reset();
+      audio.play().catch(() => { outcome.innerHTML = '<b>Audio blocked.</b> Tap play again to listen.'; });
+    } else audio.pause();
+  });
+  audio.addEventListener('play', () => { root.classList.add('live'); playBtn.querySelector('span').textContent = 'Pause call'; cancelAnimationFrame(raf); loop(); });
+  audio.addEventListener('pause', () => { playBtn.querySelector('span').textContent = audio.ended ? 'Replay call' : 'Resume call'; level = 0.08; });
+  audio.addEventListener('ended', () => { root.classList.remove('live'); sync(total); outcome.innerHTML = OUTCOME; outcome.classList.add('done'); level = 0.08; paintTime(); });
+  bar.addEventListener('click', (e) => { const r = bar.getBoundingClientRect(); audio.currentTime = ((e.clientX - r.left) / r.width) * total; sync(audio.currentTime); paintTime(); });
 }

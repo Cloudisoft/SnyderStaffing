@@ -18,13 +18,14 @@ npm run preview    # serve dist/ locally
 | Area | Where |
 | --- | --- |
 | All copy: services, pricing, partners, products, demos, FAQ, testimonials, stats | `src/data/site.mjs` |
-| Page templates (35 pages) | `scripts/build-pages.mjs`, `scripts/pages/lib.mjs` |
+| Page templates (36 pages) | `scripts/build-pages.mjs`, `scripts/pages/lib.mjs` |
 | Design system | `src/styles/main.css`, `src/styles/demos.css` |
 | 3D hero logo, orbiting modules, ecosystem graph, inner-page ornament | `src/js/three/` |
 | Interactive demos: voice agent, scheduling, CRM, dialer | `src/js/demos/` |
 | HD logo files (SVG, 1080p PNG, 4K transparent PNG, icons) | `public/brand/` |
 | Videos (1920×1080 MP4) and posters | `public/videos/` |
-| Product and demo images | `public/images/` |
+| Product and demo images, homepage capture for the live-preview monitor | `public/images/` |
+| Sample call recording for the voice demo | `public/audio/` |
 | Partner logos | `public/partners/` |
 
 ### Pages
@@ -45,9 +46,9 @@ The videos are rendered from code, not stock footage: the hero reel (3D logo), t
 
 ## Before going live
 
-- **Partner logos:** `public/partners/micro1.svg`, `reflik.svg` and `hirearc.svg` are text-based stand-ins. Replace them with the official logo files from each partner, keeping the same file names.
+- **Partner logos:** `public/partners/micro1.svg` is the official micro1 wordmark (taken from the current snyderstaffing.com). `reflik.svg` and `hirearc.svg` are text-based stand-ins — replace them with the official files, keeping the same names.
 - **Reflik and HireArc copy:** the collaboration descriptions in `src/data/site.mjs` are written generically. Update them with the agreed partnership details and add each partner's website URL (`url` field).
 - **Legal pages:** the Privacy, Terms, Security and DPA pages are short summaries. Have counsel provide the final text.
 - **Contact form:** it opens a pre-filled email to contact@snyderstaffing.com. To capture leads server-side, point the form at your CRM or a form backend in `src/js/main.js`.
 - **Pricing** (Websites from $69, CRM $999/year, AI Agents $1,999 one-time) lives in `pricing` in `src/data/site.mjs`; every pricing button opens a pre-filled email to contact@snyderstaffing.com.
-- **Demos** run entirely in the visitor's browser with fictional data. The voice demo uses the browser's built-in speech engine, so voices differ between devices.
+- **Demos** run entirely in the visitor's browser with fictional data. The voice demo plays the recorded sample call from the current site (`public/audio/snyder-interview-call.mp3`) with a transcript synced to it.

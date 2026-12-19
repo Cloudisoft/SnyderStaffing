@@ -384,6 +384,28 @@ em { font-style: normal; background: var(--grad); -webkit-background-clip: text;
 .term-body .caret { display: inline-block; width: 9px; height: 1.1em; vertical-align: text-bottom; background: var(--o-2); animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
+/* ---------- live preview monitor ---------- */
+.mon-wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 60px; align-items: center; }
+.monitor { perspective: 1600px; }
+.mon-body { padding: 14px; border-radius: 26px; background: linear-gradient(160deg, #2a2d36, #111318 60%); border: 1px solid var(--line-2); box-shadow: var(--shadow), 0 0 120px -40px rgba(255, 106, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .12); transform: rotateY(-10deg) rotateX(4deg); transform-style: preserve-3d; transition: transform 1.2s var(--ease); }
+.monitor:hover .mon-body, .monitor.playing .mon-body { transform: rotateY(-3deg) rotateX(1deg); }
+.mon-screen { border-radius: 14px; overflow: hidden; background: #07080b; border: 1px solid #000; }
+.mon-bar { display: flex; align-items: center; gap: 7px; padding: 10px 12px; background: #15171d; border-bottom: 1px solid var(--line); }
+.mon-bar > i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; } .mon-bar > i:nth-child(2) { background: #febc2e; } .mon-bar > i:nth-child(3) { background: #28c840; }
+.mon-url { flex: 1; display: flex; align-items: center; gap: 6px; margin-left: 10px; padding: 6px 12px; border-radius: 8px; background: #0b0c10; font: .82rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: #cfd4df; }
+.mon-url .ico { width: 13px; height: 13px; color: var(--ok); }
+.mon-url .caret { width: 7px; height: 14px; background: var(--o-2); animation: blink 1s steps(1) infinite; }
+.mon-load { height: 2px; background: transparent; }
+.mon-load span { display: block; height: 100%; width: 0; background: var(--grad); box-shadow: 0 0 10px var(--o-2); transition: width .3s; }
+.mon-view { position: relative; aspect-ratio: 16 / 10; overflow: hidden; outline: none; cursor: pointer; background: radial-gradient(ellipse at center, rgba(255, 122, 26, .08), transparent 70%); }
+.mon-view img { position: absolute; left: 0; top: 0; width: 100%; height: auto; opacity: 0; transition: opacity .8s var(--ease); will-change: transform; }
+.monitor.loaded .mon-view img { opacity: 1; }
+.mon-hint { position: absolute; inset: 0; margin: 0; display: grid; place-content: center; grid-auto-flow: column; gap: 10px; align-items: center; color: var(--muted); font-size: .95rem; transition: opacity .4s; }
+.mon-hint .ico { color: var(--o-1); }
+.monitor.loaded .mon-hint { opacity: 0; }
+.mon-neck { width: 18%; height: 46px; margin: 0 auto; background: linear-gradient(90deg, #15171c, #2a2d35, #15171c); clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%); }
+.mon-foot { width: 38%; height: 12px; margin: 0 auto; border-radius: 0 0 14px 14px; background: linear-gradient(180deg, #2a2d35, #111318); box-shadow: 0 30px 40px -10px rgba(0, 0, 0, .8); }
+
 /* ---------- stats ---------- */
 .stats-sec { padding-block: clamp(60px, 8vw, 110px); }
 .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 28px; border: 1px solid var(--line); background: var(--surface); overflow: hidden; }
@@ -572,7 +594,8 @@ a.ci:hover { border-color: rgba(255, 122, 26, .45); }
   .f-brand { grid-column: 1 / -1; }
 }
 @media (max-width: 960px) {
-  .hero-inner, .eco-wrap, .split, .term-wrap, .faq-wrap, .contact-wrap, .voice-teaser, .demo-banner, .product-row { grid-template-columns: 1fr; }
+  .mon-body { transform: none; }
+  .hero-inner, .eco-wrap, .split, .term-wrap, .mon-wrap, .faq-wrap, .contact-wrap, .voice-teaser, .demo-banner, .product-row { grid-template-columns: 1fr; }
   .product-row.flip .pr-shot { order: 0; }
   .hero { flex-direction: column; align-items: stretch; padding-top: 78px; min-height: 0; }
   .hero-3d { position: relative; inset: auto; height: 46svh; min-height: 300px; flex: none; }
@@ -618,4 +641,6 @@ a.ci:hover { border-color: rgba(255, 122, 26, .45); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .js [data-reveal] { opacity: 1; transform: none; }
+  .reel-sec { height: auto; }
+  .reel-sticky { position: relative; height: 100vh; }
 }

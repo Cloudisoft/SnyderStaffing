@@ -255,6 +255,22 @@ ${productsBlock}
   </div>
 </section>
 
+<section class="section monitor-sec">
+  <div class="wrap mon-wrap">
+    <div>${sectionHead({ kicker: 'Live preview · interactive', title: 'Type the URL. <em>Watch the site load.</em>', lead: 'Press any key while this section is on screen — every keystroke types snyderstaffing.com into the browser bar, then the homepage streams into the monitor and scrolls end-to-end.' })}
+      <ul class="checks" data-reveal><li>${icon('keyboard')}Interactive — press any key (or tap the screen) to start.</li><li>${icon('monitor-play')}Lazy-loaded preview with smooth, throttled playback.</li><li>${icon('sparkles')}Starts by itself after a few seconds if you just watch.</li></ul>
+      <div class="btn-row" data-reveal>${btn('Type your project', '/contact/')}<button class="btn btn-ghost" type="button" data-mon-replay><span>Replay monitor</span>${icon('rotate-ccw')}</button></div></div>
+    <div class="monitor" data-monitor data-reveal>
+      <div class="mon-body"><div class="mon-screen">
+        <div class="mon-bar"><i></i><i></i><i></i><div class="mon-url">${icon('lock')}<span data-mon-url>https://</span><span class="caret"></span></div></div>
+        <div class="mon-load"><span data-mon-load></span></div>
+        <div class="mon-view" tabindex="0" aria-label="Website preview — press any key to type the address"><img data-mon-img data-src="/images/site-fullpage.jpg" alt="Snyder Staffing homepage preview" width="900" height="11000"><p class="mon-hint" data-mon-hint>${icon('keyboard')} Press any key to load snyderstaffing.com…</p></div>
+      </div></div>
+      <div class="mon-neck"></div><div class="mon-foot"></div>
+    </div>
+  </div>
+</section>
+
 ${statsBlock}
 ${processBlock()}
 ${techBlock}
@@ -328,7 +344,7 @@ page({
 
 const demoShell = (d, inner, about) => `${pageHero({ kicker: `Live demo · ${d.product}`, title: d.name, lead: d.text, video: d.slug === 'voice' ? 'ai-voice' : 'data-city' })}
   <section class="section demo-stage-sec"><div class="wrap">${inner}
-    <p class="demo-note">${icon('info')} Demo data only — fictional people and companies. Nothing is sent or stored outside your browser.</p>
+    <p class="demo-note">${icon('info')} Demo data only — fictional people and companies${d.slug === 'voice' ? ' with synthesized voices' : ''}. Nothing is sent or stored outside your browser.</p>
   </div></section>
   <section class="section"><div class="wrap split">
     <div>${sectionHead({ kicker: 'Under the hood', title: about.title })}<ul class="deliverables">${about.points.map((p) => `<li>${icon('check')}<span>${p}</span></li>`).join('')}</ul></div>
@@ -340,17 +356,17 @@ const D = Object.fromEntries(demos.map((d) => [d.slug, d]));
 
 page({
   route: '/demos/voice/', page: 'demo-voice', active: '/demos/', title: 'Voice Agent Demo', description: D.voice.text,
-  body: demoShell(D.voice, `<div class="voice-demo" data-voice-demo>
+  body: demoShell(D.voice, `<div class="voice-demo" data-voice-demo data-audio="/audio/snyder-interview-call.mp3">
     <div class="vd-left">
       <div class="vd-callcard">
         <div class="vd-orb"><canvas data-voice-orb width="520" height="520" aria-hidden="true"></canvas></div>
-        <div class="vd-who"><span class="avatar ava">A</span><span><b>Ava</b><small>AI agent · Snyder Auto Appointment</small></span><span class="vd-dir">${icon('phone-outgoing')}</span><span><b>Jordan Rivera</b><small>Applicant · Warehouse Lead</small></span></div>
+        <div class="vd-who"><span class="avatar ava">A</span><span><b>Ava</b><small>AI agent · Snyder Auto Appointment</small></span><span class="vd-dir">${icon('phone-outgoing')}</span><span><b>Jordan Rivera</b><small>Applicant · Warehouse Supervisor</small></span></div>
         <div class="vd-controls">
           <button class="btn btn-primary" data-vd-play type="button"><span>Play call</span>${icon('play')}</button>
-          <span class="vd-time" data-vd-time>0:00 / 0:50</span>
-          <label class="vd-toggle"><input type="checkbox" data-vd-voice checked> Speak aloud</label>
+          <span class="vd-time" data-vd-time>0:00 / 0:51</span>
+          <span class="vd-toggle">${icon('headphones')} Sound on · 51-second sample call</span>
         </div>
-        <div class="vd-progress"><span data-vd-progress></span></div>
+        <div class="vd-progress" title="Click to seek"><span data-vd-progress></span></div>
       </div>
       <div class="vd-transcript" data-vd-transcript aria-live="polite"><p class="muted">Press play to hear Ava (AI agent) talk with Jordan.</p></div>
     </div>
