@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Snyder Staffing"><defs>
+  <linearGradient id="sm-g" x1="30" y1="10" x2="170" y2="190" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#FFB35C"/><stop offset=".38" stop-color="#FF7A1A"/><stop offset=".72" stop-color="#FF5500"/><stop offset="1" stop-color="#C73A00"/>
+  </linearGradient>
+  <linearGradient id="sm-hl" x1="100" y1="4" x2="100" y2="120" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="sm-in" cx="100" cy="84" r="64" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#2A2F3A"/><stop offset="1" stop-color="#0B0D12"/>
+  </radialGradient>
+  <linearGradient id="sm-p" x1="100" y1="58" x2="100" y2="156" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D9DEE8"/>
+  </linearGradient>
+  <clipPath id="sm-c"><circle cx="100" cy="100" r="53"/></clipPath></defs>
+  <circle cx="100" cy="100" r="57" fill="url(#sm-in)"/>
+  <g clip-path="url(#sm-c)">
+    <circle cx="100" cy="80" r="17" fill="url(#sm-p)"/>
+    <path d="M58 160 C58 124 74 106 100 106 C126 106 142 124 142 160 Z" fill="url(#sm-p)"/>
+    <path d="M89 106 L100 121 L111 106 Z" fill="#0B0D12" opacity=".9"/>
+    <path d="M100 113 L94.5 120 L98 146 L100 150 L102 146 L105.5 120 Z" fill="url(#sm-g)"/>
+    <path d="M96.5 108 L100 113 L103.5 108 Z" fill="#FF7A1A"/>
+  </g>
+  <path d="M79.29 22.73L89.14 20.74L91.47 4.38L108.53 4.38L110.86 20.74L120.71 22.73L130.23 25.93L140.42 12.92L155.2 21.46L149.03 36.79L156.57 43.43L163.21 50.97L178.54 44.8L187.08 59.58L174.07 69.77L177.27 79.29L179.26 89.14L195.62 91.47L195.62 108.53L179.26 110.86L177.27 120.71L174.07 130.23L187.08 140.42L178.54 155.2L163.21 149.03L156.57 156.57L149.03 163.21L155.2 178.54L140.42 187.08L130.23 174.07L120.71 177.27L110.86 179.26L108.53 195.62L91.47 195.62L89.14 179.26L79.29 177.27L69.77 174.07L59.58 187.08L44.8 178.54L50.97 163.21L43.43 156.57L36.79 149.03L21.46 155.2L12.92 140.42L25.93 130.23L22.73 120.71L20.74 110.86L4.38 108.53L4.38 91.47L20.74 89.14L22.73 79.29L25.93 69.77L12.92 59.58L21.46 44.8L36.79 50.97L43.43 43.43L50.97 36.79L44.8 21.46L59.58 12.92L69.77 25.93ZM156 100A56 56 0 1 0 44 100A56 56 0 1 0 156 100Z" fill="url(#sm-g)" fill-rule="evenodd"/>
+  <path d="M79.29 22.73L89.14 20.74L91.47 4.38L108.53 4.38L110.86 20.74L120.71 22.73L130.23 25.93L140.42 12.92L155.2 21.46L149.03 36.79L156.57 43.43L163.21 50.97L178.54 44.8L187.08 59.58L174.07 69.77L177.27 79.29L179.26 89.14L195.62 91.47L195.62 108.53L179.26 110.86L177.27 120.71L174.07 130.23L187.08 140.42L178.54 155.2L163.21 149.03L156.57 156.57L149.03 163.21L155.2 178.54L140.42 187.08L130.23 174.07L120.71 177.27L110.86 179.26L108.53 195.62L91.47 195.62L89.14 179.26L79.29 177.27L69.77 174.07L59.58 187.08L44.8 178.54L50.97 163.21L43.43 156.57L36.79 149.03L21.46 155.2L12.92 140.42L25.93 130.23L22.73 120.71L20.74 110.86L4.38 108.53L4.38 91.47L20.74 89.14L22.73 79.29L25.93 69.77L12.92 59.58L21.46 44.8L36.79 50.97L43.43 43.43L50.97 36.79L44.8 21.46L59.58 12.92L69.77 25.93ZM156 100A56 56 0 1 0 44 100A56 56 0 1 0 156 100Z" fill="url(#sm-hl)" fill-rule="evenodd" opacity=".7"/>
+  <circle cx="100" cy="100" r="56" fill="none" stroke="#FFD2A6" stroke-opacity=".35" stroke-width="1.2"/></svg>

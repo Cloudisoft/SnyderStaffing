@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 56" width="200" height="56" role="img" aria-label="micro1">
+  <defs><linearGradient id="m1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8EA2FF"/><stop offset="1" stop-color="#5B6CFF"/></linearGradient></defs>
+  <rect x="2" y="10" width="36" height="36" rx="10" fill="url(#m1)"/>
+  <path d="M12 36V21h3.4l4.6 7.6 4.6-7.6H28v15h-3.6v-8.7l-3.6 6h-1.6l-3.6-6V36z" fill="#fff"/>
+  <text x="48" y="38" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#F4F6FB" letter-spacing="-0.5">micro1</text>
+</svg>

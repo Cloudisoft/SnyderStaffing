@@ -1,0 +1,40 @@
+// Lightweight 2D "constellation" field behind every page. Cheap: capped particle count, paused when hidden.
+export function initBackgroundField(canvas, { reduced } = {}) {
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w, h, dpr, pts = [];
+  const resize = () => {
+    dpr = Math.min(devicePixelRatio || 1, 1.5);
+    w = innerWidth; h = innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(90, Math.round((w * h) / 22000));
+    pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.18, vy: (Math.random() - 0.5) * 0.18, r: Math.random() * 1.4 + 0.3, o: Math.random() * 0.5 + 0.2 }));
+  };
+  resize();
+  addEventListener('resize', resize);
+  let scrollV = 0, lastScroll = scrollY;
+  const draw = () => {
+    const sy = scrollY; scrollV += ((sy - lastScroll) - scrollV) * 0.1; lastScroll = sy;
+    ctx.clearRect(0, 0, w, h);
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy - scrollV * 0.04 * p.r;
+      if (p.x < -10) p.x = w + 10; if (p.x > w + 10) p.x = -10;
+      if (p.y < -10) p.y = h + 10; if (p.y > h + 10) p.y = -10;
+    }
+    ctx.lineWidth = 0.6;
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i];
+      for (let j = i + 1; j < pts.length; j++) {
+        const b = pts[j]; const dx = a.x - b.x, dy = a.y - b.y; const d2 = dx * dx + dy * dy;
+        if (d2 < 15000) { ctx.strokeStyle = `rgba(255,122,26,${0.10 * (1 - d2 / 15000)})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+      }
+      ctx.fillStyle = `rgba(255,190,140,${a.o})`; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+    }
+  };
+  if (reduced) { draw(); return; }
+  let raf;
+  const loop = () => { draw(); raf = requestAnimationFrame(loop); };
+  loop();
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else loop(); });
+}

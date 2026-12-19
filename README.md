@@ -1,0 +1,53 @@
+# Snyder Staffing — 3D motion website
+
+The redesigned snyderstaffing.com: a static, multi-page site with real-time 3D (Three.js), scroll-driven motion (GSAP + Lenis), five rendered 1080p videos, an HD logo set and four interactive product demos.
+
+## Quick start
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # production build in dist/
+npm run preview    # serve dist/ locally
+```
+
+`npm run dev` and `npm run build` regenerate every HTML page from `src/data/site.mjs` first, so edit content there, not in the generated `*.html` files.
+
+## What's inside
+
+| Area | Where |
+| --- | --- |
+| All copy: services, pricing, partners, products, demos, FAQ, testimonials, stats | `src/data/site.mjs` |
+| Page templates (35 pages) | `scripts/build-pages.mjs`, `scripts/pages/lib.mjs` |
+| Design system | `src/styles/main.css`, `src/styles/demos.css` |
+| 3D hero logo, orbiting modules, ecosystem graph, inner-page ornament | `src/js/three/` |
+| Interactive demos: voice agent, scheduling, CRM, dialer | `src/js/demos/` |
+| HD logo files (SVG, 1080p PNG, 4K transparent PNG, icons) | `public/brand/` |
+| Videos (1920×1080 MP4) and posters | `public/videos/` |
+| Product and demo images | `public/images/` |
+| Partner logos | `public/partners/` |
+
+### Pages
+
+Home · Services (+13 service pages) · Pricing · Demos (voice, scheduling, CRM, dialer) · Partners (micro1, Reflik, HireArc) · Products · Ecosystem · Process · Work · About · Contact · Privacy · Terms · Security · DPA · 404
+
+All pages use folder URLs (`/services/`, `/demos/voice/`), so they work on any static host (Netlify, Vercel, Cloudflare Pages, S3, Railway static, etc.).
+
+## Regenerating assets
+
+```bash
+npm run logo     # rebuild the logo set from scripts/build-logo.mjs (font: Russo One, OFL)
+npm run videos   # re-render all five videos from tools/video/scenes.js (needs ffmpeg + Playwright Chromium)
+npm run shots    # re-capture product/demo images from the live demos
+```
+
+The videos are rendered from code, not stock footage: the hero reel (3D logo), talent network, AI voice orb, global globe (Natural Earth land data) and data city. Each is an 8-second seamless loop.
+
+## Before going live
+
+- **Partner logos:** `public/partners/micro1.svg`, `reflik.svg` and `hirearc.svg` are text-based stand-ins. Replace them with the official logo files from each partner, keeping the same file names.
+- **Reflik and HireArc copy:** the collaboration descriptions in `src/data/site.mjs` are written generically. Update them with the agreed partnership details and add each partner's website URL (`url` field).
+- **Legal pages:** the Privacy, Terms, Security and DPA pages are short summaries. Have counsel provide the final text.
+- **Contact form:** it opens a pre-filled email to contact@snyderstaffing.com. To capture leads server-side, point the form at your CRM or a form backend in `src/js/main.js`.
+- **Pricing** (Websites from $69, CRM $999/year, AI Agents $1,999 one-time) lives in `pricing` in `src/data/site.mjs`; every pricing button opens a pre-filled email to contact@snyderstaffing.com.
+- **Demos** run entirely in the visitor's browser with fictional data. The voice demo uses the browser's built-in speech engine, so voices differ between devices.
