@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 56" width="200" height="56" role="img" aria-label="Reflik">
+  <defs><linearGradient id="rf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3EE6C1"/><stop offset="1" stop-color="#0FA3B1"/></linearGradient></defs>
+  <circle cx="21" cy="28" r="18" fill="none" stroke="url(#rf)" stroke-width="5"/>
+  <path d="M21 16v24M21 28h10" stroke="url(#rf)" stroke-width="5" stroke-linecap="round"/>
+  <text x="48" y="38" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#F4F6FB" letter-spacing="-0.5">Reflik</text>
+</svg>

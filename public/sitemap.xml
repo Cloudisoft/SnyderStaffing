@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://snyderstaffing.com/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/home.jpg</image:loc><image:title>From Talent to Technology</image:title></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://snyderstaffing.com/videos/hero-reel.jpg</video:thumbnail_loc>
+      <video:title>From talent to technology — Snyder Staffing</video:title>
+      <video:description>An 8-second motion loop from Snyder Staffing: from talent to technology.</video:description>
+      <video:content_loc>https://snyderstaffing.com/videos/hero-reel.mp4</video:content_loc>
+      <video:duration>8</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://snyderstaffing.com/videos/talent-network.jpg</video:thumbnail_loc>
+      <video:title>The talent network — Snyder Staffing</video:title>
+      <video:description>An 8-second motion loop from Snyder Staffing: the talent network.</video:description>
+      <video:content_loc>https://snyderstaffing.com/videos/talent-network.mp4</video:content_loc>
+      <video:duration>8</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://snyderstaffing.com/videos/ai-voice.jpg</video:thumbnail_loc>
+      <video:title>AI voice agents — Snyder Staffing</video:title>
+      <video:description>An 8-second motion loop from Snyder Staffing: ai voice agents.</video:description>
+      <video:content_loc>https://snyderstaffing.com/videos/ai-voice.mp4</video:content_loc>
+      <video:duration>8</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://snyderstaffing.com/videos/global-globe.jpg</video:thumbnail_loc>
+      <video:title>Global reach — Snyder Staffing</video:title>
+      <video:description>An 8-second motion loop from Snyder Staffing: global reach.</video:description>
+      <video:content_loc>https://snyderstaffing.com/videos/global-globe.mp4</video:content_loc>
+      <video:duration>8</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://snyderstaffing.com/videos/data-city.jpg</video:thumbnail_loc>
+      <video:title>Live data — Snyder Staffing</video:title>
+      <video:description>An 8-second motion loop from Snyder Staffing: live data.</video:description>
+      <video:content_loc>https://snyderstaffing.com/videos/data-city.mp4</video:content_loc>
+      <video:duration>8</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/services/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/services.jpg</image:loc><image:title>Services</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/services/ai-development/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/services-ai-development.jpg</image:loc><image:title>AI Development</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/services/staffing/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/services-staffing.jpg</image:loc><image:title>Staffing</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/services/payroll/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/services-payroll.jpg</image:loc><image:title>Payroll</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/services/crm/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/services-crm.jpg</image:loc><image:title>CRM</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/services/ai-agents/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/services-ai-agents.jpg</image:loc><image:title>AI Agents</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/services/background-checks/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/services-background-checks.jpg</image:loc><image:title>Background Checks</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/services/resume-building/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/services-resume-building.jpg</image:loc><image:title>Resume Building</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/services/interview-support/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/services-interview-support.jpg</image:loc><image:title>Interview Support</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/services/mvp-development/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/services-mvp-development.jpg</image:loc><image:title>MVP Development</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/services/saas-platforms/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/services-saas-platforms.jpg</image:loc><image:title>SaaS Platforms</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/services/plug-and-play-modules/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/services-plug-and-play-modules.jpg</image:loc><image:title>Plug-and-Play Modules</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/services/websites-crm/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/services-websites-crm.jpg</image:loc><image:title>Websites + CRM</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/services/co-recruitment/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/services-co-recruitment.jpg</image:loc><image:title>Co-Recruitment</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/demos/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/demos.jpg</image:loc><image:title>Live Demos</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/demos/voice/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/demos-voice.jpg</image:loc><image:title>Voice Agent Demo</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/demos/scheduling/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/demos-scheduling.jpg</image:loc><image:title>Scheduling Demo</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/demos/crm/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/demos-crm.jpg</image:loc><image:title>CRM Demo</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/demos/dialer/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/demos-dialer.jpg</image:loc><image:title>Dialer Demo</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/partners/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/partners.jpg</image:loc><image:title>Partnerships</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/partners/micro1/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/partners-micro1.jpg</image:loc><image:title>micro1 × Snyder Staffing</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/partners/reflik/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/partners-reflik.jpg</image:loc><image:title>Reflik × Snyder Staffing</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/partners/hirearc/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/partners-hirearc.jpg</image:loc><image:title>HireArc × Snyder Staffing</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/pricing/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/pricing.jpg</image:loc><image:title>Websites $69 · CRM $999/yr · AI Agents $1,999</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/products/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/products.jpg</image:loc><image:title>Products</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/ecosystem/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/ecosystem.jpg</image:loc><image:title>Ecosystem</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/process/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/process.jpg</image:loc><image:title>Process</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/work/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/work.jpg</image:loc><image:title>Work</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/about/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/about.jpg</image:loc><image:title>About</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/careers/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/careers.jpg</image:loc><image:title>Open roles, updated live</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/contact/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/contact.jpg</image:loc><image:title>Contact</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/privacy/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/privacy.jpg</image:loc><image:title>Privacy Policy</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/terms/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/terms.jpg</image:loc><image:title>Terms of Service</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/security/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/security.jpg</image:loc><image:title>Security</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://snyderstaffing.com/dpa/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+    <image:image><image:loc>https://snyderstaffing.com/og/dpa.jpg</image:loc><image:title>Data Processing Addendum</image:title></image:image>
+  </url>
+</urlset>
