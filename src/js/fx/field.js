@@ -23,13 +23,15 @@ export function initBackgroundField(canvas, { reduced } = {}) {
       if (p.y < -10) p.y = h + 10; if (p.y > h + 10) p.y = -10;
     }
     ctx.lineWidth = 0.6;
+    const light = document.documentElement.dataset.theme === 'light';
+    const dot = light ? '214,96,24' : '255,190,140'; const ln = light ? 0.16 : 0.10;
     for (let i = 0; i < pts.length; i++) {
       const a = pts[i];
       for (let j = i + 1; j < pts.length; j++) {
         const b = pts[j]; const dx = a.x - b.x, dy = a.y - b.y; const d2 = dx * dx + dy * dy;
-        if (d2 < 15000) { ctx.strokeStyle = `rgba(255,122,26,${0.10 * (1 - d2 / 15000)})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+        if (d2 < 15000) { ctx.strokeStyle = `rgba(255,122,26,${ln * (1 - d2 / 15000)})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
       }
-      ctx.fillStyle = `rgba(255,190,140,${a.o})`; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = `rgba(${dot},${a.o})`; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
     }
   };
   if (reduced) { draw(); return; }

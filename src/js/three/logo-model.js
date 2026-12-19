@@ -50,12 +50,13 @@ function tieShape() {
 export function createLogoModel({ envIntensity = 1 } = {}) {
   const group = new THREE.Group();
 
-  const orange = new THREE.MeshPhysicalMaterial({ color: 0xff5200, metalness: 0.35, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: envIntensity, sheen: 0.4, sheenColor: new THREE.Color(0xffb36b) });
-  const white = new THREE.MeshPhysicalMaterial({ color: 0xd2d7e1, metalness: 0.1, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: envIntensity });
-  const dark = new THREE.MeshPhysicalMaterial({ color: 0x0d1016, metalness: 0.7, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: envIntensity * 1.2 });
-  const glow = new THREE.MeshBasicMaterial({ color: 0xff9a4a, transparent: true, opacity: 0.85, toneMapped: false });
+  // Materials modelled on real finishes: orange automotive lacquer, satin ceramic, smoked gunmetal.
+  const orange = new THREE.MeshPhysicalMaterial({ color: 0xff5a0a, metalness: 0.2, roughness: 0.38, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: envIntensity });
+  const white = new THREE.MeshPhysicalMaterial({ color: 0xdde1e8, metalness: 0, roughness: 0.42, clearcoat: 0.3, clearcoatRoughness: 0.3, envMapIntensity: envIntensity });
+  const dark = new THREE.MeshPhysicalMaterial({ color: 0x07080b, metalness: 0.85, roughness: 0.24, clearcoat: 0.6, clearcoatRoughness: 0.12, envMapIntensity: envIntensity });
+  const glow = new THREE.MeshBasicMaterial({ color: 0xff6a1a, transparent: true, opacity: 0.45 });
 
-  const gearGeo = new THREE.ExtrudeGeometry(gearShape(), { depth: 0.22, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.035, bevelSegments: 6, curveSegments: 64 });
+  const gearGeo = new THREE.ExtrudeGeometry(gearShape(), { depth: 0.22, bevelEnabled: true, bevelThickness: 0.045, bevelSize: 0.03, bevelSegments: 8, curveSegments: 96 });
   gearGeo.center();
   const gear = new THREE.Mesh(gearGeo, orange);
   gear.castShadow = true;
@@ -65,7 +66,7 @@ export function createLogoModel({ envIntensity = 1 } = {}) {
   core.rotation.x = Math.PI / 2;
   group.add(core);
 
-  // Thin emissive ring where gear meets core — feeds the bloom pass.
+  // Hairline inlay where gear meets core.
   const ring = new THREE.Mesh(new THREE.TorusGeometry(0.565, 0.008, 12, 160), glow);
   ring.position.z = 0.09;
   group.add(ring);

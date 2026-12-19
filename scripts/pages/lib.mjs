@@ -27,7 +27,8 @@ export function icon(name, cls = '') {
 }
 
 const logoSvg = fs.readFileSync('public/brand/snyder-logo.svg', 'utf8');
-export const logo = (cls = '') => logoSvg.replace('<svg ', `<svg class="${cls}" `).replace(/ width="\d+" height="200"/, '');
+// The white "STAFFING" wordmark follows the text colour so the logo works on light and dark.
+export const logo = (cls = '') => logoSvg.replace('fill="#FFFFFF"', 'fill="currentColor"').replace('<svg ', `<svg class="${cls}" `).replace(/ width="\d+" height="200"/, '');
 
 export function sectionHead({ kicker, title, lead, center = false, id }) {
   return `<header class="sec-head${center ? ' center' : ''}"${id ? ` id="${id}"` : ''}>
@@ -124,6 +125,7 @@ export function header(active) {
       </ul>
     </nav>
     <div class="header-cta">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" title="Light / dark mode">${icon('moon', 't-moon')}${icon('sun', 't-sun')}</button>
       <a class="btn btn-primary btn-sm" href="/contact/" data-magnetic><span>Let’s Build</span>${icon('arrow-right')}</a>
       <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" data-menu-toggle><span></span><span></span></button>
     </div>
@@ -178,7 +180,12 @@ export function shell({ route, title, description, page, body, active, image = '
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="theme-color" content="#07080b">
+<meta name="theme-color" content="#07080b" data-theme-color>
+<meta name="color-scheme" content="dark light">
+<script>
+  // Set the theme before first paint: saved choice, otherwise the visitor's system setting.
+  (function () { try { var t = localStorage.getItem('snyder-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); document.documentElement.dataset.theme = t; if (t === 'light') document.querySelector('[data-theme-color]').content = '#f6f3ee'; } catch (e) { document.documentElement.dataset.theme = 'dark'; } })();
+</script>
 <link rel="canonical" href="${company.url}${route}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/brand/icon-32.png" sizes="32x32">

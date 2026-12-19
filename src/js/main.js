@@ -148,7 +148,7 @@ if (filter) {
   });
 }
 
-/* ---------------- contact form → email draft ---------------- */
+/* ---------------- contact form → info@ inbox (FormSubmit), email draft as fallback ---------------- */
 $$('[data-contact-form]').forEach((form) => {
   const ta = $('textarea', form); const cc = $('[data-count-chars]', form); const note = $('[data-form-note]', form);
   ta.addEventListener('input', () => { cc.textContent = `${ta.value.length} / 1000`; });
@@ -161,12 +161,56 @@ $$('[data-contact-form]').forEach((form) => {
       (form.elements[missing[0] || 'email'])?.focus();
       return;
     }
+    if (d._honey) return; // bots fill the hidden field
     const subject = `New project enquiry${d.service ? ` — ${d.service}` : ''} (${d.company || d.name})`;
-    const body = `Name: ${d.name}\nEmail: ${d.email}\nCompany: ${d.company || '-'}\nService: ${d.service || '-'}\n\n${d.details}`;
-    location.href = `mailto:contact@snyderstaffing.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    note.textContent = 'Opening your email app — thanks! We respond within one business day.'; note.className = 'form-note ok';
+    const btn = $('button[type=submit]', form); const label = $('span', btn);
+    const fallback = () => {
+      const body = `Name: ${d.name}\nEmail: ${d.email}\nCompany: ${d.company || '-'}\nService: ${d.service || '-'}\n\n${d.details}`;
+      location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      note.textContent = `We couldn't send that automatically, so we've opened an email to ${form.dataset.mailto} instead.`; note.className = 'form-note ok';
+    };
+    btn.disabled = true; label.textContent = 'Sending…'; note.textContent = ''; note.className = 'form-note';
+    fetch(form.dataset.endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        name: d.name, email: d.email, company: d.company || '-', service: d.service || '-', message: d.details,
+        page: location.pathname, _subject: subject, _replyto: d.email, _template: 'table', _captcha: 'false',
+      }),
+    })
+      .then((r) => r.json().catch(() => ({})).then((j) => { if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status); }))
+      .then(() => {
+        form.reset(); cc.textContent = '0 / 1000';
+        note.textContent = `Thanks, ${d.name.split(' ')[0]}! Your message is on its way to our team. We respond within one business day.`; note.className = 'form-note ok';
+      })
+      .catch(fallback)
+      .finally(() => { btn.disabled = false; label.textContent = 'Send message'; });
   });
 });
+
+/* ---------------- light / dark theme ---------------- */
+// The pre-paint script in <head> already applied the saved or system theme; this flips it with a
+// circular reveal that grows from the toggle (View Transitions), or a colour cross-fade elsewhere.
+const root = document.documentElement;
+const syncToggle = () => {
+  const light = root.dataset.theme === 'light';
+  $$('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode'));
+  const meta = $('[data-theme-color]'); if (meta) meta.content = light ? '#f6f3ee' : '#07080b';
+};
+syncToggle();
+$$('[data-theme-toggle]').forEach((btn) => btn.addEventListener('click', () => {
+  const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+  const apply = () => { root.dataset.theme = next; try { localStorage.setItem('snyder-theme', next); } catch (e) { /* private mode */ } syncToggle(); dispatchEvent(new CustomEvent('themechange', { detail: next })); };
+  const r = btn.getBoundingClientRect(); const x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  if (document.startViewTransition && !reduced) {
+    document.startViewTransition(apply).ready.then(() => {
+      root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] }, { duration: 750, easing: 'cubic-bezier(.22,1,.36,1)', pseudoElement: '::view-transition-new(root)' });
+    });
+  } else {
+    root.classList.add('theme-anim'); apply(); setTimeout(() => root.classList.remove('theme-anim'), 600);
+  }
+}));
 
 /* ---------------- ambient background + per-page modules ---------------- */
 initBackgroundField($('[data-bg-field]'), { reduced });

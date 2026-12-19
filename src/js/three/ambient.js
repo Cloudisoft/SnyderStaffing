@@ -7,15 +7,15 @@ export default function mountAmbient(canvas) {
   const stage = createStage(canvas, { bloom: null, maxDpr: 1.5 });
   const { scene, camera } = stage;
   camera.position.set(0, 0, 9);
-  scene.add(new THREE.AmbientLight(0xffffff, 0.2));
-  const key = new THREE.DirectionalLight(0xfff1e6, 2.2); key.position.set(-4, 5, 6); scene.add(key);
-  const rim = new THREE.DirectionalLight(0x7d9bff, 2); rim.position.set(5, 2, -4); scene.add(rim);
+  scene.add(new THREE.HemisphereLight(0x9aa6c0, 0x120804, 0.25));
+  const key = new THREE.DirectionalLight(0xfff0e2, 2); key.position.set(-4, 5, 6); scene.add(key);
+  const rim = new THREE.DirectionalLight(0x86a2ff, 1.2); rim.position.set(5, 2, -4); scene.add(rim);
 
   const root = new THREE.Group(); scene.add(root);
   const logo = createLogoModel(); logo.group.scale.setScalar(1.1); root.add(logo.group);
-  const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.08, transmission: 0, transparent: true, opacity: 0.12, clearcoat: 1 });
+  const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.08, transmission: 0, transparent: true, opacity: 0.07, clearcoat: 1 });
   const rings = [2.2, 2.7, 3.2].map((r, i) => {
-    const m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.025 - i * 0.006, 16, 200), i === 0 ? new THREE.MeshBasicMaterial({ color: 0xff8a3a, transparent: true, opacity: 0.5 }) : glass);
+    const m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.025 - i * 0.006, 16, 200), i === 0 ? new THREE.MeshBasicMaterial({ color: 0xff6a1a, transparent: true, opacity: 0.3 }) : glass);
     root.add(m); return m;
   });
 
@@ -29,7 +29,7 @@ export default function mountAmbient(canvas) {
     root.visible = wide;
     if (!wide) return;
     const halfW = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * aspect;
-    root.position.set(halfW * 0.8, 0.3, 0);
+    root.position.set(halfW * 0.7, 0.3, 0);
     root.scale.setScalar(Math.min(1, halfW / 5));
     const sc = Math.min(1, scrollY / (hero?.offsetHeight || 800));
     logo.group.rotation.y = Math.sin(t * 0.4) * 0.45 + state.mx * 0.6 + sc;

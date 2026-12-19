@@ -4,7 +4,10 @@ export const company = {
   name: 'Snyder Staffing',
   tagline: 'From talent to technology — Snyder Staffing builds, scales, and staffs the future.',
   motto: 'Modular. Scalable. Built for the future.',
-  email: 'contact@snyderstaffing.com',
+  email: 'info@snyderstaffing.com',
+  // Contact-form submissions are delivered to this inbox by FormSubmit (formsubmit.co). The first
+  // submission sends a one-time activation email to the address; click it once and forms flow in.
+  formEndpoint: 'https://formsubmit.co/ajax/info@snyderstaffing.com',
   phone: '+1 (941) 940-9896',
   phoneHref: 'tel:+19419409896',
   hours: 'Mon–Fri · 9:00 AM – 6:00 PM EST',
@@ -169,8 +172,8 @@ export const partners = [
     ],
   },
   {
-    slug: 'hirearc', name: 'HireArc', url: '', logo: '/partners/hirearc.svg',
-    kicker: 'Strategic collaboration',
+    slug: 'hirearc', name: 'HireArc', url: '', logo: '/partners/hirearc.webp',
+    kicker: 'Smarter hiring starts here',
     headline: 'HireArc × Snyder: hiring with a clear arc from search to start.',
     summary: 'Snyder Staffing collaborates with HireArc to give hiring teams a connected path from sourcing to start date. HireArc works alongside the Snyder bench and our co-recruitment programs to move great candidates through faster.',
     points: [
@@ -234,7 +237,7 @@ export const pricing = [
 ];
 
 /** mailto link for a pricing enquiry. */
-export const pricingMailto = (p) => `mailto:contact@snyderstaffing.com?subject=${encodeURIComponent(`${p.name} enquiry — ${p.prefix ? p.prefix + ' ' : ''}${p.price} ${p.period}`)}&body=${encodeURIComponent(`Hi Snyder Staffing,\n\nI'm interested in ${p.name} (${p.prefix ? p.prefix + ' ' : ''}${p.price}, ${p.period}).\n\nName:\nCompany:\nWhat I need:\n\nThanks!`)}`;
+export const pricingMailto = (p) => `mailto:info@snyderstaffing.com?subject=${encodeURIComponent(`${p.name} enquiry — ${p.prefix ? p.prefix + ' ' : ''}${p.price} ${p.period}`)}&body=${encodeURIComponent(`Hi Snyder Staffing,\n\nI'm interested in ${p.name} (${p.prefix ? p.prefix + ' ' : ''}${p.price}, ${p.period}).\n\nName:\nCompany:\nWhat I need:\n\nThanks!`)}`;
 
 export const process = [
   { n: '01', title: 'Consultation', text: 'We map your goals, gaps, and growth vectors — human and technical.', icon: 'compass' },
@@ -264,7 +267,7 @@ export const faq = [
   { q: 'How fast can you deliver an MVP?', a: 'Most founder MVPs go from Figma to real users in a few weeks. We scope in the first consultation, agree milestones, and ship on a modern stack with real infrastructure and analytics from day one.' },
   { q: 'Do you support enterprise-scale hiring?', a: 'Yes. Pre-vetted pipelines, co-recruitment programs with SLAs, and our partnerships with micro1, Reflik and HireArc let us staff large programs quickly — with background checks and payroll handled in the same flow.' },
   { q: 'Can I mix services — say, staffing + a custom AI agent?', a: 'Absolutely. Every service is modular and plugs into the same ecosystem: talent feeds the CRM, the CRM feeds payroll, and AI agents work across all of it. Mixing services is the point.' },
-  { q: 'Where are you located and who do you serve?', a: 'We work with teams across the United States and around the world, from founders shipping a first product to enterprises staffing global programs. Reach us at contact@snyderstaffing.com or +1 (941) 940-9896.' },
+  { q: 'Where are you located and who do you serve?', a: 'We work with teams across the United States and around the world, from founders shipping a first product to enterprises staffing global programs. Reach us at info@snyderstaffing.com or +1 (941) 940-9896.' },
 ];
 
 export const work = [

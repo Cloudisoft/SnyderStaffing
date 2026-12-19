@@ -28,17 +28,13 @@ function addBackdrop(scene, top = 0x120a06, bottom = 0x050608) {
 
 /* 1 ─ HERO REEL: the 3D mark, orbiting services and a slow cinematic camera arc */
 function heroReel(canvas, W, H) {
-  const hero = createHeroScene(canvas, { layout: 'center', stageOpts: { fixedSize: [W, H], preserve: true, alpha: false } });
+  const hero = createHeroScene(canvas, { layout: 'center', stageOpts: { fixedSize: [W, H], preserve: true, alpha: false, bloom: { strength: 0.18, radius: 0.5, threshold: 0.92 } } });
   addBackdrop(hero.stage.scene, 0x1a0d05, 0x050608);
   hero.state.intro = 1;
-  if (hero.stage.bloomPass) { hero.stage.bloomPass.strength = 0.32; hero.stage.bloomPass.threshold = 0.95; }
-  hero.stage.renderer.toneMappingExposure = 0.85;
-  hero.stage.scene.traverse((o) => { if (o.isSprite) { o.material.opacity = 0.1; o.userData.fixed = true; } });
   return (t) => {
     hero.state.mx = Math.sin(ph(t)) * 0.7; hero.state.my = Math.sin(ph(t, 2)) * 0.25;
     hero.state.sx = hero.state.mx; hero.state.sy = hero.state.my;
     hero.update(t);
-    hero.stage.scene.traverse((o) => { if (o.isSprite) o.material.opacity = 0.1; });
     hero.stage.camera.position.z = 8.6 + Math.cos(ph(t)) * 0.5;
     hero.stage.render();
   };
@@ -46,24 +42,24 @@ function heroReel(canvas, W, H) {
 
 /* 2 ─ TALENT NETWORK: a living graph of people, candidate cards flowing toward a match */
 function talentNetwork(canvas, W, H) {
-  const stage = createStage(canvas, { fixedSize: [W, H], preserve: true, alpha: false, fov: 42, bloom: { strength: 0.7, radius: 0.6, threshold: 0.6 } });
+  const stage = createStage(canvas, { fixedSize: [W, H], preserve: true, alpha: false, fov: 42, bloom: { strength: 0.25, radius: 0.5, threshold: 0.85 } });
   const { scene, camera } = stage; addBackdrop(scene, 0x0d0a10, 0x050608);
   scene.fog = new THREE.FogExp2(0x07080b, 0.05);
   const R = rng(7); const N = 220; const nodes = [];
-  const nodeMat = [new THREE.MeshBasicMaterial({ color: 0xff8a3a, toneMapped: false }), new THREE.MeshBasicMaterial({ color: 0xffe2c8, toneMapped: false }), new THREE.MeshBasicMaterial({ color: 0x6f7a90 })];
+  const nodeMat = [new THREE.MeshBasicMaterial({ color: 0xe8661e }), new THREE.MeshBasicMaterial({ color: 0xb9a596 }), new THREE.MeshBasicMaterial({ color: 0x4a5264 })];
   const geo = new THREE.SphereGeometry(1, 16, 12);
   for (let i = 0; i < N; i++) {
     const p = new THREE.Vector3((R() - 0.5) * 22, (R() - 0.5) * 10, (R() - 0.5) * 22);
     const kind = R() < 0.18 ? 0 : R() < 0.5 ? 1 : 2;
-    const m = new THREE.Mesh(geo, nodeMat[kind]); m.scale.setScalar(kind === 0 ? 0.09 : 0.05); m.position.copy(p); scene.add(m);
+    const m = new THREE.Mesh(geo, nodeMat[kind]); m.scale.setScalar(kind === 0 ? 0.07 : 0.04); m.position.copy(p); scene.add(m);
     nodes.push({ p, m, kind, ph: R() * TAU });
   }
   const segs = [];
   nodes.forEach((a, i) => nodes.slice(i + 1).forEach((b) => { if (a.p.distanceTo(b.p) < 2.6) segs.push(a.p.x, a.p.y, a.p.z, b.p.x, b.p.y, b.p.z); }));
   const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(segs, 3));
-  scene.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0xff7a1a, transparent: true, opacity: 0.22 })));
+  scene.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0xff7a1a, transparent: true, opacity: 0.12 })));
   // pulses along edges
-  const pulseGeo = new THREE.SphereGeometry(0.05, 8, 8); const pulseMat = new THREE.MeshBasicMaterial({ color: 0xffd2a8, toneMapped: false });
+  const pulseGeo = new THREE.SphereGeometry(0.035, 8, 8); const pulseMat = new THREE.MeshBasicMaterial({ color: 0xffb27a });
   const pulses = Array.from({ length: 80 }, (_, k) => { const e = Math.floor(R() * (segs.length / 6)) * 6; const m = new THREE.Mesh(pulseGeo, pulseMat); scene.add(m); return { m, a: new THREE.Vector3(segs[e], segs[e + 1], segs[e + 2]), b: new THREE.Vector3(segs[e + 3], segs[e + 4], segs[e + 5]), off: R(), sp: 1 + Math.floor(R() * 3) }; });
   // candidate cards
   const names = ['Avery J. · React', 'Priya S. · Data', 'Carlos M. · Ops', 'Mei L. · Product', 'Jordan R. · Logistics', 'Sam O. · DevOps', 'Elena N. · Design', 'Omar H. · Sales'];
@@ -94,31 +90,31 @@ function talentNetwork(canvas, W, H) {
       c.m.quaternion.copy(camera.quaternion);
       const fade = Math.min(1, u * 6) * Math.min(1, (1 - u) * 5); c.m.material.opacity = fade; c.m.scale.setScalar(0.65 + 0.35 * (1 - u));
     });
-    hub.material.opacity = 0.6 + Math.sin(a * 4) * 0.15;
+    hub.material.opacity = 0.14 + Math.sin(a * 4) * 0.04;
     stage.render();
   };
 }
 
 /* 3 ─ AI VOICE: displaced liquid-metal orb inside a circular equaliser */
 function aiVoice(canvas, W, H) {
-  const stage = createStage(canvas, { fixedSize: [W, H], preserve: true, alpha: false, fov: 35, bloom: { strength: 0.85, radius: 0.7, threshold: 0.55 } });
+  const stage = createStage(canvas, { fixedSize: [W, H], preserve: true, alpha: false, fov: 35, bloom: { strength: 0.22, radius: 0.5, threshold: 0.88 } });
   const { scene, camera } = stage; addBackdrop(scene, 0x160903, 0x040506);
   camera.position.set(0, 0, 9);
-  scene.add(new THREE.AmbientLight(0xffffff, 0.1));
-  const key = new THREE.DirectionalLight(0xffe7d0, 1.6); key.position.set(-3, 4, 5); scene.add(key);
-  const rim = new THREE.DirectionalLight(0x6f8cff, 2); rim.position.set(4, -1, -4); scene.add(rim);
+  scene.add(new THREE.HemisphereLight(0x9aa6c0, 0x120804, 0.25));
+  const key = new THREE.DirectionalLight(0xfff0e2, 2); key.position.set(-3, 4, 5); scene.add(key);
+  const rim = new THREE.DirectionalLight(0x86a2ff, 1.4); rim.position.set(4, -1, -4); scene.add(rim);
   const geo = new THREE.IcosahedronGeometry(1.6, 64); const base = geo.attributes.position.array.slice();
-  const orb = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: 0xff5a10, metalness: 0.6, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.05, emissive: 0x401000, envMapIntensity: 1.1 }));
+  const orb = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: 0xff5a0a, metalness: 0.2, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.06 }));
   scene.add(orb);
   const inner = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowSprite('255,110,20'), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })); inner.scale.set(9, 9, 1); inner.position.z = -2; scene.add(inner);
   const BARS = 128; const barGeo = new THREE.BoxGeometry(0.05, 1, 0.05); barGeo.translate(0, 0.5, 0);
-  const barMat = new THREE.MeshBasicMaterial({ color: 0xff8a3a, toneMapped: false });
+  const barMat = new THREE.MeshBasicMaterial({ color: 0xd95a18, transparent: true, opacity: 0.75 });
   const ring = new THREE.Group(); scene.add(ring);
   const bars = Array.from({ length: BARS }, (_, i) => { const b = new THREE.Mesh(barGeo, barMat); const ang = (i / BARS) * TAU; b.position.set(Math.cos(ang) * 2.5, Math.sin(ang) * 2.5, 0); b.rotation.z = ang - Math.PI / 2; ring.add(b); return b; });
-  [3.3, 3.9].forEach((r, i) => { const m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.006, 8, 256), new THREE.MeshBasicMaterial({ color: 0xffb070, transparent: true, opacity: i ? 0.2 : 0.4, toneMapped: false })); scene.add(m); });
+  [3.3, 3.9].forEach((r, i) => { const m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.006, 8, 256), new THREE.MeshBasicMaterial({ color: 0xff8a4a, transparent: true, opacity: i ? 0.08 : 0.16 })); scene.add(m); });
   const R = rng(3); const dust = new Float32Array(1500 * 3); for (let i = 0; i < 1500; i++) { const v = new THREE.Vector3().randomDirection().multiplyScalar(4 + R() * 8); dust.set([v.x, v.y, v.z - 3], i * 3); }
   const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dust, 3));
-  const pts = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xffc08a, size: 0.03, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false })); scene.add(pts);
+  const pts = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xffc08a, size: 0.022, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false })); scene.add(pts);
   const v = new THREE.Vector3();
   return (t) => {
     const a = ph(t); const speech = 0.5 + 0.5 * Math.sin(a * 6) * Math.sin(a * 2 + 1); // syllable-like envelope
@@ -133,7 +129,7 @@ function aiVoice(canvas, W, H) {
     bars.forEach((b, i) => { const k = i / BARS; b.scale.y = 0.08 + (0.25 + speech * 0.9) * Math.pow(Math.abs(Math.sin(k * TAU * 3 + a * 4) * Math.sin(k * TAU * 7 - a * 2)), 1.5); });
     ring.rotation.z = a * 0.25;
     camera.position.set(Math.sin(a) * 1.2, Math.cos(a * 2) * 0.5, 9); camera.lookAt(0, 0, 0);
-    inner.material.opacity = 0.35 + speech * 0.3;
+    inner.material.opacity = 0.1 + speech * 0.08;
     pts.rotation.y = a * 0.1;
     stage.render();
   };
@@ -141,7 +137,7 @@ function aiVoice(canvas, W, H) {
 
 /* 4 ─ GLOBAL GLOBE: dotted earth from Natural Earth data, with live connection arcs */
 function globalGlobe(canvas, W, H) {
-  const stage = createStage(canvas, { fixedSize: [W, H], preserve: true, alpha: false, fov: 35, bloom: { strength: 0.8, radius: 0.6, threshold: 0.55 } });
+  const stage = createStage(canvas, { fixedSize: [W, H], preserve: true, alpha: false, fov: 35, bloom: { strength: 0.22, radius: 0.5, threshold: 0.85 } });
   const { scene, camera } = stage; addBackdrop(scene, 0x0c0907, 0x040506);
   camera.position.set(0, 0.8, 9.6);
   // Rasterise land into an equirectangular mask.
@@ -157,25 +153,25 @@ function globalGlobe(canvas, W, H) {
   const dots = [];
   for (let lat = -84; lat <= 84; lat += 1.25) { const n = Math.max(1, Math.floor(288 * Math.cos(lat * Math.PI / 180))); for (let j = 0; j < n; j++) { const lon = -180 + (j / n) * 360; if (isLand(lat, lon)) { const v = ll(lat, lon); dots.push(v.x, v.y, v.z); } } }
   const globe = new THREE.Group(); scene.add(globe);
-  globe.add(new THREE.Mesh(new THREE.SphereGeometry(RAD * 0.995, 96, 64), new THREE.MeshStandardMaterial({ color: 0x0c0e13, metalness: 0, roughness: 0.95, envMapIntensity: 0.05 })));
+  globe.add(new THREE.Mesh(new THREE.SphereGeometry(RAD * 0.995, 96, 64), new THREE.MeshPhysicalMaterial({ color: 0x0b0d12, metalness: 0.3, roughness: 0.62, clearcoat: 0.2, clearcoatRoughness: 0.5 })));
   const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.Float32BufferAttribute(dots, 3));
-  globe.add(new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xffa35a, size: 0.036, transparent: true, opacity: 0.95, toneMapped: false })));
-  scene.add(new THREE.AmbientLight(0xffffff, 0.3)); const key = new THREE.DirectionalLight(0xffe0c0, 1.5); key.position.set(-4, 3, 5); scene.add(key);
-  const atm = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowSprite('255,120,40'), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.55 })); atm.scale.set(8.6, 8.6, 1); atm.position.z = -1; scene.add(atm);
+  globe.add(new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xf08a48, size: 0.032, transparent: true, opacity: 0.8 })));
+  scene.add(new THREE.HemisphereLight(0x9aa6c0, 0x120804, 0.2)); const key = new THREE.DirectionalLight(0xffe0c0, 1.8); key.position.set(-4, 3, 5); scene.add(key);
+  const atm = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowSprite('255,120,40'), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.16 })); atm.scale.set(7.4, 7.4, 1); atm.position.z = -1; scene.add(atm);
   // Hubs & arcs (Snyder HQ in Florida to talent markets)
   const hubs = [[27.3, -82.5], [40.7, -74], [37.8, -122.4], [51.5, -0.1], [19.1, 72.9], [12.97, 77.6], [-23.5, -46.6], [14.6, 121], [52.2, 21], [6.5, 3.4], [43.7, -79.4], [-33.9, 151.2], [25.2, 55.3], [19.4, -99.1]];
-  const arcMat = new THREE.MeshBasicMaterial({ color: 0xff8a3a, transparent: true, opacity: 0.75, toneMapped: false });
-  const headMat = new THREE.MeshBasicMaterial({ color: 0xfff0e0, toneMapped: false });
+  const arcMat = new THREE.MeshBasicMaterial({ color: 0xff7a2a, transparent: true, opacity: 0.55 });
+  const headMat = new THREE.MeshBasicMaterial({ color: 0xffc89a });
   const arcs = hubs.slice(1).map(([la, lo], i) => {
     const a = ll(...hubs[0]); const b = ll(la, lo); const mid = a.clone().add(b).multiplyScalar(0.5); mid.setLength(RAD + a.distanceTo(b) * 0.45);
     const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
     globe.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 64, 0.006, 6, false), arcMat));
     const head = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 10), headMat); globe.add(head);
-    const pin = new THREE.Mesh(new THREE.RingGeometry(0.05, 0.07, 32), new THREE.MeshBasicMaterial({ color: 0xffb070, side: THREE.DoubleSide, transparent: true, toneMapped: false }));
+    const pin = new THREE.Mesh(new THREE.RingGeometry(0.05, 0.07, 32), new THREE.MeshBasicMaterial({ color: 0xff9a5a, side: THREE.DoubleSide, transparent: true }));
     pin.position.copy(b.clone().setLength(RAD + 0.01)); pin.lookAt(b.clone().multiplyScalar(2)); globe.add(pin);
     return { curve, head, pin, off: i / 13 };
   });
-  const hq = new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 16), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false })); hq.position.copy(ll(...hubs[0], RAD + 0.02)); globe.add(hq);
+  const hq = new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 16), new THREE.MeshBasicMaterial({ color: 0xffd2b0 })); hq.position.copy(ll(...hubs[0], RAD + 0.02)); globe.add(hq);
   return (t) => {
     const a = ph(t);
     globe.rotation.y = -a + 0.25; globe.rotation.x = 0.3;
@@ -187,9 +183,9 @@ function globalGlobe(canvas, W, H) {
 
 /* 5 ─ DATA CITY: an animated 3D bar-chart landscape with floating glass dashboards */
 function dataCity(canvas, W, H) {
-  const stage = createStage(canvas, { fixedSize: [W, H], preserve: true, alpha: false, fov: 40, bloom: { strength: 0.45, radius: 0.5, threshold: 0.85 } });
+  const stage = createStage(canvas, { fixedSize: [W, H], preserve: true, alpha: false, fov: 40, bloom: { strength: 0.15, radius: 0.5, threshold: 0.92 } });
   const { scene, camera } = stage; addBackdrop(scene, 0x0f0a08, 0x040506);
-  scene.environmentIntensity = 0.4;
+  scene.environmentIntensity = 0.8;
   scene.fog = new THREE.Fog(0x06070a, 10, 30);
   scene.add(new THREE.AmbientLight(0xffffff, 0.25));
   const key = new THREE.DirectionalLight(0xffe7d0, 1.6); key.position.set(-6, 10, 6); scene.add(key);
@@ -197,9 +193,9 @@ function dataCity(canvas, W, H) {
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshPhysicalMaterial({ color: 0x08090c, metalness: 0.8, roughness: 0.35 })); floor.rotation.x = -Math.PI / 2; scene.add(floor);
   const grid = new THREE.GridHelper(60, 60, 0x3a2416, 0x1a1410); grid.position.y = 0.001; scene.add(grid);
   const G = 15; const bars = [];
-  const bodyMat = new THREE.MeshPhysicalMaterial({ color: 0x1b1e26, metalness: 0.5, roughness: 0.25, clearcoat: 1 });
-  const hotMat = new THREE.MeshPhysicalMaterial({ color: 0xff5a10, metalness: 0.4, roughness: 0.25, clearcoat: 1, emissive: 0x3a1000 });
-  const capMat = new THREE.MeshBasicMaterial({ color: 0xff9a4a, toneMapped: false });
+  const bodyMat = new THREE.MeshPhysicalMaterial({ color: 0x2b303b, metalness: 0.45, roughness: 0.42, clearcoat: 0.4, clearcoatRoughness: 0.25 });
+  const hotMat = new THREE.MeshPhysicalMaterial({ color: 0xff5a0a, metalness: 0.2, roughness: 0.36, clearcoat: 1, clearcoatRoughness: 0.06 });
+  const capMat = new THREE.MeshBasicMaterial({ color: 0xe8661e });
   const bg = new THREE.BoxGeometry(0.62, 1, 0.62); bg.translate(0, 0.5, 0); const cg = new THREE.BoxGeometry(0.62, 0.04, 0.62);
   const R = rng(11);
   for (let x = 0; x < G; x++) for (let z = 0; z < G; z++) {

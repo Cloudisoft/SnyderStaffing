@@ -1,59 +1,56 @@
 // Home hero: the 3D Snyder mark with a spinning gear, orbiting service modules and a particle halo.
 import * as THREE from 'three';
-import { createStage, project } from './stage.js';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { createStage, project, onTheme } from './stage.js';
 import { createLogoModel, SERVICE_LABELS } from './logo-model.js';
 
-function glowTexture(inner = 'rgba(255,120,30,1)', outer = 'rgba(255,80,0,0)') {
-  const c = document.createElement('canvas'); c.width = c.height = 256;
-  const g = c.getContext('2d'); const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
-  gr.addColorStop(0, inner); gr.addColorStop(0.35, 'rgba(255,100,20,.35)'); gr.addColorStop(1, outer);
-  g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-}
-
 export function createHeroScene(canvas, { labelsEl = null, stageOpts = {}, layout = 'auto' } = {}) {
-  const stage = createStage(canvas, { bloom: { strength: 0.5, radius: 0.55, threshold: 0.9 }, ...stageOpts });
+  const stage = createStage(canvas, { ...stageOpts });
   const { scene, camera } = stage;
   camera.position.set(0, 0, 8.2);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.08));
-  const key = new THREE.DirectionalLight(0xfff1e6, 1.5); key.position.set(-4, 5, 6); scene.add(key);
-  const rim = new THREE.DirectionalLight(0x7d9bff, 1.8); rim.position.set(5, 2, -4); scene.add(rim);
-  const warm = new THREE.PointLight(0xff6a00, 5, 10, 2); warm.position.set(0, -2.2, 2.5); scene.add(warm);
+  // Three-point studio light: warm key, cool rim, low warm kicker from below.
+  scene.add(new THREE.HemisphereLight(0x9aa6c0, 0x120804, 0.25));
+  const key = new THREE.DirectionalLight(0xfff0e2, 2.1); key.position.set(-4, 5, 6); scene.add(key);
+  const rim = new THREE.DirectionalLight(0x86a2ff, 1.3); rim.position.set(5, 2, -4); scene.add(rim);
+  const warm = new THREE.PointLight(0xff6a00, 1.6, 9, 2); warm.position.set(0, -2.4, 2.2); scene.add(warm);
 
   const root = new THREE.Group(); scene.add(root);
-  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.3 }));
-  halo.scale.set(6.5, 6.5, 1); halo.position.z = -1.6; root.add(halo);
 
-  const logo = createLogoModel({ envIntensity: 0.8 });
+  const logo = createLogoModel();
   logo.group.scale.setScalar(1.2);
   root.add(logo.group);
 
   // Orbit rings
-  const ringMat = new THREE.MeshBasicMaterial({ color: 0xff8a3a, transparent: true, opacity: 0.35, toneMapped: false });
+  const ringMat = new THREE.MeshBasicMaterial({ color: 0xff7a2a, transparent: true, opacity: 0.2, depthWrite: false });
   const orbit = new THREE.Group(); orbit.rotation.set(1.18, 0.12, -0.18); root.add(orbit);
   [2.15, 2.6].forEach((r, i) => {
     const ring = new THREE.Mesh(new THREE.TorusGeometry(r, i ? 0.004 : 0.007, 8, 256), ringMat.clone());
-    ring.material.opacity = i ? 0.18 : 0.42; orbit.add(ring);
+    ring.material.opacity = i ? 0.08 : 0.2; orbit.add(ring);
   });
 
-  // Service modules — glossy rounded tiles riding the orbit.
-  const tileGeo = new THREE.BoxGeometry(0.22, 0.22, 0.08, 4, 4, 2);
+  // Service modules: machined chips (graphite and anodised orange) riding the orbit.
+  const tileGeo = new RoundedBoxGeometry(0.24, 0.24, 0.07, 4, 0.03);
   const tileMats = [
-    new THREE.MeshPhysicalMaterial({ color: 0xff7a1a, metalness: 0.4, roughness: 0.25, clearcoat: 1 }),
-    new THREE.MeshPhysicalMaterial({ color: 0xf2f4f8, metalness: 0.1, roughness: 0.2, clearcoat: 1 }),
+    new THREE.MeshPhysicalMaterial({ color: 0x1a1d24, metalness: 0.85, roughness: 0.3, clearcoat: 0.5, clearcoatRoughness: 0.2 }),
+    new THREE.MeshPhysicalMaterial({ color: 0xff5a0a, metalness: 0.2, roughness: 0.38, clearcoat: 1, clearcoatRoughness: 0.06 }),
   ];
-  const lightMat = new THREE.MeshBasicMaterial({ color: 0xffb070, toneMapped: false });
+  const lightMat = new THREE.MeshBasicMaterial({ color: 0xff9a52 });
+  // Light mode swaps graphite chips for white ceramic so they sit naturally on the paper background.
+  onTheme((light) => {
+    tileMats[0].color.set(light ? 0xf4f2ee : 0x1a1d24); tileMats[0].metalness = light ? 0 : 0.85; tileMats[0].roughness = light ? 0.3 : 0.3;
+    stage.renderer.toneMappingExposure = light ? 0.9 : 0.8;
+  });
   const modules = SERVICE_LABELS.map((label, i) => {
     const m = new THREE.Group();
     const tile = new THREE.Mesh(tileGeo, tileMats[i % 2]); m.add(tile);
-    const led = new THREE.Mesh(new THREE.SphereGeometry(0.025, 12, 12), lightMat); led.position.set(0.07, 0.07, 0.05); m.add(led);
+    const led = new THREE.Mesh(new THREE.SphereGeometry(0.025, 12, 12), lightMat); led.scale.setScalar(0.7); led.position.set(0.07, 0.07, 0.04); m.add(led);
     orbit.add(m);
     return { m, tile, a: (i / SERVICE_LABELS.length) * Math.PI * 2, r: 2.15, label };
   });
 
   // Particle halo
-  const N = 1800; const pos = new Float32Array(N * 3); const col = new Float32Array(N * 3);
+  const N = 1100; const pos = new Float32Array(N * 3); const col = new Float32Array(N * 3);
   const cA = new THREE.Color(0xff7a1a), cB = new THREE.Color(0xffe2c8);
   for (let i = 0; i < N; i++) {
     const r = 2.2 + Math.pow(Math.random(), 0.6) * 3.4; const th = Math.random() * Math.PI * 2; const ph = Math.acos(2 * Math.random() - 1);
@@ -61,7 +58,7 @@ export function createHeroScene(canvas, { labelsEl = null, stageOpts = {}, layou
     const c = cA.clone().lerp(cB, Math.random()); col.set([c.r, c.g, c.b], i * 3);
   }
   const pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); pGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.022, vertexColors: true, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true }));
+  const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.016, vertexColors: true, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true }));
   root.add(particles);
 
   // HTML labels that follow the modules
@@ -91,8 +88,7 @@ export function createHeroScene(canvas, { labelsEl = null, stageOpts = {}, layou
     logo.group.position.y = Math.sin(t * 0.8) * 0.08 + sc * 1.2;
     logo.group.position.z = -sc * 2;
     logo.gear.rotation.z = -t * 0.35;
-    logo.group.scale.setScalar(1.2 * (0.6 + 0.4 * e));
-    halo.material.opacity = 0.26 + Math.sin(t * 1.4) * 0.05;
+    logo.group.scale.setScalar(1.02 * (0.6 + 0.4 * e));
 
     orbit.rotation.z = -0.18 + state.sx * 0.15;
     modules.forEach((o, i) => {

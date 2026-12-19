@@ -106,7 +106,8 @@ const pricingBlock = (head = true) => `<section class="section pricing-sec" id="
   <p class="price-note">${icon('mail')} All plans are arranged by email: <a href="mailto:${company.email}">${company.email}</a>. Need staffing, payroll or something custom? <a href="/contact/">Ask for a quote</a>.</p>
 </div></section>`;
 
-const contactForm = (compact = false) => `<form class="contact-form${compact ? ' compact' : ''}" data-contact-form novalidate>
+const contactForm = (compact = false) => `<form class="contact-form${compact ? ' compact' : ''}" data-contact-form data-endpoint="${company.formEndpoint}" data-mailto="${company.email}" action="${company.formEndpoint.replace('/ajax/', '/')}" method="POST" novalidate>
+  <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
   <div class="field-row">
     <label class="field"><span>Full Name</span><input name="name" autocomplete="name" required placeholder="Jordan Lee"></label>
     <label class="field"><span>Work Email</span><input name="email" type="email" autocomplete="email" required placeholder="jordan@company.com"></label>
@@ -477,7 +478,7 @@ partners.forEach((p) => {
 /* ------------------------------------------------------------------ PRICING */
 page({
   route: '/pricing/', page: 'pricing', active: '/pricing/', title: 'Pricing',
-  description: 'Websites from $69, SnyderCRM for $999 per year and custom AI agents for $1,999 one-time. Email contact@snyderstaffing.com to get started.',
+  description: 'Websites from $69, SnyderCRM for $999 per year and custom AI agents for $1,999 one-time. Email info@snyderstaffing.com to get started.',
   body: `${pageHero({ kicker: 'Pricing', title: 'Simple pricing. <em>Serious systems.</em>', lead: 'Websites from $69. CRM for $999 a year. AI agents for $1,999 one-time. Every plan starts with an email — we reply within one business day.', video: 'data-city', actions: btn('Email us', `mailto:${company.email}`, 'primary', 'mail') + btn('See live demos', '/demos/', 'ghost', 'play') })}
   ${pricingBlock(false)}
   <section class="section"><div class="wrap">${sectionHead({ kicker: 'How it works', title: 'From email to launch <em>in three steps.</em>', center: true })}
