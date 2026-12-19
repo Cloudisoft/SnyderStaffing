@@ -52,3 +52,9 @@ The videos are rendered from code, not stock footage: the hero reel (3D logo), t
 - **Contact form:** submissions are delivered to info@snyderstaffing.com through FormSubmit (formsubmit.co, free, no account). The very first submission triggers a one-time activation email to info@ — open it and click **Activate**, and every later submission arrives as a formatted email with Reply-To set to the visitor. If the service can't be reached, the form falls back to opening a pre-filled email. The endpoint is `formEndpoint` in `src/data/site.mjs`.
 - **Pricing** (Websites from $69, CRM $999/year, AI Agents $1,999 one-time) lives in `pricing` in `src/data/site.mjs`; every pricing button opens a pre-filled email to info@snyderstaffing.com.
 - **Demos** run entirely in the visitor's browser with fictional data. The voice demo plays the recorded sample call from the current site (`public/audio/snyder-interview-call.mp3`) with a transcript synced to it.
+
+## Themes and motion
+
+- **Light / dark mode:** the sun/moon button in the header switches themes with a circular reveal. The choice is saved per visitor; first-time visitors get their system setting. Theme colours are the `--*` variables at the top of `src/styles/main.css` and the `[data-theme="light"]` block at the end.
+- **Particle sculpture:** a fixed cloud of points behind the page re-forms into a new shape for each section (`src/js/fx/morph-field.js`). Set `data-morph="gear|globe|orbit|helix|bars|modules|rings|wave|off"` and `data-morph-side="left|right|center"` on a section to choose its shape; sections without one get the next shape in a rotating set.
+- **Scroll rail, word reveals, blur-in reveals:** in `src/js/main.js` and `src/styles/main.css`. All motion is disabled for visitors who ask for reduced motion.

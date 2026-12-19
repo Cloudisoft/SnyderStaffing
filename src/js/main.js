@@ -81,10 +81,10 @@ function splitWords(el) {
 $$('[data-split]').forEach((el) => {
   const words = splitWords(el);
   if (reduced) return;
-  gsap.set(words, { yPercent: 110 });
+  gsap.set(words, { yPercent: 110, rotate: 5, transformOrigin: '0% 100%' });
   ScrollTrigger.create({
     trigger: el, start: 'top 90%', once: true,
-    onEnter: () => gsap.to(words, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.045, delay: el.closest('.hero, .page-hero') ? 0.35 : 0 }),
+    onEnter: () => gsap.to(words, { yPercent: 0, rotate: 0, duration: 1.2, ease: 'expo.out', stagger: 0.045, delay: el.closest('.hero, .page-hero') ? 0.35 : 0 }),
   });
 });
 
@@ -214,6 +214,31 @@ $$('[data-theme-toggle]').forEach((btn) => btn.addEventListener('click', () => {
 
 /* ---------------- ambient background + per-page modules ---------------- */
 initBackgroundField($('[data-bg-field]'), { reduced });
+
+// Particle sculpture behind the content: every section of the page gets a shape. Sections that set
+// data-morph keep theirs; the rest take the next one from a rotating set.
+{
+  const cycle = ['orbit', 'globe', 'helix', 'modules', 'bars', 'wave', 'rings'];
+  $$('main > section:not([data-morph])').forEach((sec, i) => { sec.dataset.morph = cycle[i % cycle.length]; sec.dataset.morphSide = i % 2 ? 'left' : 'right'; });
+  const mc = document.createElement('canvas'); mc.className = 'morph-field'; mc.setAttribute('aria-hidden', 'true');
+  document.body.prepend(mc);
+  const start = () => import('./fx/morph-field.js').then((m) => m.initMorphField(mc, { gsap, ScrollTrigger, reduced }));
+  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 }); else setTimeout(start, 600);
+}
+
+/* scroll rail: a column of ticks on the right edge that fills as the page is read */
+if (innerWidth > 900) {
+  const rail = document.createElement('div'); rail.className = 'scroll-rail'; rail.setAttribute('aria-hidden', 'true');
+  rail.innerHTML = Array.from({ length: 36 }, (_, i) => `<i${i % 6 === 0 ? ' class="major"' : ''}></i>`).join('');
+  document.body.append(rail);
+  const ticks = [...rail.querySelectorAll('i')];
+  const upd = () => {
+    const p = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const on = Math.round(p * (ticks.length - 1));
+    ticks.forEach((t, i) => { t.classList.toggle('on', i <= on); t.classList.toggle('now', i === on); });
+  };
+  upd(); addEventListener('scroll', upd, { passive: true });
+}
 
 const page = document.body.dataset.page;
 const loaders = {

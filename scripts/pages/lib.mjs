@@ -70,7 +70,7 @@ export function partnerLogo(p, cls = '') {
 }
 
 export function ctaBand({ title = 'Let’s build something remarkable.', text = 'Tell us what you need — a team, a product, a system. We respond within one business day.' } = {}) {
-  return `<section class="section cta-band">
+  return `<section class="section cta-band" data-morph="gear" data-morph-side="center">
     <div class="wrap">
       <div class="cta-card" data-reveal>
         <div class="cta-orb" aria-hidden="true"></div>
@@ -84,7 +84,7 @@ export function ctaBand({ title = 'Let’s build something remarkable.', text = 
 }
 
 export function pageHero({ kicker, title, lead, video, actions = '', extra = '' }) {
-  return `<section class="page-hero">
+  return `<section class="page-hero" data-morph="off">
     <div class="page-hero-media" aria-hidden="true">${video ? videoEl(video, { cls: 'hero-vid' }) : ''}<div class="page-hero-shade"></div></div>
     <canvas class="page-hero-3d" data-hero3d aria-hidden="true"></canvas>
     <div class="wrap page-hero-inner">

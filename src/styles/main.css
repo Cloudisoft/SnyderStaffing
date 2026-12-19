@@ -722,3 +722,17 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 [data-theme="light"] .crm-search { background: #f7f5f1; }
 [data-theme="light"] .price-amt b, [data-theme="light"] .stat .num { background-image: linear-gradient(180deg, #12141a, #555c6b); }
 [data-theme="light"] .price-card.featured .price-amt b { background-image: var(--grad); }
+
+/* ---------- particle sculpture + scroll rail (scroll-driven motion) ---------- */
+.morph-field { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; opacity: .95; }
+[data-theme="light"] .morph-field { opacity: .85; }
+.scroll-rail { position: fixed; right: 18px; top: 50%; translate: 0 -50%; z-index: 40; display: flex; flex-direction: column; gap: 7px; pointer-events: none; }
+.scroll-rail i { display: block; width: 8px; height: 1px; margin-left: auto; background: rgb(var(--tint) / .22); transition: width .4s var(--ease), background .4s; }
+.scroll-rail i.major { width: 14px; }
+.scroll-rail i.on { background: rgb(255 122 26 / .7); }
+.scroll-rail i.now { width: 24px; background: var(--o-2); box-shadow: 0 0 10px rgb(255 122 26 / .6); }
+@media (max-width: 900px) { .scroll-rail { display: none; } }
+/* reveals come into focus as they rise */
+.js [data-reveal] { filter: blur(6px); transition: opacity 1s var(--ease) var(--d, 0s), transform 1s var(--ease) var(--d, 0s), filter 1s var(--ease) var(--d, 0s); }
+.js [data-reveal].in { filter: none; }
+@media (prefers-reduced-motion: reduce) { .js [data-reveal] { filter: none; } .morph-field { display: none; } }

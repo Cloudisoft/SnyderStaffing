@@ -13,16 +13,16 @@ const svc = Object.fromEntries(services.map((s) => [s.slug, s]));
 const counter = (s) => `<span class="num" data-count="${s.value}" data-suffix="${s.suffix}">0${s.suffix}</span>`;
 
 /* ------------------------------------------------------------------ shared sections */
-const marqueeClients = `<section class="logos-band" aria-label="Trusted by">
+const marqueeClients = `<section class="logos-band" aria-label="Trusted by" data-morph="off">
   <p class="band-label">Trusted by teams building the future</p>
   <div class="marquee"><div class="marquee-track">${[...clients, ...clients].map((c) => `<span class="logo-word">${c}</span>`).join('')}</div></div>
 </section>`;
 
-const statsBlock = `<section class="section stats-sec"><div class="wrap"><div class="stats-grid">
+const statsBlock = `<section class="section stats-sec" data-morph="globe" data-morph-side="center"><div class="wrap"><div class="stats-grid">
   ${stats.map((s, i) => `<div class="stat" data-reveal style="--d:${i * 0.08}s">${counter(s)}<span class="lbl">${s.label}</span></div>`).join('')}
 </div></div></section>`;
 
-const processBlock = (full = false) => `<section class="section process-sec" id="process">
+const processBlock = (full = false) => `<section class="section process-sec" id="process" data-morph="helix">
   <div class="wrap">
     ${sectionHead({ kicker: 'Process', title: 'One flow. Seven checkpoints. <em>Zero handoff friction.</em>' })}
     <ol class="process-track${full ? ' full' : ''}" data-process>
@@ -34,24 +34,24 @@ const processBlock = (full = false) => `<section class="section process-sec" id=
   </div>
 </section>`;
 
-const techBlock = `<section class="section tech-sec"><div class="wrap">
+const techBlock = `<section class="section tech-sec" data-morph="modules" data-morph-side="center"><div class="wrap">
   ${sectionHead({ kicker: 'Technology', title: 'The stack we build on.', center: true })}
   <div class="tech-cloud">${tech.map((t, i) => `<span class="tech-chip" data-reveal style="--d:${(i % 8) * 0.04}s">${t}</span>`).join('')}</div>
 </div></section>`;
 
-const testimonialsBlock = `<section class="section voices-sec">
+const testimonialsBlock = `<section class="section voices-sec" data-morph="orbit">
   <div class="wrap">${sectionHead({ kicker: 'Voices', title: 'The teams we’ve built for say it best.', center: true })}</div>
   ${[0, 1].map((row) => `<div class="marquee voices ${row ? 'reverse' : ''}"><div class="marquee-track">
     ${[...testimonials, ...testimonials].slice(row * 3, row * 3 + 12).concat([...testimonials, ...testimonials].slice(0, row * 3)).map((t) => `<figure class="quote-card"><span class="q-mark">“</span><blockquote>${t.quote}</blockquote><figcaption><span class="avatar">${t.who.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span><span><b>${t.who}</b><small>${t.org}</small></span></figcaption></figure>`).join('')}
   </div></div>`).join('')}
 </section>`;
 
-const faqBlock = `<section class="section faq-sec"><div class="wrap faq-wrap">
+const faqBlock = `<section class="section faq-sec" data-morph="wave" data-morph-side="left"><div class="wrap faq-wrap">
   ${sectionHead({ kicker: 'FAQ', title: 'Answers, before you ask.' })}
   <div class="faq-list">${faq.map((f, i) => `<details class="faq-item" data-reveal ${i === 0 ? 'open' : ''}><summary><span>${f.q}</span><span class="faq-ico">${icon('plus')}</span></summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')}</div>
 </div></section>`;
 
-const partnersBlock = `<section class="section partners-sec" id="partners">
+const partnersBlock = `<section class="section partners-sec" id="partners" data-morph="rings" data-morph-side="center">
   <div class="wrap">
     ${sectionHead({ kicker: 'Strategic partnerships', title: 'Staffing × <em>the platforms changing hiring.</em>', lead: 'We collaborate with micro1, Reflik and HireArc so every client gets AI speed, deeper signal and a bigger bench — with Snyder recruiters guiding every step.' })}
     <div class="partner-grid">
@@ -66,7 +66,7 @@ const partnersBlock = `<section class="section partners-sec" id="partners">
   </div>
 </section>`;
 
-const productsBlock = `<section class="section products-sec" id="products">
+const productsBlock = `<section class="section products-sec" id="products" data-morph="gear">
   <div class="wrap">
     ${sectionHead({ kicker: 'Our products', title: 'Tools built by Snyder.', lead: 'The software our own recruiters run on — now available to your team.' })}
     <div class="product-grid">
@@ -100,7 +100,7 @@ const priceCard = (p, i = 0) => `<article class="price-card${p.featured ? ' feat
   <a class="link-arrow price-more" href="/services/${p.service}/">What’s included ${icon('arrow-right')}</a>
 </article>`;
 
-const pricingBlock = (head = true) => `<section class="section pricing-sec" id="pricing"><div class="wrap">
+const pricingBlock = (head = true) => `<section class="section pricing-sec" id="pricing" data-morph="bars" data-morph-side="center"><div class="wrap">
   ${head ? sectionHead({ kicker: 'Pricing', title: 'Simple pricing. <em>Serious systems.</em>', lead: 'Transparent starting prices for our most-requested builds. Every engagement starts with a quick email — tell us what you need and we’ll reply within one business day.', center: true }) : ''}
   <div class="price-grid">${pricing.map(priceCard).join('')}</div>
   <p class="price-note">${icon('mail')} All plans are arranged by email: <a href="mailto:${company.email}">${company.email}</a>. Need staffing, payroll or something custom? <a href="/contact/">Ask for a quote</a>.</p>
@@ -142,7 +142,7 @@ page({
   title: 'Home',
   description: 'Snyder Staffing — elite talent, AI agents, SaaS platforms, MVPs, CRM systems and enterprise automation, engineered together under one roof.',
   body: `
-<section class="hero" id="top">
+<section class="hero" id="top" data-morph="off">
   <canvas class="hero-3d" data-hero-gear aria-hidden="true"></canvas>
   <div class="hero-vignette" aria-hidden="true"></div>
   <div class="wrap hero-inner">
@@ -168,7 +168,7 @@ page({
 
 ${marqueeClients}
 
-<section class="reel-sec" id="reel" data-reel>
+<section class="reel-sec" id="reel" data-reel data-morph="off">
   <div class="reel-sticky">
     <div class="reel-frame" data-reel-frame>${videoEl('hero-reel', { cls: 'reel-vid' })}<div class="reel-shade"></div>
       <div class="reel-copy">
@@ -185,14 +185,14 @@ ${marqueeClients}
   </div>
 </section>
 
-<section class="section launcher-sec" id="services">
+<section class="section launcher-sec" id="services" data-morph="modules">
   <div class="wrap">
     ${sectionHead({ kicker: 'The launcher', title: 'Every service, <em>one operating system.</em>', lead: 'Click any app. Each one is a real, modular capability inside Snyder Staffing — assembled like software, delivered as an outcome.' })}
     <div class="app-grid">${services.map(serviceCard).join('')}${appCta()}</div>
   </div>
 </section>
 
-<section class="section eco-sec" id="ecosystem">
+<section class="section eco-sec" id="ecosystem" data-morph="off">
   <div class="wrap eco-wrap">
     <div class="eco-copy">
       ${sectionHead({ kicker: 'The ecosystem', title: 'Everything works together. <em>Nothing is siloed.</em>', lead: 'Every capability at Snyder plugs into the same live circuit — talent feeds the CRM, the CRM feeds payroll, the AI agents watch it all, and the dashboards report the truth in real time.' })}
@@ -210,7 +210,7 @@ ${marqueeClients}
 
 ${partnersBlock}
 
-<section class="section reels-sec" data-hscroll>
+<section class="section reels-sec" data-hscroll data-morph="off">
   <div class="hscroll-pin">
     <div class="wrap">${sectionHead({ kicker: 'Inside the system', title: 'Five engines. <em>One motion.</em>' })}</div>
     <div class="hscroll-track" data-hscroll-track>
@@ -229,7 +229,7 @@ ${pricingBlock()}
 
 ${productsBlock}
 
-<section class="section demo-sec" id="demos">
+<section class="section demo-sec" id="demos" data-morph="wave">
   <div class="wrap">
     ${sectionHead({ kicker: 'Live demos', title: 'Don’t take our word for it. <em>Press play.</em>', lead: 'Hear the voice agent book an interview, schedule a meeting, run a pipeline and power-dial a call list — right in your browser.' })}
     <div class="voice-teaser" data-reveal>
@@ -245,7 +245,7 @@ ${productsBlock}
   </div>
 </section>
 
-<section class="section terminal-sec">
+<section class="section terminal-sec" data-morph="helix" data-morph-side="left">
   <div class="wrap term-wrap">
     <div>${sectionHead({ kicker: 'One command away', title: 'Tell us what you need. <em>We ship the system.</em>', lead: 'Type it. We compile it — into hires, dashboards, agents, or products. Every prompt in the terminal is the kind of request Snyder Staffing delivers.' })}
       <div class="btn-row" data-reveal>${btn('Type your project', '/contact/')}${btn('See launches', '/work/', 'ghost')}</div></div>
@@ -256,7 +256,7 @@ ${productsBlock}
   </div>
 </section>
 
-<section class="section monitor-sec">
+<section class="section monitor-sec" data-morph="off">
   <div class="wrap mon-wrap">
     <div>${sectionHead({ kicker: 'Live preview · interactive', title: 'Type the URL. <em>Watch the site load.</em>', lead: 'Press any key while this section is on screen — every keystroke types snyderstaffing.com into the browser bar, then the homepage streams into the monitor and scrolls end-to-end.' })}
       <ul class="checks" data-reveal><li>${icon('keyboard')}Interactive — press any key (or tap the screen) to start.</li><li>${icon('monitor-play')}Lazy-loaded preview with smooth, throttled playback.</li><li>${icon('sparkles')}Starts by itself after a few seconds if you just watch.</li></ul>
@@ -278,7 +278,7 @@ ${techBlock}
 ${testimonialsBlock}
 ${faqBlock}
 
-<section class="section contact-sec" id="contact">
+<section class="section contact-sec" id="contact" data-morph="globe" data-morph-side="left">
   <div class="wrap contact-wrap">
     <div>${sectionHead({ kicker: 'Contact', title: 'Let’s build <em>something remarkable.</em>', lead: 'Tell us what you need — a team, a product, a system. We respond within one business day.' })}${contactInfo}</div>
     <div class="form-card" data-reveal>${contactForm()}</div>
