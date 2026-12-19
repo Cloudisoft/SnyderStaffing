@@ -176,7 +176,12 @@ export const services = [
 
 export const partners = [
   {
-    slug: 'micro1', name: 'micro1', url: 'https://micro1.ai/', jobsUrl: 'https://refer.micro1.ai/opportunities', logo: '/partners/micro1.svg',
+    slug: 'micro1', name: 'micro1', site: 'https://micro1.ai/',
+    // Snyder's micro1 referral link: every micro1 link on the site opens it, and the careers board tags
+    // each application with the same referral code so hires are credited to Snyder.
+    referralCode: 'd089b29a-0adf-41ac-9e12-80d538a61196',
+    url: 'https://refer.micro1.ai/referral/jobs?referralCode=d089b29a-0adf-41ac-9e12-80d538a61196&utm_source=referral&utm_medium=share&utm_campaign=job_referral',
+    jobsUrl: 'https://refer.micro1.ai/referral/jobs?referralCode=d089b29a-0adf-41ac-9e12-80d538a61196&utm_source=referral&utm_medium=share&utm_campaign=job_referral', logo: '/partners/micro1.svg',
     kicker: 'AI-powered recruiting',
     headline: 'AI-vetted global talent, matched by Snyder recruiters.',
     summary: "We've partnered with micro1.ai, the AI-powered recruiting platform, to pair AI-vetted global talent with Snyder's hands-on staffing expertise. You get the speed of AI screening and the care of a dedicated recruiting team.",

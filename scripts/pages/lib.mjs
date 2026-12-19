@@ -184,7 +184,7 @@ export function locationsBlock({ head = true } = {}) {
 
 export function jobsStrip() {
   const m = partners.find((p) => p.jobsUrl);
-  return m ? `<div class="jobs-strip" data-reveal><span class="js-ic">${icon('briefcase-business')}</span><div><b>Looking for your next role?</b><small>Browse open opportunities through our ${m.name} partnership.</small></div><div class="js-actions"><a class="btn btn-primary" href="/careers/#jobs"><span>View open jobs</span>${icon('arrow-right')}</a><a class="btn btn-ghost" href="${m.jobsUrl}" target="_blank" rel="noopener"><span>micro1 portal</span>${icon('arrow-up-right')}</a></div></div>` : '';
+  return m ? `<div class="jobs-strip" data-reveal><span class="js-ic">${icon('briefcase-business')}</span><div><b>Looking for your next role?</b><small>Browse open opportunities through our ${m.name} partnership.</small></div><div class="js-actions"><a class="btn btn-primary" href="/careers/#jobs"><span>View open jobs</span>${icon('arrow-right')}</a><a class="btn btn-ghost" href="${m.jobsUrl}" target="_blank" rel="noopener"><span>Open micro1 jobs</span>${icon('arrow-up-right')}</a></div></div>` : '';
 }
 
 export function footer() {

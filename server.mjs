@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
+import { partners } from './src/data/site.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist');
 const PORT = Number(process.env.PORT) || 8080;
@@ -92,9 +93,18 @@ function notFound(req, res) {
 /* Live jobs for /careers/: proxies micro1's public job portal (the same feed as micro1.ai/experts/opportunities),
    trims it to what the board shows, tags apply links with our source, and caches each query for 10 minutes. */
 const JOBS_API = 'https://prod-api.micro1.ai/api/v1/job/portal';
+// Snyder's micro1 referral code. Unfiltered lists come from the referral feed (its apply links already carry
+// the code); a field filter needs the general feed, so the code is added to those apply links here.
+const REFERRAL = process.env.MICRO1_REFERRAL_CODE || partners.find((p) => p.referralCode)?.referralCode || '';
 const JOBS_TTL = 10 * 60 * 1000;
 const jobsCache = new Map();
-const tagApply = (u) => { try { const x = new URL(u); x.searchParams.set('utm_source', 'snyderstaffing'); x.searchParams.set('utm_medium', 'careers'); return x.href; } catch { return null; } };
+const tagApply = (u) => {
+  try {
+    const x = new URL(u);
+    if (REFERRAL) { x.searchParams.set('referralCode', REFERRAL); x.searchParams.set('utm_source', 'referral'); x.searchParams.set('utm_medium', 'share'); x.searchParams.set('utm_campaign', 'job_referral'); }
+    return x.href;
+  } catch { return null; }
+};
 const trimJob = (j) => ({
   id: j.job_id, title: j.job_name, company: j.company_name, domain: j.domain_slug, posted: j.date_posted,
   hourly: j.ideal_hourly_rate || null, yearly: j.ideal_yearly_compensation || null,
@@ -113,12 +123,15 @@ async function jobs(req, res, url) {
   };
   if (hit && Date.now() - hit.at < JOBS_TTL) return reply(200, hit.body);
   try {
-    const qs = new URLSearchParams({ page, limit: 18, keyword: q });
-    const r = await fetch(`${JOBS_API}?${qs}`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ action: 'get_all_jobs', filters: { type: ['EXPERT'], ...(domain ? { domain } : {}) } }),
-      signal: AbortSignal.timeout(8000),
-    });
+    const viaReferral = REFERRAL && !domain;
+    const qs = new URLSearchParams({ page, limit: 18, ...(viaReferral ? (q ? { keyword: q } : {}) : { keyword: q }) });
+    const r = viaReferral
+      ? await fetch(`${JOBS_API}/referral/${encodeURIComponent(REFERRAL)}/jobs?${qs}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(8000) })
+      : await fetch(`${JOBS_API}?${qs}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ action: 'get_all_jobs', filters: { type: ['EXPERT'], ...(domain ? { domain } : {}) } }),
+        signal: AbortSignal.timeout(8000),
+      });
     if (!r.ok) throw new Error(`upstream ${r.status}`);
     const d = await r.json();
     if (!Array.isArray(d.data)) throw new Error('bad payload');

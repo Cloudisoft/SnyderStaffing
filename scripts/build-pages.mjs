@@ -495,10 +495,10 @@ partners.forEach((p) => {
   page({
     route: `/partners/${p.slug}/`, page: 'partner', active: '/partners/', title: `${p.name} × Snyder Staffing`, description: p.summary,
     seoTitle: `${p.name} Partnership | Snyder Staffing`, crumbs: [['Partners', '/partners/'], [p.name, `/partners/${p.slug}/`]],
-    graph: [{ '@type': 'Organization', name: p.name, ...(p.url ? { url: p.url } : {}), description: p.kicker }],
+    graph: [{ '@type': 'Organization', name: p.name, ...(p.site || p.url ? { url: p.site || p.url } : {}), description: p.kicker }],
     body: `${pageHero({ kicker: `Strategic partnership · ${p.kicker}`, title: p.headline, lead: p.summary, video: p.slug === 'micro1' ? 'talent-network' : p.slug === 'reflik' ? 'global-globe' : 'hero-reel',
       extra: `<div class="duo-logos" data-reveal><span class="duo"><img src="/brand/snyder-logo.svg" alt="Snyder Staffing" width="190" height="50"></span><span class="x">×</span><span class="duo">${partnerLogo(p)}</span></div>`,
-      actions: btn('Hire through the partnership', '/contact/') + (p.jobsUrl ? `<a class="btn btn-ghost" href="${p.jobsUrl}" target="_blank" rel="noopener"><span>View open jobs</span>${icon('arrow-up-right')}</a>` : '') + (p.url ? `<a class="btn btn-ghost" href="${p.url}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${icon('arrow-up-right')}</a>` : '') })}
+      actions: btn('Hire through the partnership', '/contact/') + (p.jobsUrl ? `<a class="btn btn-ghost" href="/careers/#jobs"><span>View open jobs</span>${icon('arrow-right')}</a>` : '') + (p.url ? `<a class="btn btn-ghost" href="${p.url}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${icon('arrow-up-right')}</a>` : '') })}
     <section class="section"><div class="wrap">
       ${sectionHead({ kicker: `${p.name} × Snyder`, title: 'What the collaboration <em>gives you.</em>' })}
       <div class="feature-grid">${p.points.map((pt, i) => `<div class="feature" data-tilt data-reveal style="--d:${i * 0.08}s"><span class="app-icon">${icon(pt.icon)}</span><h3>${pt.title}</h3><p>${pt.text}</p></div>`).join('')}</div>
